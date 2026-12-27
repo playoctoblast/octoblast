@@ -1,0 +1,10 @@
+{
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "missing", "path_display": "/Volumes/USB/blt2_eu.nds",
+    "problem": ["Daha önce seçilen dosya bulunamadı (taşındı ya da silindi). Yeniden göster.",
+                "The file chosen before is gone (moved or deleted). Point to it again."]}
+  ]
+ }
+}

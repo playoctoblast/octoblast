@@ -1,0 +1,80 @@
+name: Problem / Sorun
+description: Something does not work. / Bir şey çalışmıyor.
+title: ""
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Turkish, both are fine. / İngilizce ya da Türkçe yazabilirsin.
+
+        **Never attach** a game file (ROM), a BIOS, a save file, a replay or the log file itself. We do not give game files.
+        **Asla ekleme:** oyun dosyası (ROM), BIOS, kayıt dosyası, tekrar ya da günlük dosyasının kendisi. Oyun dosyası vermeyiz.
+  - type: input
+    id: version
+    attributes:
+      label: Version / Sürüm
+      description: Settings > Advanced > "About and licences". / Ayarlar > Gelişmiş > "Hakkında ve lisanslar".
+      placeholder: "3.7.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device / Cihaz
+      options:
+        - Mac
+        - Windows
+        - Android
+        - iPhone / iPad
+        - Nintendo Switch
+        - PlayStation 4
+        - My own server / Kendi sunucum
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and system version / Model ve sistem sürümü
+      placeholder: "Mac M1, macOS 15"
+  - type: dropdown
+    id: room
+    attributes:
+      label: Kind of game / Oyun türü
+      options:
+        - LAN room / LAN odası
+        - Internet room / İnternet odası
+        - Party Mode on one device / Tek cihazda Parti Modu
+        - Watching or a replay / İzleme ya da tekrar
+        - Not in a game / Oyunda değil
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Ne oldu?
+      description: |
+        What did you do, what did you expect, what did you see? How often does it happen? How many players were there, on which devices?
+        Ne yaptın, ne bekliyordun, ne gördün? Ne sıklıkta oluyor? Kaç oyuncu vardı, hangi cihazlarda?
+        Please write "player 1", "player 2" instead of names. / Lütfen ad yerine "1. oyuncu", "2. oyuncu" yaz.
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: When? (with time zone) / Ne zaman? (saat dilimiyle)
+      placeholder: "2026-12-30 21:15, UTC+3"
+  - type: input
+    id: log
+    attributes:
+      label: Log code / Günlük kodu
+      description: |
+        Settings > Advanced > "Show log" > "Send to server", then write the code here. The app removes home folder paths, account and device names, network addresses and keys before it sends the log; your player name can stay in it.
+        Ayarlar > Gelişmiş > "Günlüğü göster" > "Sunucuya gönder", sonra çıkan kodu buraya yaz. Uygulama göndermeden önce ev klasörü yollarını, hesap ve cihaz adlarını, ağ adreslerini ve anahtarları siler; oyuncu adın içinde kalabilir.
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before you send / Göndermeden önce
+      options:
+        - label: Nothing here contains a ROM, a BIOS, a save file or other people's names. / Burada ROM, BIOS, kayıt dosyası ya da başkalarının adı yok.
+          required: true

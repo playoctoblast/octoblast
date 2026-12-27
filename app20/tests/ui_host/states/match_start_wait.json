@@ -1,0 +1,15 @@
+{
+ // [3.7 X-GIRIS H-125] the host in the game's own lobby: a member is still on its way in
+ "base": "match",
+ "match": {
+  "start_wait": {
+   "waiting": true,
+   "names": [
+    "Telefon"
+   ]
+  },
+  "ram": {
+   "valid": false
+  }
+ }
+}

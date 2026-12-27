@@ -1,0 +1,68 @@
+diff --git a/src/ARMJIT_Memory.cpp b/src/ARMJIT_Memory.cpp
+index c64bad1..cee69b4 100644
+--- a/src/ARMJIT_Memory.cpp
++++ b/src/ARMJIT_Memory.cpp
+@@ -203,24 +203,26 @@ void ARMJIT_Memory::SigsegvHandler(int sig, siginfo_t* info, void* rawContext)
+         // We are not interested in other signals - handle it as usual.
+         return;
+     }
+-    if (info->si_code != SEGV_MAPERR && info->si_code != SEGV_ACCERR)
++    // Only an access fault can be a fastmem access. Anything else (a general
++    // protection fault on a non-canonical address: Linux SI_KERNEL, macOS
++    // si_code 0; a kill()) goes to the previous handler like any non-JIT fault.
++    // Returning from it instead re-ran the faulting instruction forever
++    // (blt2 E13: 100 % CPU in this handler).
++    if (info->si_code == SEGV_MAPERR || info->si_code == SEGV_ACCERR)
+     {
+-        // Huh? Return.
+-        return;
+-    }
+-
+-    ucontext_t* context = (ucontext_t*)rawContext;
++        ucontext_t* context = (ucontext_t*)rawContext;
+ 
+-    FaultDescription desc {};
+-    u8* curArea = (u8*)(NDS::Current->CurCPU == 0 ? NDS::Current->JIT.Memory.FastMem9Start : NDS::Current->JIT.Memory.FastMem7Start);
++        FaultDescription desc {};
++        u8* curArea = (u8*)(NDS::Current->CurCPU == 0 ? NDS::Current->JIT.Memory.FastMem9Start : NDS::Current->JIT.Memory.FastMem7Start);
+ 
+-    desc.EmulatedFaultAddr = (u8*)info->si_addr - curArea;
+-    desc.FaultPC = (u8*)context->CONTEXT_PC;
++        desc.EmulatedFaultAddr = (u8*)info->si_addr - curArea;
++        desc.FaultPC = (u8*)context->CONTEXT_PC;
+ 
+-    if (FaultHandler(desc, *NDS::Current))
+-    {
+-        context->CONTEXT_PC = (u64)desc.FaultPC;
+-        return;
++        if (FaultHandler(desc, *NDS::Current))
++        {
++            context->CONTEXT_PC = (u64)desc.FaultPC;
++            return;
++        }
+     }
+ 
+     struct sigaction* oldSa;
+@@ -236,7 +238,9 @@ void ARMJIT_Memory::SigsegvHandler(int sig, siginfo_t* info, void* rawContext)
+     }
+     if (oldSa->sa_handler == SIG_DFL)
+     {
++      // a fault re-executes and now dies; raise() covers a signal that was sent
+       signal(sig, SIG_DFL);
++      raise(sig);
+       return;
+     }
+     if (oldSa->sa_handler == SIG_IGN)
+@@ -820,6 +824,12 @@ void ARMJIT_Memory::UnregisterFaultHandler()
+ 
+ bool ARMJIT_Memory::FaultHandler(FaultDescription& faultDesc, melonDS::NDS& nds)
+ {
++    // blt2 E13-6 / X64-1: without fast memory the JIT emits no direct accesses, so no fault in JIT code is one to
++    // patch. Before, the lookup below indexed the 1 MB status table with the raw fault address (PageShift stays 0
++    // where IsFastMemSupported() returns early, e.g. on every Apple build), faulted again inside the signal handler
++    // and spun at 100 % CPU (macOS). Not ours: the caller passes it on like any other crash.
++    if (!nds.JIT.FastMemoryEnabled())
++        return false;
+     if (nds.JIT.JITCompiler.IsJITFault(faultDesc.FaultPC))
+     {
+         bool rewriteToSlowPath = true;

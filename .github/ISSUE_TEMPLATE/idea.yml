@@ -1,0 +1,11 @@
+name: Idea / Öneri
+description: Something that would make it better. / Daha iyi yapacak bir şey.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what for? / Ne istersin, ne için?
+      description: English or Turkish. / İngilizce ya da Türkçe.
+    validations:
+      required: true

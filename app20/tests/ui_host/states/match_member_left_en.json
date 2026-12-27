@@ -1,0 +1,18 @@
+{
+ // [3.5 VI-1] the same in English
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": {
+  "roster": [
+   null,
+   null,
+   { "conn": "gone" },
+   null,
+   null,
+   { "conn": "gone", "left": true }
+  ]
+ },
+ "toasts": [
+  { "id": 1, "text": [ "Çağrı odadan çıktı, karakteri yerinde duruyor.", "Çağrı left the room, their bomber stays in place." ], "kind": "drop", "age_s": 1.0 }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ // [3.7 P-ANLAR] "Bu cihazda" with two server replays kept on this device (the second one another version's) among the player's own
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_export": true,
+   "can_analyse": true,
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5 },
+    { "path": "/r/kept/5f5f.b5r", "when": "24 Eki 22:10", "room_kind": "server", "server": true, "pinned": true,
+      "players": [ "Deniz", "Elif", "Kaan", "Ece", "Can", "Mert", "Ayşe", "Zeynep" ], "duration_ms": 1830000, "rounds": 21 },
+    { "path": "/r/kept/6f6f.b5r", "when": "20 Eki 20:12", "room_kind": "server", "server": true, "pinned": true,
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "compat": "other_version" }
+   ]
+  }
+ }
+}

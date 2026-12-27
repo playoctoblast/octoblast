@@ -1,0 +1,5 @@
+{
+ // the app was updated
+ "base": "internet",
+ "speed": { "available": true, "stage": 1, "why": 3, "open_serial": 1 }
+}

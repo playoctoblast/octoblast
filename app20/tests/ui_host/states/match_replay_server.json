@@ -1,0 +1,10 @@
+{
+ // [B5-FMT2] a stored SERVER replay plays through the device player (the Sunucu tab's Oynat): the players panel and the same bar;
+ // the room line is "Sunucu" (the list has no room name), the round count is not known before the end ("Tur 2")
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "23 Kas 20:12", "speed": 1, "round": 2, "rounds": 0,
+              "t_ms": 154000, "total_ms": 512000, "can_next_round": true }
+ }
+}

@@ -1,0 +1,41 @@
+# SEC-5 (3.5): libFuzzer targets for the relay, the lobby and the voice hub with the LIVE unit's flags
+# (blt2_net::fuzzing). cargo-fuzz's layout, but built by hand (README.md): `cargo install cargo-fuzz` was not
+# available, libfuzzer-sys comes from the offline cargo cache.
+[package]
+name = "blt2-net-fuzz"
+version = "0.0.0"
+publish = false
+license = "AGPL-3.0-only"
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+blt2-net = { path = ".." }
+
+# own workspace root, like net/blt2-net
+[workspace]
+
+[[bin]]
+name = "relay_live"
+path = "fuzz_targets/relay_live.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "lobby_live"
+path = "fuzz_targets/lobby_live.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "voice_live"
+path = "fuzz_targets/voice_live.rs"
+test = false
+doc = false
+
+[profile.release]
+debug = 1
+overflow-checks = true

@@ -1,0 +1,4 @@
+{
+ "base": "home",
+ "speed": { "available": true, "stage": 5, "open_serial": 1 }
+}

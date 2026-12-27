@@ -1,0 +1,8 @@
+{
+ // [v3-switch-voice] Ayarlar on a v3 Switch with voice chat: the "Sesli sohbet" row under Gelişmiş says the controller's
+ // push-to-talk (ZL); "Uygulamayı kapat" stays reachable below it
+ "base": "settings",
+ "platform": { "preset": "switch" },
+ "voice": {"available": true, "enabled": true, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "mic_kind": 2, "can_talk": true}
+}

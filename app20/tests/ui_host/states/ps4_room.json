@@ -1,0 +1,7 @@
+{
+ // [3.5 PS4-CIZIM-2] the room board (state 7) on the PS4 with the 8-member room fixture: the screen that flickered on the console
+ // (one ImGui command of ~880-940 KB in SDL 2.0.18 GLES2 terms); used by the UI_HOST_GLES2_SIM_SCHEME desk model
+ "base": "room",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" }
+}

@@ -1,0 +1,150 @@
+// android/app/build.gradle -- AND-2: the Octoblast app module (AGP 9.2.1, Gradle 9.4.1, JDK 17, offline).
+//
+//   flavors   octoTest  "Octoblast TEST"  com.octoblast.app.test  BLT2_CHANNEL=test (lobby port 26790)
+//             octoLive  "Octoblast"       com.octoblast.app       BLT2_CHANNEL=live (lobby port 26700)
+//   inputs    -Psdl.tarball=<SDL2-2.32.10.tar.gz>  (or env OCTOBLAST_SDL_TARBALL): the approved archive; its sha256 is
+//             checked, SDL's Java classes are compiled from it and the CMake build compiles libSDL2.so from it.
+//             Nothing of SDL is committed.
+//             -Pblt2.keystore / blt2.keystorePassword / blt2.keyAlias / blt2.keyPassword: signing key (never committed)
+import java.security.MessageDigest
+
+def sdlTarballPath = (findProperty('sdl.tarball') ?: System.getenv('OCTOBLAST_SDL_TARBALL'))
+def sdlWantSha = '5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165'
+def sdlOut = layout.buildDirectory.dir('sdl-src')
+def sdlRoot = sdlOut.map { it.dir('SDL2-2.32.10') }
+def assetsOut = layout.buildDirectory.dir('generated/octoblast_assets')
+def repoRoot = rootProject.projectDir.parentFile
+
+def prepareSdl = tasks.register('prepareSdl') {
+    inputs.property('tarball', sdlTarballPath ?: '')
+    outputs.dir(sdlOut)
+    doLast {
+        if (!sdlTarballPath) {
+            throw new GradleException('SDL2 source archive not given: -Psdl.tarball=<path of SDL2-2.32.10.tar.gz> (the approved download; nothing is fetched)')
+        }
+        def f = file(sdlTarballPath)
+        def md = MessageDigest.getInstance('SHA-256')
+        f.withInputStream { is -> byte[] b = new byte[65536]; int n; while ((n = is.read(b)) > 0) md.update(b, 0, n) }
+        def got = md.digest().collect { String.format('%02x', it) }.join()
+        if (got != sdlWantSha) {
+            throw new GradleException("SDL2 archive ${f} has sha256 ${got}, the approved one is ${sdlWantSha}")
+        }
+        copy {
+            from tarTree(resources.gzip(f))
+            into sdlOut
+        }
+        sdlRoot.get().file('.octoblast_sdl_sha256').asFile.text = sdlWantSha + '\n'
+    }
+}
+
+// the UI's real files (fonts, background) from app20/assets, plus the list the native entry copies to private storage
+def prepareAssets = tasks.register('prepareOctoAssets') {
+    def src = new File(repoRoot, 'app20/assets')
+    inputs.dir(src)
+    inputs.dir(new File(repoRoot, 'tools/licences'))
+    outputs.dir(assetsOut)
+    doLast {
+        def dst = assetsOut.get().asFile
+        delete(dst)
+        copy {
+            from(src) {
+                include 'fonts/*.ttf'
+                include 'background.png'
+            }
+            into new File(dst, 'assets')
+        }
+        // [3.7 V-LISANS] assets/LICENSES (tools/licences/licences.py stage android): in the APK, not on the copy list below
+        def lic = new ProcessBuilder('python3', '-I', new File(repoRoot, 'tools/licences/licences.py').path, 'stage', 'android',
+                new File(dst, 'LICENSES').path, '--name', 'Octoblast', '--version', '3.7.0', '--strict').inheritIO().start()
+        if (lic.waitFor() != 0) {
+            throw new GradleException('the licence folder could not be made (tools/licences/licences.py)')
+        }
+        def names = []
+        fileTree(new File(dst, 'assets')).visit { d -> if (!d.isDirectory()) names << "assets/${d.relativePath}".toString() }
+        names.sort()
+        new File(dst, 'octoblast_assets.txt').text = names.join('\n') + '\n'
+    }
+}
+
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.octoblast.app'
+    compileSdk 37
+    ndkVersion '27.1.12297006'
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 36
+        versionCode((findProperty('blt2.versionCode') ?: '3700') as int)   // [VERS-37] = release_set.sh's default; grows with every release
+        versionName '3.7.0'
+        ndk { abiFilters 'arm64-v8a' }
+        // AND-3: only the app's two libraries (AGP would otherwise build every target, also app20's test executables)
+        externalNativeBuild { cmake {
+            arguments "-DSDL2_SOURCE_DIR=${layout.buildDirectory.get().asFile}/sdl-src/SDL2-2.32.10"
+            targets 'main', 'SDL2'
+        } }
+    }
+
+    flavorDimensions 'channel'
+    productFlavors {
+        octoTest {
+            dimension 'channel'
+            applicationId 'com.octoblast.app.test'
+            manifestPlaceholders = [appName: 'Octoblast TEST', channel: 'test']
+            externalNativeBuild { cmake { arguments '-DBLT2_CHANNEL=test' } }
+        }
+        octoLive {
+            dimension 'channel'
+            applicationId 'com.octoblast.app'
+            manifestPlaceholders = [appName: 'Octoblast', channel: 'live']
+            externalNativeBuild { cmake { arguments '-DBLT2_CHANNEL=live' } }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('../CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        if (findProperty('blt2.keystore')) {
+            octoblast {
+                storeFile file(findProperty('blt2.keystore'))
+                storePassword findProperty('blt2.keystorePassword')
+                keyAlias findProperty('blt2.keyAlias')
+                keyPassword findProperty('blt2.keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            debuggable true
+            if (findProperty('blt2.keystore')) signingConfig signingConfigs.octoblast
+        }
+        release {
+            minifyEnabled false
+            if (findProperty('blt2.keystore')) signingConfig signingConfigs.octoblast
+        }
+    }
+
+    packaging {
+        jniLibs { useLegacyPackaging = false }   // libraries stay uncompressed + 16 KB aligned inside the APK
+    }
+    // lint is not in the offline cache (com.android.tools.lint:lint-gradle:32.2.1 is missing): the release lint-vital step is off
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+// SDL's Java classes come from the verified archive; the assets from app20/assets
+android.sourceSets.main.java.srcDir(new File(layout.buildDirectory.get().asFile, 'sdl-src/SDL2-2.32.10/android-project/app/src/main/java'))
+android.sourceSets.main.assets.srcDir(new File(layout.buildDirectory.get().asFile, 'generated/octoblast_assets'))
+
+tasks.configureEach { t ->
+    // SDL's tree and the asset list must exist before the Java compile and before CMake looks at the tree
+    if (t.name == 'preBuild' || t.name.startsWith('configureCMake') || t.name.startsWith('generateJsonModel') ||
+        t.name.startsWith('buildCMake')) {
+        t.dependsOn(prepareSdl, prepareAssets)
+    }
+}

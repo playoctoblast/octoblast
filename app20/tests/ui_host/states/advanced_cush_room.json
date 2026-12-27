@@ -1,0 +1,8 @@
+{
+ // [3.6 C-PAY-ODA] Gelişmiş while the room's number is in force: the own choice 4 kare stays selected, the helper line is the room's note (room 1)
+ "base": "advanced",
+ "settings": {
+  "late_cushion_max": 4,
+  "late_cushion_room": 1
+ }
+}

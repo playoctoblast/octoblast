@@ -1,0 +1,18 @@
+{
+ // [REPLAY-IDX] Tekrarlar with a damaged automatic replay first (its Oynat opens the broken card), then two playable ones
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "entries": [
+    { "path": "/r/bozuk.blt2rep", "when": "22 Kas 20:40", "room_name": "Cuma akşamı", "room_kind": "lan",
+      "players": [], "duration_ms": 0, "rounds": 0, "partial": true, "compat": "damaged" },
+    { "path": "/r/a.blt2rep", "when": "22 Kas 19:12", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5, "pinned": true },
+    { "path": "/r/b.blt2rep", "when": "21 Kas 23:05", "room_name": "", "room_kind": "party",
+      "players": [ "Ayşe", "Oyuncu 2", "Oyuncu 3" ], "duration_ms": 245000, "rounds": 2 }
+   ]
+  }
+ }
+}

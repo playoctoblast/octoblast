@@ -1,0 +1,15 @@
+{
+ // [v3.1 B11] the same room while a change is on its way to the server (no X buttons, no invitation), English
+ "base": "room",
+ "settings": { "language": "en" },
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "local_edit_busy": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Mert", "is_host": true },
+   { "present": true, "slot": 1, "name": "Ayşe", "is_me": true },
+   { "present": true, "slot": 2, "name": "Oyuncu 2", "owner_slot": 1 }
+  ]
+ }
+}

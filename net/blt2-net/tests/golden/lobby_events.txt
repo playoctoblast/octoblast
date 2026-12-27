@@ -1,0 +1,29 @@
+# EVT-SRV lobby lines (docs/v35/EVT-SRV.md §3); REQ = app to server, RESP = server to app. Synthetic.
+REQ  {"ListEvents":{"page":0}}
+REQ  {"ListEvents":{"page":2,"key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f"}}
+REQ  {"CreateEvent":{"title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","name":"Ali"}}
+REQ  {"EditEvent":{"id":"0011223344556677","token":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0","title":"Cumartesi gecesi","start_unix":1795086400,"room":"","text":"","name":"Ali"}}
+REQ  {"DeleteEvent":{"id":"0011223344556677","token":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"}}
+REQ  {"AnswerEvent":{"id":"0011223344556677","key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","name":"Bea","answer":"yes"}}
+REQ  {"AnswerEvent":{"id":"0011223344556677","key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","name":"Bea","answer":"no"}}
+REQ  {"AnswerEvent":{"id":"0011223344556677","key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","name":"Bea","answer":"none"}}
+REQ  {"ListEvents":{"page":0,"maybe":true}}
+REQ  {"ListEvents":{"page":2,"key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","maybe":true}}
+REQ  {"AnswerEvent":{"id":"0011223344556677","key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","name":"Bea","answer":"yes","maybe":true}}
+REQ  {"AnswerEvent":{"id":"0011223344556677","key":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","name":"Bea","answer":"maybe","maybe":true}}
+RESP {"EventList":{"items":[{"id":"0011223344556677","title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","creator":"Ali","created_unix":1794900000,"rev":3,"answers":[{"name":"Ali","answer":"yes"},{"name":"Bea","answer":"no","me":true}]}],"page":0,"more":false,"total":1,"now_unix":1794990000}}
+RESP {"EventList":{"items":[],"page":3,"more":false,"total":1,"now_unix":1794990000}}
+RESP {"EventSaved":{"event":{"id":"0011223344556677","title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","creator":"Ali","created_unix":1794900000,"rev":1,"answers":[]},"token":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"}}
+RESP {"EventSaved":{"event":{"id":"0011223344556677","title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","creator":"Ali","created_unix":1794900000,"rev":3,"answers":[{"name":"Ali","answer":"yes"},{"name":"Bea","answer":"no","me":true}]}}}
+RESP {"EventDeleted":{"id":"0011223344556677"}}
+RESP {"Error":{"message":"Gecersiz etkinlik istegi.","code":"EVENT_BAD"}}
+RESP {"Error":{"message":"Etkinlik zamani gecmiste ya da 90 gunden ileride.","code":"EVENT_TIME"}}
+RESP {"Error":{"message":"Etkinlik bulunamadi (silinmis olabilir).","code":"EVENT_NOT_FOUND"}}
+RESP {"Error":{"message":"Bu etkinligi yalnizca acan cihaz degistirebilir.","code":"EVENT_DENIED"}}
+RESP {"Error":{"message":"Takvim dolu; daha sonra tekrar dene.","code":"EVENT_FULL"}}
+RESP {"Error":{"message":"Bu etkinligin katilim listesi dolu.","code":"EVENT_ANSWERS_FULL"}}
+RESP {"Error":{"message":"Bu baglantidan cok fazla etkinlik acildi; yarin tekrar dene.","code":"EVENT_LIMIT"}}
+RESP {"Error":{"message":"Sunucu mesgul; biraz sonra tekrar dene.","code":"EVENT_BUSY"}}
+RESP {"Error":{"message":"Bu sunucuda etkinlik takvimi yok.","code":"EVENT_OFF"}}
+RESP {"EventList":{"items":[{"id":"0011223344556677","title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","creator":"Ali","created_unix":1794900000,"rev":3,"answers":[{"name":"Ali","answer":"yes"},{"name":"Bea","answer":"no","me":true},{"name":"Cem","answer":"maybe","me":true}]}],"page":0,"more":false,"total":1,"now_unix":1794990000,"maybe":true}}
+RESP {"EventSaved":{"event":{"id":"0011223344556677","title":"Cuma gecesi","start_unix":1795000000,"room":"Oda 1","text":"8 kişi, \"savaş\" modu","creator":"Ali","created_unix":1794900000,"rev":3,"answers":[{"name":"Ali","answer":"yes"},{"name":"Bea","answer":"no","me":true},{"name":"Cem","answer":"maybe","me":true}]}}}

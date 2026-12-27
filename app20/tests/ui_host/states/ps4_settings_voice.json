@@ -1,0 +1,7 @@
+{
+ // [3.5 PS4-11] Ayarlar on the PS4: the "Sesli sohbet" row says the controller push-to-talk (L2) (the PS4 copy of the Switch state; platform preset "ps4")
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "voice": {"available": true, "enabled": true, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "L2",
+           "toggle_key": "M", "toggle_key_label": "M", "mic_kind": 2, "can_talk": true}
+}

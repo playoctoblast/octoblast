@@ -1,0 +1,5 @@
+{
+ // [SEY-9] the lobby: the players see the spectators' names
+ "base": "room",
+ "room": { "spectator_count": 3, "spectator_names": ["Mert", "Selin", "Kaan"] }
+}

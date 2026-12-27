@@ -1,0 +1,18 @@
+{
+ // [v3.1 B13] The Result of a 6-player game with the Ölüler Bahsi: the Kâhin row (most points of the picks that came true);
+ // round 0 won by seat 2, round 1 a draw, round 2 won by seat 3; Mert (slot 1) picked right twice (7 + 4), Şule (slot 2)
+ // once (5), Gökçe (slot 3) never
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 1, "pick": 2, "pts": 7, "rnd": 256 }, { "slot": 1, "pick": 3, "pts": 4, "rnd": 258 },
+   { "slot": 2, "pick": 2, "pts": 5, "rnd": 256 }, { "slot": 2, "pick": 0, "pts": 3, "rnd": 257 }, { "slot": 3, "pick": 1, "pts": 2, "rnd": 258 } ] } },
+ "match": {
+  "karne": { "show": true, "live": true, "tracker": 1, "game": 1, "rounds": 3, "n_players": 6, "results_total": 3,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true }, { "key": 257, "winner_mask": 0, "valid": true },
+                          { "key": 258, "winner_mask": 8, "valid": true } ],
+             "seat": [ { "present": true, "alive_frames": 2600, "bombs_set": 12, "throws": 0, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 12, "kills": 1, "steps": 400, "dead_frames": 1500, "kills_on": "0,0,0,0,0,1" }, { "present": true, "alive_frames": 3100, "bombs_set": 20, "throws": 2, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 30, "kills": 2, "streak": 2, "steps": 420, "dead_frames": 2210, "kills_on": "0,0,2,0,0,0" },
+                       { "present": true, "alive_frames": 1500, "bombs_set": 18, "throws": 0, "deaths": 2, "self_kills": 1, "grave_kills": 0, "items": 22, "kills": 2, "steps": 500, "dead_frames": 4400, "kills_on": "1,1,0,0,0,0" }, { "present": true, "alive_frames": 3900, "bombs_set": 9, "throws": 0, "deaths": 0, "self_kills": 0, "grave_kills": 0, "items": 27, "kills": 0, "steps": 300, "dead_frames": 1800 },
+                       { "present": true, "alive_frames": 2800, "bombs_set": 14, "throws": 0, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 5, "kills": 0, "steps": 100, "dead_frames": 2400 }, { "present": true, "alive_frames": 3900, "bombs_set": 16, "throws": 0, "deaths": 0, "self_kills": 0, "grave_kills": 0, "items": 9, "kills": 1, "steps": 250, "dead_frames": 0, "kills_on": "0,0,0,0,1,0" } ] }
+ },
+ "toasts": []
+}

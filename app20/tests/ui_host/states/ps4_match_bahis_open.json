@@ -1,0 +1,14 @@
+{
+ // [3.5 PS4-12] the PS4 copy of match_bahis_open
+ "platform": { "preset": "ps4" },
+ // [v3.1 B13] Ölüler Bahsi: the own seat (Ayşe, seat 0) died; 6 players are alive. The left panel lists the alive players with
+ // the number of picks on each (Şule 2, Gökçe 1), the own pick (Gökçe) outlined, the note under the list
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 2, "pick": 3, "pts": 7, "rnd": 256 }, { "slot": 3, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 5, "pick": 2, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

@@ -1,0 +1,15 @@
+{
+ "base": "party",
+ "party": {
+  "count": 1,
+  "slots": [
+   null,
+   {
+    "joined": false
+   },
+   {
+    "joined": false
+   }
+  ]
+ }
+}

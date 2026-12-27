@@ -1,0 +1,9 @@
+{
+ "base": "internet",
+ "platform": {
+  "preset": "switch"
+ },
+ "input": {
+  "last_device": "pad"
+ }
+}

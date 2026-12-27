@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-MOBIL] KONSOL-LAN-KAPAT (H-409): Gelişmiş on the PS4 while its device room's server runs: "LAN sunucusunu kapat" is there
+ "base": "advanced",
+ "platform": { "preset": "ps4" },
+ "advanced": { "lan_server_running": true }
+}

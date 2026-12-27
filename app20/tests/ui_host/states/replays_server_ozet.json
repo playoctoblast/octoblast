@@ -1,0 +1,24 @@
+{
+ // [3.7 P-OZET] the Sunucu tab: a downloaded match not analysed («Analiz»), an analysed one with a summary («Maç özeti», «Özet hazır · 2»),
+ // an analysed one without a moment (synthetic names)
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_analyse": true,
+   "can_export": true,
+   "server": {
+    "available": true, "tab": true, "state": "ready",
+    "entries": [
+     { "id": "5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f", "when": "23 Kas 20:12", "players": [ "Ayşe", "Mert", "Zeynep", "Can" ],
+       "duration_ms": 512000, "size_bytes": 143000, "cached": true },
+     { "id": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f", "when": "22 Kas 22:47", "players": [ "Mert", "Ayşe", "Deniz" ],
+       "duration_ms": 845000, "size_bytes": 261000, "cached": true, "analysed": true, "ozet": 4, "ozet_stars": 2, "ozet_ms": 38000 },
+     { "id": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f", "when": "21 Kas 19:30", "players": [ "Deniz", "Elif" ],
+       "duration_ms": 130000, "size_bytes": 40000, "cached": true, "analysed": true, "ozet": 0 }
+    ]
+   }
+  }
+ }
+}

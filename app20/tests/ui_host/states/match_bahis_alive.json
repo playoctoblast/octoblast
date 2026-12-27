@@ -1,0 +1,7 @@
+{
+ // [v3.1 B13] an alive player sees the counts (everybody does) but no note and cannot pick
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [ { "slot": 5, "pick": 0, "pts": 5, "rnd": 256 }, { "slot": 6, "pick": 0, "pts": 4, "rnd": 256 } ] } },
+ "match": { "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 } },
+ "toasts": []
+}

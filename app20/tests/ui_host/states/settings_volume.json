@@ -1,0 +1,5 @@
+{
+ // task E (V21-SES): Ayarlar with the Ses panel at 35 %
+ "base": "settings",
+ "settings": { "volume": 35 }
+}

@@ -1,0 +1,10 @@
+{
+ // [VERS-35] Ayarlar > Gelişmiş: the "Sürüm 3.5 (1234)" line
+ "base": "advanced",
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": false,
+  "public_brand": true,
+  "version": "3.5"
+ }
+}

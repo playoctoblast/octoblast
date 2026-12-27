@@ -1,0 +1,12 @@
+{
+ // [SEY-9] registered, waiting for the next match
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "problem": {
+  "notice": true,
+  "title": ["Sonraki oyun bekleniyor.", "Waiting for the next game."],
+  "action": ["Oda yeni bir oyun başlatınca izlemeye kendiliğinden başlarsın.", "You start watching on your own when the room starts a new game."],
+  "recheck_label": ["Vazgeç", "Cancel"],
+  "recheck_emit": 4
+ }
+}

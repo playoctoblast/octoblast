@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8B] ... and its question over the page (the match keeps running behind it)
+ "base": "match_menu",
+ "room": { "can_kick": true },
+ "debug_cmds": [{"verb": "ui_players_menu", "arg": "on", "serial": 1}, {"verb": "ui_kick", "arg": "2", "serial": 2}]
+}

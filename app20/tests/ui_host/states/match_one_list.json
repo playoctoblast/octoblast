@@ -1,0 +1,7 @@
+{
+ // [v22-s1] V22-TEAMS: no teams -> one plain list in HUD order (slots 0..7 from the top; no "Alt ekran" split)
+ "base": "match",
+ "match": {
+  "ram": { "teams": { "on": false } }
+ }
+}

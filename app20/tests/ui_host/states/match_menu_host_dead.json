@@ -1,0 +1,10 @@
+{
+ // [3.5 ODA-AT] ruling 253: the room host's Tab menu while its own bomber is dead (seat 0; the bets and "Patlatma skorları" rows are
+ // offered too): "Oyuncu at" is still there
+ "base": "match_menu",
+ "room": { "can_kick": true, "bets": { "supported": true, "list": [ { "slot": 2, "pick": 3, "pts": 7, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ // [3.7 Y-MOBIL] TELEFON-YATAY-ODA-AYAR (H-404): the owner's room with the delay ceiling, Yetişme payı and Turbo bomba (a 3.6 server) and a
+ // last-match line; run with --platform android at 800x360 / 915x412 (phone landscape) and the portrait sizes
+ "base": "room",
+ "room": {
+  "name": "Oda 1",
+  "lcap": {
+   "present": true, "l_max": 5, "bound": 9, "can_edit": true, "live_l": 4, "live_name": "Oyuncu 2",
+   "live_text": ["Ping'e göre: 67 ms", "By ping: 67 ms"],
+   "last": {
+    "present": true, "rec_l": 4, "slow_pct": 23, "cause": "link",
+    "text": ["Son oyun: %23 yavaş. Sebep: Oyuncu 2'nin bağlantısı dalgalı. Öneri: 67 ms", "Last game: 23% slow. Cause: Oyuncu 2's connection is spiky. Suggested: 67 ms"]
+   }
+  }
+ }
+}

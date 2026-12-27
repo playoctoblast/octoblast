@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] the newcomer waits for the host's answer
+ "base": "match",
+ "durum": { "on": true, "stage": 1 }
+}

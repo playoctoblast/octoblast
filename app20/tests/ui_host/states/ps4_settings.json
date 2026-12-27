@@ -1,0 +1,7 @@
+{
+ // [3.5 PS4-12] the PS4 copy of settings_switch (PlayStation hints)
+ "base": "settings",
+ "platform": {
+  "preset": "ps4"
+ }
+}

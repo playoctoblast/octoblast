@@ -1,0 +1,31 @@
+BLT2 SW-2D S1 (task K): the GL TEST runner's copy of wp2/src/main.cpp (sw2d/runner_gl applies this at configure
+time; wp2/src/main.cpp itself stays byte-identical, it is a default identity input). Three changes: the renderer
+token of the identity is "gl", and blt2gl::attach() swaps in the GL renderer after SDL_Init, fail closed.
+
+--- a/main.cpp
++++ b/main.cpp
+@@ -50,6 +50,7 @@
+ #include "wm_net.h"
+ #include "party.h"   // Y1 party mode (docs/WP4_Y1.md)
+ #include "blt2_static_identity.h"
++#include "gl_seam.h"   // BLT2_TEST_GLRENDERER: the GL 2D renderer (sw2d/runner_gl)
+ 
+ #include <algorithm>
+ #include <array>
+@@ -286,7 +287,7 @@
+         return false;
+     }
+ #endif
+-    cfg.renderer = "soft";
++    cfg.renderer = blt2gl::renderer_token();
+     cfg.audio_interp = "none";
+     cfg.console = "ds";
+     cfg.boot = "direct";
+@@ -1129,6 +1130,7 @@
+     }
+     if (SDL_SetThreadPriority(SDL_THREAD_PRIORITY_HIGH) != 0)
+         std::fprintf(stderr, "[sdl] thread priority unchanged: %s\n", SDL_GetError());
++    if (!blt2gl::attach(*g_nds, o.headless)) { SDL_Quit(); return 1; }   // BLT2_TEST_GLRENDERER, fail closed
+     if (!o.headless) {
+         if (!sdl_present_create(g_pres, o.instance, fs)) { SDL_Quit(); return 1; }
+         if (party_enabled()) party_open_controllers();   // Y1: pads in connection order -> P1..P8

@@ -1,0 +1,43 @@
+{
+ "base": "match",
+ "match": {
+  "kind": "single",
+  "ram": {
+   "n_players": 4,
+   "slot": [
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    }
+   ]
+  }
+ },
+ "toasts": [
+  {
+   "id": 1,
+   "text": [
+    "Oyun açıldı. İyi eğlenceler!",
+    "The game is open. Have fun!"
+   ],
+   "kind": "good",
+   "age_s": 1
+  },
+  {
+   "id": 2,
+   "text": [
+    "BIOS dosyaları yok: oyun yerleşik BIOS ile açılıyor.",
+    "No BIOS files: the game starts with the built-in BIOS."
+   ],
+   "kind": "warn",
+   "age_s": 1
+  }
+ ]
+}

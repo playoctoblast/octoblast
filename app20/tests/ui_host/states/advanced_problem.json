@@ -1,0 +1,15 @@
+{
+ // [CILA-UI, CILA2UI-3] Gelişmiş with a problem card above the panels (the case that pushes the bottom strip below a 720-high window)
+ "base": "advanced",
+ "problem": {
+  "code": "crashed",
+  "title": [
+   "Oyun beklenmedik şekilde kapandı",
+   "The game closed unexpectedly"
+  ],
+  "action": [
+   "Ayarların ve kayıtların yerinde. İstersen günlüğü Ayarlar > Gelişmiş'te görebilirsin.",
+   "Your settings and saves are safe. The log is under Settings > Advanced."
+  ]
+ }
+}

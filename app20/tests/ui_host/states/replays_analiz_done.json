@@ -1,0 +1,20 @@
+{
+ // [3.7 P-ANALIZ] the finished card: the moments, the starred ones, «Oynat»
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_analyse": true,
+   "analysis": { "state": "done", "title": "16 Ara 21:40 · Ayşe'nin odası", "path": "/r/a.blt2rep", "fraction": 1, "rounds": 5, "moments": 34, "stars": 6 },
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "16 Ara 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5, "pinned": true },
+    { "path": "/r/b.blt2rep", "when": "16 Ara 20:12", "room_name": "Cuma akşamı", "room_kind": "internet",
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "rounds": 3, "analysed": true },
+    { "path": "/r/c.blt2rep", "when": "15 Ara 23:05", "room_name": "", "room_kind": "party",
+      "players": [ "Ayşe", "Oyuncu 2", "Oyuncu 3" ], "duration_ms": 0, "rounds": 2, "partial": true, "compat": "other_version" }
+   ]
+  }
+ }
+}

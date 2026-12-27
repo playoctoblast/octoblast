@@ -1,0 +1,9 @@
+{
+ // [v3 T2] ruling 69 F2: the match ended because its host left; this device owns the room now
+ "base": "room",
+ "settings": { "language": "en" },
+ "room": {
+  "hostmig": true,
+  "notice": { "kind": "match_over_host_left", "name": "Ali", "me": true }
+ }
+}

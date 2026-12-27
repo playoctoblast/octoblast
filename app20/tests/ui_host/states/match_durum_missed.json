@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] the newcomer was slower than the 1-minute cap: the next round is tried
+ "base": "match",
+ "durum": { "on": true, "stage": 4 }
+}

@@ -1,0 +1,16 @@
+{
+ // [3.6 D-KAHIN, owner 9 Dec] a party round end with late picks: Şule (seat 2) won at tick 3000. Ayşe (seat 0) picked her in time (hit,
+ // +4); Mert (seat 1) picked her 2 s before the decision (right but late: "+0" and the late line under his title); Gökçe (seat 3) picked
+ // İlker 1.67 s before it (wrong and late: "tahmini tutmadı" and the late line under her title)
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 4, "rnd": 256, "at": 400 }, { "slot": 1, "pick": 2, "pts": 2, "rnd": 256, "at": 2880 }, { "slot": 3, "pick": 4, "pts": 2, "rnd": 256, "at": 2900 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": false, "round_key": 256, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true, "end_tick": 3000, "alive_end": 4 } ] },
+  "local_keys": { "n": 3 },
+  "roster": [ null, { "owner_slot": 0 }, null, { "owner_slot": 0 }, null, null, null, null ],
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

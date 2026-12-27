@@ -1,0 +1,12 @@
+{
+ // [v3 stage 4] a "noinethost" NRO (the way back): the Switch only joins, its İnternet "Oda Kur" is greyed out with the
+ // note (B2-F1). The plain Switch preset hosts since stage 4 (internet_switch, internet_first_switch).
+ "base": "internet",
+ "platform": {
+  "preset": "switch",
+  "can_host_internet": false
+ },
+ "input": {
+  "last_device": "pad"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ // [3.5 ODA-AT] ruling 253: the room host's running game while its own bomber is dead (no Tab menu open): no "At" beside the players
+ "base": "match",
+ "room": { "can_kick": true, "bets": { "supported": true, "list": [] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, null, null, null ] }
+ }
+}

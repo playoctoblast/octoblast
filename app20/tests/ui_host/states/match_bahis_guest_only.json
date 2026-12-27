@@ -1,0 +1,13 @@
+{
+ // [v3.1 BAHIS2] a party whose OWNER is alive (Ayşe, seat 0) while its guest (Mert, seat 1) is dead: the guest may pick, a click
+ // picks for the guest (the first local player who may), six are alive
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "local_keys": { "n": 2 },
+  "roster": [ null, { "owner_slot": 0 }, null, null, null, null, null, null ],
+  "ram": { "slot": [ { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

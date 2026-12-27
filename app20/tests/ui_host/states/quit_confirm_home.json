@@ -1,0 +1,5 @@
+{
+ // task E (U3-Q1): Esc / B on Ana ekran: "Uygulama kapatılsın mı?" (Vazgeç has the focus)
+ "base": "home",
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "on", "serial": 1 } ]
+}

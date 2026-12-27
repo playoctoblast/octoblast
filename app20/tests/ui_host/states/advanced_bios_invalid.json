@@ -1,0 +1,10 @@
+{
+ "base": "advanced",
+ "bios": {
+  "status": "invalid",
+  "dir_display": "~/Oyunlar/bios",
+  "bad_files": [
+   "bios9.bin"
+  ]
+ }
+}

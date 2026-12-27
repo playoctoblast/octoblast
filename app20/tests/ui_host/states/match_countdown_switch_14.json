@@ -1,0 +1,13 @@
+{
+ // [v3 T1] F1 on the Switch preset (handheld 1280x720, docked 1920x1080): a client (Gökçe, own seat) that already
+ // pressed; 13.6 s left shows "Tur 14 sn içinde başlıyor"
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "match": {
+  "roster": [ { "is_me": false }, null, null, { "is_me": true } ],
+  "ok_wait": { "active": true, "seconds": 1.5, "countdown_s": 13.6,
+               "mark": [ "pressed", "waiting", "waiting", "pressed", "waiting", "waiting", "none", "none" ] }
+ },
+ "toasts": []
+}

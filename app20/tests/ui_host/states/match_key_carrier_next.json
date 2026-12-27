@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD] the same round one hand-over later: seat 1 (Mert) carries the key (the pad steps key_holders move it, this file is the end state)
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 2
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ // [3.6 B-DOKU-STANDART] ruling 280: Gelişmiş on the Switch with xBRZ selected: no Doku yumuşatma row (the saved value stays in the settings)
+ "base": "advanced",
+ "platform": { "preset": "switch" },
+ "settings": { "texture_smoothing": true },
+ "display": { "chosen": "xbrz", "active": "xbrz" }
+}

@@ -1,0 +1,8 @@
+{
+ // [3.5 CILA-SWNET L7-6] the room board of a Switch local-play room: the title tag says "Lokal Oyun" (the room list's badge words)
+ // instead of "LAN"; platform.can_wireless / lan.wireless are what the Switch host keeps set while the room is open
+ "base": "room",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": { "wireless": true }
+}

@@ -1,0 +1,20 @@
+{
+ // [3.6 TURBO-BOMBA] the owner's room: the ceiling strip with "Yetişme payı" and the "Turbo bomba" switch (on)
+ "base": "room",
+ "room": {
+  "lcap": {
+   "present": true,
+   "l_max": 5,
+   "bound": 9,
+   "can_edit": true,
+   "live_l": 4,
+   "live_name": "Veli",
+   "live_text": [
+    "Ping'e göre: 67 ms",
+    "By ping: 67 ms"
+   ],
+   "cush": 4,
+   "turbo": 2
+  }
+ }
+}

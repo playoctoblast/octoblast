@@ -1,0 +1,181 @@
+===============================================================================
+@NAME@ @VERSION@ – Windows kurulumu (English below)
+===============================================================================
+
+Gerekenler
+----------
+- Windows 10 ya da 11, 64 bit.
+- "@ZIP@". İçinde tek bir klasör var: @TOP@ (program dosyası blt2.exe).
+- Kendi oyun dosyan (ROM; Avrupa sürümü, oyun kodu YB2P). Paket onu içermez.
+  BIOS dosyası gerekmez: uygulama kendi BIOS'uyla gelir.
+
+
+Kurulum ve güncelleme (adımlar aynı)
+------------------------------------
+1. Zip'e sağ tıkla › "Tümünü ayıkla", istediğin bir yere çıkar. "@TOP@"
+   klasörü çıkar.
+2. Güncelliyorsan eski "@TOP@" klasörünü silip yenisini koyabilirsin.
+   Kayıtların, ayarların ve Kurulum'da seçtiğin dosyalar silinmez: bunlar
+   program klasöründe durmaz.
+3. "@TOP@" klasöründeki blt2.exe'yi aç (masaüstüne kısayol da
+   oluşturabilirsin). Windows "kişisel bilgisayarınızı korudu" derse
+   "Ek bilgi" › "Yine de çalıştır". Güvenlik Duvarı sorarsa "İzin ver".
+
+
+İlk açılış: Kurulum ekranı (yalnız bir kez)
+-------------------------------------------
+4. İlk açılışta Kurulum ekranı gelir. Oyun dosyanı göster: "Dosya seç"e bas
+   ya da dosyayı pencereye sürükleyip bırak. Yanlış bir dosyayı nedeniyle
+   birlikte gösterir.
+5. Dosya doğru olunca "Devam"a bas. Seçtiğin yer hatırlanır; dosyayı sonra
+   taşıma ya da silme (taşırsan uygulama yeniden sorar). Eski sürümden kalan
+   bios7.bin ve bios9.bin artık gerekmez; silebilirsin.
+
+
+İnternette oynamak
+------------------
+6. "İnternetten Oyna"ya gir, sunucu adresini yaz, "Kaydet"e bas. Adresi sana
+   ayrıca gönderirler; port yazmana gerek yok.
+
+
+Sesli sohbet
+------------
+- Sesli sohbet açık gelir ve bas-konuş çalışır: bir odadayken konuşmak için
+  klavyede V tuşunu ya da kontrolcüde sol tetiği (LT) basılı tut. Odadaki
+  herkes duyar.
+- Mikrofondan ses gelmezse: Windows Ayarları › Gizlilik ve güvenlik ›
+  Mikrofon'da masaüstü uygulamalarına izin ver.
+- "Hep açık" için M tuşuna bas ya da iki tetiği yarım saniye birlikte basılı
+  tut. Tuşlar, ses düzeyleri ve mikrofon: Ayarlar › Sesli sohbet.
+
+
+3.0, 3.1, 3.5 ya da 3.6'dan geçiyorsan: kayıtların ve ayarların olduğu gibi kalır.
+
+
+2.x'ten geçiyorsan
+------------------
+- 3.7, 2.x'in kayıtlarını ve ayarlarını okumaz; sıfırdan başlar. Adını,
+  tuşlarını ve sunucu adresini yeniden gir.
+- 2.x klasörü ve kayıtları olduğu yerde kalır; 3.7 onlara dokunmaz. Eski
+  kısayol 2.x'i açar: blt2.exe'ye yeni kısayol oluştur.
+
+
+Notlar
+------
+- Kayıtlar, ayarlar ve günlükler şu klasörde durur:
+      %APPDATA%\@NAME@
+  (Ayarlar › Gelişmiş'teki "Kayıtlar" satırı). blt2.exe'nin yanında bir
+  "saves" klasörü bulunursa, kayıt klasöründe henüz kayıt yokken bir kez
+  oraya kopyalanır; asılları yerinde kalır.
+- Ayarlar › Gelişmiş'te "Sürüm @VERSION@" yazmalı.
+- Windows 11'de "Akıllı Uygulama Denetimi" açıksa uygulama engellenebilir.
+- Pakette ROM, Nintendo'nun BIOS'u, kayıt ya da sunucu adresi yoktur. Kendi
+  dosyalarını başkalarıyla paylaşma.
+- Uygulamanın içindeki BIOS, açık kaynaklı FreeBIOS'tur (lisansı en altta).
+- Tekrar dosyalarını yalnızca güvendiğin kişilerden aç.
+
+
+===============================================================================
+@NAME@ @VERSION@ – Windows install
+===============================================================================
+
+You need
+--------
+- Windows 10 or 11, 64-bit.
+- "@ZIP@". It holds one folder: @TOP@ (the program file is blt2.exe).
+- Your own game file (ROM; European version, game code YB2P). The package does
+  not hold it. No BIOS file is needed: the app comes with its own BIOS.
+
+
+Install and update (the same steps)
+-----------------------------------
+1. Right-click the zip › "Extract All", to any place you like. The folder
+   "@TOP@" comes out.
+2. When you update, you may delete the old "@TOP@" folder and put the new one
+   in its place. Your saves, settings and the files you chose in the setup
+   screen stay: they are not kept in the program folder.
+3. Open blt2.exe in the "@TOP@" folder (you can make a desktop shortcut too).
+   If Windows says it protected your PC: "More info" › "Run anyway". If the
+   firewall asks, choose "Allow".
+
+
+First start: the setup screen (once)
+------------------------------------
+4. On the first start the setup screen (Kurulum) comes up. Point to your game
+   file: press "Choose file", or drop the file onto the window. A wrong file is
+   shown with the reason.
+5. When the file is right, press "Continue". The place you chose is
+   remembered; do not move or delete the file later (if you do, the app asks
+   again). The bios7.bin and bios9.bin of an older version are not needed any
+   more; you may delete them.
+
+
+Playing online
+--------------
+6. Open "Play Online", type the server address and press "Save". You get the
+   address separately; no port is needed.
+
+
+Voice chat
+----------
+- Voice chat is on, as push-to-talk: in a room, hold V on the keyboard or the
+  left trigger (LT) on a controller to talk. Everyone in the room hears you.
+- No sound from the microphone: in Windows Settings › Privacy & security ›
+  Microphone, let desktop apps use the microphone.
+- For "Always on", press M or hold both triggers together for half a second.
+  Keys, volumes and the microphone: Settings › Voice chat.
+
+
+Coming from 3.0, 3.1, 3.5 or 3.6: your saves and settings stay as they are.
+
+
+Coming from 2.x
+---------------
+- 3.7 does not read the saves and settings of 2.x; it starts fresh. Enter your
+  name, keys and the server address again.
+- The 2.x folder and its saves stay where they are; 3.7 does not touch them.
+  An old shortcut opens 2.x: make a new shortcut to blt2.exe.
+
+
+Notes
+-----
+- Saves, settings and logs are kept in this folder:
+      %APPDATA%\@NAME@
+  (the "Saves" line in Settings › Advanced). If a "saves" folder sits next to
+  blt2.exe, it is copied there once, while that folder has no saves yet; the
+  originals stay where they are.
+- Settings › Advanced must say "Version @VERSION@".
+- With "Smart App Control" on, Windows 11 may block the app.
+- The package holds no ROM, Nintendo BIOS, save or server address. Do not
+  share your own files with others.
+- The BIOS inside the app is the open-source FreeBIOS (license at the end).
+- Open replay files only from people you trust.
+
+
+-------------------------------------------------------------------------------
+Yerleşik BIOS'un lisansı / License of the built-in BIOS (FreeBIOS, melonDS)
+-------------------------------------------------------------------------------
+Custom NDS ARM7/ARM9 BIOS replacement
+Copyright (c) 2013, Gilead Kutnick
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1) Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2) Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

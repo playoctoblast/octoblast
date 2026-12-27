@@ -1,0 +1,18 @@
+{
+ // [3.6 C-PAY-ODA] İnternet "Oda kur" with the room's "Yetişme payı" on 0
+ "base": "internet",
+ "settings": {
+  "room_lcap_l": 3,
+  "room_cush": 0
+ },
+ "internet": {
+  "rooms": [
+   {
+    "l_max": 3
+   },
+   {
+    "l_max": 9
+   }
+  ]
+ }
+}

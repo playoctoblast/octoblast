@@ -1,0 +1,5 @@
+{
+ // [3.5 SES-AYRI-1] Ayarlar > Ses with the music at 40 % and the effects at 0 % (the game volume 80 %)
+ "base": "settings",
+ "settings": { "volume": 80, "music_volume": 40, "effects_volume": 0 }
+}

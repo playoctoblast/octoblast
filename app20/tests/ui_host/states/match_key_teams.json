@@ -1,0 +1,18 @@
+{
+ // [ANAHTAR-HUD] a team battle (grouped list with headings): the carrier's row is gold inside its team's group
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "ram": { "teams": { "on": true, "team": [ 2, 0, 3, 1, 2, 0, 3, 1 ] } },
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 4
+  }
+ }
+}

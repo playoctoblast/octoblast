@@ -1,0 +1,30 @@
+libopus (Opus audio codec), vendored for app20 voice chat (V3-VOICE, docs/V3_VOICE.md)
+
+  version        1.6.1  (package_version "1.6.1"; opus_get_version_string() = "libopus 1.6.1")
+  tarball        https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz   (dated 2026-01-15 in the archive)
+  tarball sha256 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+                 (equal to the line for opus-1.6.1.tar.gz in https://downloads.xiph.org/releases/opus/SHA256SUMS.txt)
+  licence        BSD-3-Clause (Xiph.Org / Skype / Octasic / Jean-Marc Valin / Timothy B. Terriberry / CSIRO / Gregory
+                 Maxwell / Mark Borgerding / Erik de Castro Lopo / Mozilla / Amazon), COPYING in this directory (kept);
+                 the same text is shown on Hakkında (tools/licences/components.json). COPYING also carries the patent-licence notes
+                 (Xiph's opus/license page); nothing in app20 changes them.
+
+Files: copied unmodified from the tarball (cmp-checked), 196 files:
+  COPYING
+  include/*.h                       the public API (opus.h and the headers it includes)
+  src/  opus.c opus_decoder.c opus_encoder.c extensions.c repacketizer.c analysis.c mlp.c mlp_data.c + every src/*.h
+  celt/ the CELT_SOURCES of celt_sources.mk + every celt/*.h (no arm/, x86/, mips/, tests/)
+  silk/ the SILK_SOURCES of silk_sources.mk + every silk/*.h; silk/float/ SILK_SOURCES_FLOAT + silk/float/*.h
+  NOT copied: dnn/ (DRED, OSCE, deep PLC: off), silk/fixed/ (float build), the SIMD sources, multistream / projection
+  encoders and decoders, tests, docs, build files.
+  manifest sha256  d3c52fa4b441f7b6918844c71aa57f06e2d5581c4cecc0e8779a8ff9aa5fee73
+                   = sha256 of the output of
+                     cd app20/third_party/opus && find . -type f \( -name "*.c" -o -name "*.h" -o -name COPYING \) \
+                       | sed 's|^\./||' | LC_ALL=C sort | xargs shasum -a 256
+
+Ours (not from the tarball): this PIN.txt and opus_sources.cmake (the source list and the defines of the target blt2_opus:
+OPUS_BUILD, VAR_ARRAYS, ENABLE_HARDENING, DISABLE_DEBUG_FLOAT, HAVE_LRINTF, HAVE_LRINT; C99; float; no intrinsics).
+
+Build: CMake target blt2_opus (C, static), linked PRIVATE into blt2_voice (app20/CMakeLists.txt "[v3-voice]" block).
+Desktop only; the Switch build does not compile it. Upgrades only on purpose: copy the same file set from the new
+tarball, update this file (version, tarball sha256, manifest sha256) and tools/licences/components.json in the same commit.

@@ -1,0 +1,11 @@
+{
+ // [CILA-UI, VERS-R1] a TEST build's main screen: the pill reads the real version ("TEST 3.5 · ..."), not "TEST 3"
+ "base": "home",
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": true,
+  "public_brand": true,
+  "version": "3.5",
+  "short_id": "3ea7b0b8"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ // [v3.1 LCAP] the owner's room on a server whose own --l-max is 5: the stepper stops at 83 ms and says why; no match yet
+ "base": "room",
+ "room": {
+  "lcap": { "present": true, "l_max": 5, "bound": 5, "can_edit": true,
+            "live_l": 3, "live_name": "Ali", "live_text": ["Ping'e göre: 50 ms", "By ping: 50 ms"] }
+ }
+}

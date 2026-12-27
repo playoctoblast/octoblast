@@ -1,0 +1,13 @@
+REQ {"ServerList":{"page":0}}
+REQ {"PwChallenge":{}}
+REQ {"PwProve":{"proof":"bb395a864c25aed8c1f8372350fff1bd9fb5f01792b9ecbeefe7c204a0e21c5c"}}
+PW password=Parola-123 ş sid=11111111111111111111111111111111 nonce=22222222222222222222222222222222 key=b9d3acce4bef720e74c05499b927f35a2281162b76fa584dc780443f52542dca proof=bb395a864c25aed8c1f8372350fff1bd9fb5f01792b9ecbeefe7c204a0e21c5c
+RESP {"Servers":{"servers":[{"host":"198.51.100.20","port":26700,"key":"abababababababababababababababababababababababababababababababab","name":"Sunucu \"A\" ş","version":"3.7.0","proto":2,"players":5,"rooms":2,"password":false},{"host":"2001:db8::7","port":27000,"key":"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd","name":"Kilitli","version":"3.6.0","proto":1,"players":0,"rooms":0,"password":true}],"total":2,"page":0,"pages":1}}
+RESP {"Servers":{"servers":[],"total":0,"page":0,"pages":1}}
+RESP {"PwNonce":{"nonce":"22222222222222222222222222222222"}}
+RESP {"PwOk":{}}
+RESP {"Error":{"message":"Bu sunucu sifreli.","code":"SERVER_LOCKED"}}
+RESP {"Error":{"message":"Sunucu sifresi yanlis.","code":"SERVER_PASSWORD"}}
+RESP {"Error":{"message":"Cok fazla yanlis sifre; biraz sonra tekrar dene.","code":"SERVER_PASSWORD_RATE"}}
+RESP {"Error":{"message":"Cok fazla istek; biraz sonra tekrar dene.","code":"LIST_LIMIT"}}
+RESP {"Error":{"message":"Burasi bir sunucu listesi; oda yok.","code":"NOT_A_SERVER"}}

@@ -1,0 +1,11 @@
+{
+ // [3.5 SONAN-DAR REV-1] a Party in a room at the round end: this device holds the owner (Ayşe, seat 0) and two guests (seats 1 and 3, owner_slot 0).
+ // The Son An board frames the tile of every local seat (run with --sonan-sim; check_sonan.sh reads the "framed seats" of the log).
+ "base": "match",
+ "party_room": { "active": true, "local_players": 3 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] },
+  "roster": [ null, { "owner_slot": 0 }, null, { "owner_slot": 0 }, null, null, null, null ]
+ }
+}

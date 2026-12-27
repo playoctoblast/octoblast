@@ -1,0 +1,17 @@
+{
+ // [v3.1 LCAP + B10] a joiner sees the ceiling (no stepper) and the same suggestion: a far but steady player
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [ { "is_me": false }, { "is_me": true, "ready": false } ],
+  "lcap": {
+   "present": true, "l_max": 7, "bound": 9, "can_edit": false, "live_l": 10, "live_name": "Nurcan",
+   "live_text": ["Ping'e göre: 150 ms bile yetmez (Nurcan)", "By ping: even 150 ms is not enough (Nurcan)"],
+   "last": {
+    "present": true, "rec_l": 7, "slow_pct": 100, "cause": "ceiling",
+    "text": ["Son oyun: %100 yavaş. Tavan kısa geldi. Öneri: 117 ms", "Last game: 100% slow. The ceiling was too low. Suggested: 117 ms"]
+   }
+  }
+ }
+}

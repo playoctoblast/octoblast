@@ -1,0 +1,11 @@
+{
+ // [v3-voice2] rulings 75 and 77 in a match: this device (Ayşe, slot 0, and its party player, slot 1) sends with
+ // "Hep açık" (both rows green, the pill in the header); Mert's device (2, 3) is muted here (both rows struck)
+ "base": "match",
+ "match": {
+  "roster": [ null, { "owner_slot": 0, "name": "Oyuncu 2" }, null, { "owner_slot": 2, "name": "Oyuncu 2" } ]
+ },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "LT / ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "talking": true,
+           "seats": [{"has_voice": true}, {"has_voice": false}, {"has_voice": true, "muted": true, "speaking": true}, {"has_voice": false}]}
+}

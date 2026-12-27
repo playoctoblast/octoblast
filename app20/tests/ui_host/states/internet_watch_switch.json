@@ -1,0 +1,12 @@
+{
+ // [3.5 SEY-10] İnternetten Oyna on the Switch (pad only: no mouse, no keyboard, no touch cursor): "İzle" on watchable rooms; the first room
+ // is in its lobby (joinable: "Katıl" is the default focus), the second runs a game (İzle is the default focus). The pad reaches İzle in both.
+ "base": "internet",
+ "platform": { "preset": "switch", "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ }
+}

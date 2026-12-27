@@ -1,0 +1,5 @@
+{
+ // [3.5 SONAN-35] Ayarlar with "Son An" off (the round-end clips of every player; label approved by the owner, 24 Nov 2026)
+ "base": "settings",
+ "settings": { "son_an": false }
+}

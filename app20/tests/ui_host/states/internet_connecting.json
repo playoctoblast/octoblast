@@ -1,0 +1,7 @@
+{
+ "base": "internet",
+ "internet": {
+  "reach": "unknown",
+  "first_poll_pending": true
+ }
+}

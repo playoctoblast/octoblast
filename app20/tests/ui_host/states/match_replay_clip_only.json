@@ -1,0 +1,9 @@
+{
+ // [3.7 P-KLIP] a single-player replay on a device that can make clips: «Paylaş» is the only extra button (a row of its own)
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "", "when": "25 Eki 21:40", "speed": 1, "round": 1, "rounds": 1,
+              "t_ms": 54000, "total_ms": 212000, "can_clip": true }
+ }
+}

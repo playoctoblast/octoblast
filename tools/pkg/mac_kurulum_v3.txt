@@ -1,0 +1,176 @@
+===============================================================================
+@NAME@ @VERSION@ – Mac kurulumu (English below)
+===============================================================================
+
+Gerekenler
+----------
+- macOS 11 ya da daha yeni bir Mac (Apple Silicon ya da Intel).
+- "@ZIP@". İçinde tek bir uygulama var: @APP@
+- Kendi oyun dosyan (ROM; Avrupa sürümü, oyun kodu YB2P). Paket onu içermez.
+  BIOS dosyası gerekmez: uygulama kendi BIOS'uyla gelir.
+
+
+Kurulum ve güncelleme (adımlar aynı)
+------------------------------------
+1. Zip'i çift tıklayıp aç. Tek uygulama çıkar: @APP@
+2. @APP@ uygulamasını Programlar (Applications) klasörüne sürükle. Eskisi
+   varsa "Değiştir" de. Kayıtların, ayarların ve Kurulum'da seçtiğin
+   dosyalar silinmez: bunlar uygulamanın içinde durmaz.
+3. Uygulamayı aç. macOS "doğrulanamadı" derse:
+   Sistem Ayarları › Gizlilik ve Güvenlik › en alttaki "Yine de Aç" (bir kez).
+   (macOS 11–12'de: Sistem Tercihleri › Güvenlik ve Gizlilik)
+   "Yerel ağ" izni sorarsa "İzin Ver" de.
+
+
+İlk açılış: Kurulum ekranı (yalnız bir kez)
+-------------------------------------------
+4. İlk açılışta Kurulum ekranı gelir. Oyun dosyanı göster: "Dosya seç"e bas
+   ya da dosyayı pencereye sürükleyip bırak. Yanlış bir dosyayı nedeniyle
+   birlikte gösterir.
+5. Dosya doğru olunca "Devam"a bas. Seçtiğin yer hatırlanır; dosyayı sonra
+   taşıma ya da silme (taşırsan uygulama yeniden sorar). Eski sürümden kalan
+   bios7.bin ve bios9.bin artık gerekmez; silebilirsin.
+
+
+İnternette oynamak
+------------------
+6. "İnternetten Oyna"ya gir, sunucu adresini yaz, "Kaydet"e bas. Adresi sana
+   ayrıca gönderirler; port yazmana gerek yok.
+
+
+Sesli sohbet
+------------
+- Sesli sohbet açık gelir ve bas-konuş çalışır: bir odadayken konuşmak için
+  klavyede V tuşunu ya da kontrolcüde sol tetiği (LT) basılı tut. Odadaki
+  herkes duyar.
+- İlk konuşmanda macOS mikrofon izni sorar: "İzin Ver" de. Yanlışlıkla
+  reddettiysen: Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon › @NAME@.
+  (macOS 11–12'de: Sistem Tercihleri › Güvenlik ve Gizlilik)
+- "Hep açık" için M tuşuna bas ya da iki tetiği yarım saniye birlikte basılı
+  tut. Tuşlar, ses düzeyleri ve mikrofon: Ayarlar › Sesli sohbet.
+
+
+3.0, 3.1, 3.5 ya da 3.6'dan geçiyorsan: kayıtların ve ayarların olduğu gibi kalır.
+
+
+2.x'ten geçiyorsan
+------------------
+- 3.7, 2.x'in kayıtlarını ve ayarlarını okumaz; sıfırdan başlar. Adını,
+  tuşlarını ve sunucu adresini yeniden gir.
+- 2.x uygulaması ve kayıtları olduğu yerde kalır; 3.7 onlara dokunmaz.
+
+
+Notlar
+------
+- Kayıtlar, ayarlar ve günlükler şu klasörde durur:
+      ~/Library/Application Support/@NAME@
+  (Ayarlar › Gelişmiş'teki "Kayıtlar" satırı).
+- Ayarlar › Gelişmiş'te "Sürüm @VERSION@" yazmalı.
+- Pakette ROM, Nintendo'nun BIOS'u, kayıt ya da sunucu adresi yoktur. Kendi
+  dosyalarını başkalarıyla paylaşma.
+- Uygulamanın içindeki BIOS, açık kaynaklı FreeBIOS'tur (lisansı en altta).
+- Tekrar dosyalarını yalnızca güvendiğin kişilerden aç.
+
+
+===============================================================================
+@NAME@ @VERSION@ – Mac install
+===============================================================================
+
+You need
+--------
+- A Mac with macOS 11 or later (Apple Silicon or Intel).
+- "@ZIP@". It holds one app: @APP@
+- Your own game file (ROM; European version, game code YB2P). The package does
+  not hold it. No BIOS file is needed: the app comes with its own BIOS.
+
+
+Install and update (the same steps)
+-----------------------------------
+1. Double-click the zip. One app comes out: @APP@
+2. Drag @APP@ into the Applications folder. If an older one is there, choose
+   "Replace". Your saves, settings and the files you chose in the setup screen
+   stay: they are not kept inside the app.
+3. Open the app. If macOS says it cannot be verified:
+   System Settings › Privacy & Security › "Open Anyway" at the bottom (once).
+   (macOS 11–12: System Preferences › Security & Privacy)
+   If it asks for "Local Network" access, choose "Allow".
+
+
+First start: the setup screen (once)
+------------------------------------
+4. On the first start the setup screen (Kurulum) comes up. Point to your game
+   file: press "Choose file", or drop the file onto the window. A wrong file is
+   shown with the reason.
+5. When the file is right, press "Continue". The place you chose is
+   remembered; do not move or delete the file later (if you do, the app asks
+   again). The bios7.bin and bios9.bin of an older version are not needed any
+   more; you may delete them.
+
+
+Playing online
+--------------
+6. Open "Play Online", type the server address and press "Save". You get the
+   address separately; no port is needed.
+
+
+Voice chat
+----------
+- Voice chat is on, as push-to-talk: in a room, hold V on the keyboard or the
+  left trigger (LT) on a controller to talk. Everyone in the room hears you.
+- The first time you talk, macOS asks for the microphone: choose "Allow". If
+  you refused by mistake: System Settings › Privacy & Security › Microphone ›
+  @NAME@.
+  (macOS 11–12: System Preferences › Security & Privacy)
+- For "Always on", press M or hold both triggers together for half a second.
+  Keys, volumes and the microphone: Settings › Voice chat.
+
+
+Coming from 3.0, 3.1, 3.5 or 3.6: your saves and settings stay as they are.
+
+
+Coming from 2.x
+---------------
+- 3.7 does not read the saves and settings of 2.x; it starts fresh. Enter your
+  name, keys and the server address again.
+- The 2.x app and its saves stay where they are; 3.7 does not touch them.
+
+
+Notes
+-----
+- Saves, settings and logs are kept in this folder:
+      ~/Library/Application Support/@NAME@
+  (the "Saves" line in Settings › Advanced).
+- Settings › Advanced must say "Version @VERSION@".
+- The package holds no ROM, Nintendo BIOS, save or server address. Do not
+  share your own files with others.
+- The BIOS inside the app is the open-source FreeBIOS (license at the end).
+- Open replay files only from people you trust.
+
+
+-------------------------------------------------------------------------------
+Yerleşik BIOS'un lisansı / License of the built-in BIOS (FreeBIOS, melonDS)
+-------------------------------------------------------------------------------
+Custom NDS ARM7/ARM9 BIOS replacement
+Copyright (c) 2013, Gilead Kutnick
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1) Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2) Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

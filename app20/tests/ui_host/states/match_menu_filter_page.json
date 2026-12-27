@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-OYUNFILTRE] ruling 379: the Tab menu's "Görüntü filtresi" page in a room match (the shared row of Ayarlar > Ekran as a list): CRT on
+ "base": "match_menu",
+ "display": { "chosen": "crt", "active": "crt", "note": ["CRT açık (ölçülen 60,0 FPS).", "CRT is on (measured 60.0 FPS)."] },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

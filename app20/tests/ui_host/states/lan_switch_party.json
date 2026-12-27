@@ -1,0 +1,12 @@
+{
+ // [v3.1 SWPARTY] C2: the Switch's LAN'da Oyna carrying 1 local player (the strip; "Desteklemiyor" on an old server)
+ "base": "lan",
+ "platform": { "preset": "switch", "online_party": true },
+ "input": { "last_device": "pad" },
+ "party_room": { "active": true, "local_players": 1, "names": [ "Ayşe", "Oyuncu 2" ] },
+ "lan": { "rooms": [
+   { "room_id": "r1", "server_addr": "192.168.1.20:26790", "name": "Mert'in odası", "host_name": "Mert", "players": 2, "max_players": 8,
+     "supports_party": true, "rtt_ms": 4 },
+   { "room_id": "r2", "server_addr": "192.168.1.21:26790", "name": "Eski sunucu", "host_name": "Can", "players": 1, "max_players": 8,
+     "supports_party": false, "rtt_ms": 6 } ] }
+}

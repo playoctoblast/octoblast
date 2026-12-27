@@ -1,0 +1,11 @@
+{
+ // [3.7 Y-PS4IZLE] the PS4 copy of match_replay_server.json: a server recording plays (pause, speed, next round)
+ "platform": { "preset": "ps4", "can_spectate": true },
+ "input": { "last_device": "pad" },
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "23 Kas 20:12", "speed": 1, "round": 2, "rounds": 0,
+              "t_ms": 154000, "total_ms": 512000, "can_next_round": true }
+ }
+}

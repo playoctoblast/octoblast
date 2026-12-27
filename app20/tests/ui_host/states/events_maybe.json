@@ -1,0 +1,75 @@
+{
+ // [3.5 EVT-BELKI] Etkinlikler with the third answer: the server knows "Belki" (can_maybe), two people said maybe, this device too on the first card
+ "base": "home",
+ "state": "events",
+ "settings": {
+  "player_name": "Çağrı"
+ },
+ "events": {
+  "available": true,
+  "state": "ready",
+  "can_calendar": true,
+  "can_maybe": true,
+  "rows": [
+   {
+    "id": "a1b2c3d4e5f60718",
+    "title": "Cuma oyun gecesi",
+    "creator": "Ayşe",
+    "when": "Cuma 27 Kas 21:00",
+    "until": "2 gün 3 saat sonra",
+    "my_answer": 3,
+    "text": "8 kişi, savaş modu. Sesli sohbet açık olsun.",
+    "coming": [
+     "Ayşe",
+     "Mert",
+     "Zeynep"
+    ],
+    "maybe": [
+     "*Çağrı",
+     "Elif"
+    ],
+    "not_coming": [
+     "Can"
+    ],
+    "mine": true
+   },
+   {
+    "id": "0f1e2d3c4b5a6978",
+    "title": "Hafta sonu turnuva",
+    "creator": "Mert",
+    "when": "Pazar 29 Kas 20:30",
+    "until": "4 gün 2 saat sonra",
+    "coming": [
+     "Mert",
+     "Elif"
+    ],
+    "not_coming": []
+   },
+   {
+    "id": "1122334455667788",
+    "title": "Yeni gelenlere özel deneme maçı",
+    "creator": "Deniz",
+    "when": "Cumartesi 5 Ara 18:00",
+    "until": "9 gün 1 saat sonra",
+    "coming": [],
+    "not_coming": [
+     "*Çağrı"
+    ],
+    "my_answer": 2
+   }
+  ],
+  "home_have": true,
+  "home_title": "Cuma oyun gecesi",
+  "home_when": "Cuma 27 Kas 21:00",
+  "home_until": "2 gün 3 saat sonra",
+  "days": [
+   "Cuma 27 Kas",
+   "Cumartesi 28 Kas",
+   "Pazar 29 Kas",
+   "Pazartesi 30 Kas",
+   "Salı 1 Ara"
+  ],
+  "default_day": 1,
+  "default_minutes": 1260
+ }
+}

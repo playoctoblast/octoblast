@@ -1,0 +1,10 @@
+{
+ // [3.6 DURUM-UYGULAMA] Results: the host's OK is held while the granted newcomer loads ("Bomber5 yükleniyor: OK
+ // bekletiliyor" over "En çok 42 sn. ..."), in the reminder card's place; the progress line is not shown on the host
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 9.0, "countdown_s": -1,
+               "mark": [ "waiting", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ },
+ "durum": { "on": true, "host": true, "hold": true, "hold_left_s": 41.3, "hold_name": "Bomber5" }
+}

@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-MOBIL] ANDROID-FIZIKSEL-KLAVYE (H-408): Kontroller on a tablet after a hardware keyboard's key (the Android host's latch sets
+ // has_keyboard): P1 is "Klavye + 1. kontrolcü" and the keyboard page with its key rows is there
+ "base": "controls",
+ "platform": { "preset": "android", "has_keyboard": true },
+ "input": { "last_device": "keyboard" },
+ "controls": { "player": 0 }
+}

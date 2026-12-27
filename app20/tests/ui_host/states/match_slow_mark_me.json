@@ -1,0 +1,13 @@
+{
+ // [B9] the own seat is marked (level 1): the mark in the panel (everybody sees it) and the short notice card in the
+ // right panel under the room header
+ "base": "match",
+ "match": {
+  "roster": [
+   { "slow": 1 },
+   null,
+   { "slow": 2 }
+  ]
+ },
+ "toasts": []
+}

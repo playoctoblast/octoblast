@@ -1,0 +1,10 @@
+{
+ // task E: party (same line as single player), English
+ "base": "match",
+ "state": "match_menu",
+ "settings": { "language": "en" },
+ "match": { "kind": "party", "paused": true, "ram": { "n_players": 3 } },
+ "party": { "count": 3 },
+ "toasts": [],
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

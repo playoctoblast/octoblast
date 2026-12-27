@@ -1,0 +1,11 @@
+{
+ // [v3.1 B13] picks were made but none came true: the Kâhin row is there with a dash
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [ { "slot": 2, "pick": 5, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "show": true, "live": true, "tracker": 1, "game": 1, "rounds": 1, "n_players": 6, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true } ],
+             "seat": [ { "present": true, "items": 12, "dead_frames": 1500 }, { "present": true, "dead_frames": 0 }, { "present": true, "dead_frames": 0 }, { "present": true, "dead_frames": 0 }, { "present": true, "dead_frames": 0 }, { "present": true, "dead_frames": 0 } ] }
+ },
+ "toasts": []
+}

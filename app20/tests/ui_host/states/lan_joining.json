@@ -1,0 +1,6 @@
+{
+ "base": "lan",
+ "lan": {
+  "join_busy": true
+ }
+}

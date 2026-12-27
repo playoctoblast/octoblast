@@ -1,0 +1,5 @@
+{
+ // [B1] the live channel's Ayarlar: "Menü sesleri" without the TEST-only "Ses seti (deneme)" row
+ "base": "settings",
+ "identity": { "is_test_build": false }
+}

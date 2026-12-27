@@ -1,0 +1,5 @@
+{
+ // [3.5 SEC-8B] the host's Tab menu with its "Oyuncular" row (a guest's menu is match_menu: no such row)
+ "base": "match_menu",
+ "room": { "can_kick": true }
+}

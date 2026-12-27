@@ -1,0 +1,10 @@
+{
+ // [v3 T1] F1 (ruling 69): the host (Ayşe, own seat) pressed OK, the countdown runs: 13.4 s left shows "Tur 14 sn
+ // içinde başlıyor" over "Herkes OK'e basarsa hemen başlar."; marks mixed, Çağrı keeps "koptu", the COMs nothing.
+ // Wide at 1280x720; narrow at 960x720 and the top-edge card at 720x960 (shots.sh / docs/V3_T1.md track C).
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

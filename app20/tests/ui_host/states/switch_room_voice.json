@@ -1,0 +1,20 @@
+{
+ // [v3-switch-voice] a LAN room on the Switch: "Hep açık" on (the "Mikrofon açık" pill), this device's two seats (a party)
+ // show the device's mark, the others speak / are muted
+ "base": "room",
+ "platform": { "preset": "switch" },
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": false, "ready": true },
+   { "present": true, "slot": 1, "name": "Gökçe", "is_me": true, "is_host": false },
+   { "present": true, "slot": 2, "name": "Oyuncu 2", "owner_slot": 1 },
+   { "present": true, "slot": 3, "name": "Mert", "ready": true }
+  ]
+ },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "talking": true,
+           "mic_kind": 2, "can_talk": true,
+           "seats": [{"has_voice": true, "speaking": true}, {"has_voice": true}, {"has_voice": false}, {"has_voice": true, "muted": true}]}
+}

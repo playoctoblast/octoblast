@@ -1,0 +1,12 @@
+{
+ // [3.5 SURUM-BILDIRIM] the relay refused this game for another version (BuildMismatch) while a newer release is known: after the card is
+ // closed, the Sorun card carries the "Yeni sürüm var" sentence under its action
+ "base": "internet",
+ "update": { "known": true, "version": "3.6", "build": 99999, "download": "octoblast.example/indir" },
+ "problem": {
+  "code": "build_mismatch",
+  "title": [ "Sunucu bu oyunu odaya almadı: sürümler farklı", "The server did not let this game into the room: different versions" ],
+  "action": [ "Odadaki herkes aynı sürümü kullanmalı.", "Everyone in the room must use the same version." ],
+  "version_refusal": true
+ }
+}

@@ -1,0 +1,32 @@
+SpeexDSP (echo canceller and preprocessor), vendored for app20 voice chat (V3-VOICE2, docs/V3_VOICE2.md; PLAN 8.1 ruling 72)
+
+  version        1.2.1  (the tarball's configure.ac AC_INIT([speexdsp],[1.2.1]); the library has no version call)
+  tarball        speexdsp-1.2.1.tar.gz from Xiph's release folder https://downloads.xiph.org/releases/speex/
+                 (downloaded once by the main session with the owner's approval, PLAN 8.1 ruling 72; no other download)
+  tarball sha256 8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d  (checked before extraction)
+  licence        BSD-3-Clause (Xiph.Org Foundation / Jean-Marc Valin / Analog Devices / CSIRO / David Rowe / EpicGames /
+                 Jutta Degener, Carsten Bormann), COPYING in this directory (kept); the same text is shown on Hakkında
+                 (tools/licences/components.json).
+
+Files: copied unmodified from the tarball (cmp-checked), 16 files:
+  COPYING
+  include/speex/  speex_echo.h speex_preprocess.h speexdsp_types.h            (the public API the two parts use)
+  libspeexdsp/    mdf.c preprocess.c fftwrap.c smallft.c filterbank.c          (echo canceller, preprocessor, FFT, bands)
+                  arch.h fftwrap.h smallft.h filterbank.h math_approx.h os_support.h pseudofloat.h
+  NOT copied: the resampler, jitter buffer and ring buffer (resample.c, jitter.c, buffer.c), kiss_fft (smallft is used),
+  the fixed-point headers (fixed_*.h, bfin, arm: float build), the SSE / NEON headers, the tests, docs and build files.
+  manifest sha256  b9997a074ce6beb4d38e0e2e15ee847c9773acc7950fd8c8b177a737270244a9
+                   = sha256 of the output of
+                     cd app20/third_party/speexdsp && find . -type f \( -name "*.c" -o -name "*.h" -o -name COPYING \) \
+                       | sed 's|^\./||' | LC_ALL=C sort | grep -v config_types | xargs shasum -a 256
+
+Ours (not from the tarball): this PIN.txt, speexdsp_sources.cmake (the source list and the defines of the target
+blt2_speexdsp: FLOATING_POINT, USE_SMALLFT, EXPORT empty, DISABLE_WARNINGS, DISABLE_NOTIFICATIONS; C99; float; no
+intrinsics; -ffile-prefix-map so no build machine path reaches a binary) and include/speex/speexdsp_config_types.h
+(what the tarball's configure generates from speexdsp_config_types.h.in, written with <stdint.h> types; used only by the
+platforms that reach the generic branch of speexdsp_types.h: Linux and the Switch's newlib).
+
+Build: CMake target blt2_speexdsp (C, static), linked PRIVATE into blt2_voice (app20/CMakeLists.txt "[v3-voice]" block).
+Used only through app20/voice/dsp.* (the echo canceller, noise suppression, automatic gain). Upgrades only on purpose:
+copy the same file set from the new tarball, update this file (version, tarball sha256, manifest sha256) and
+tools/licences/components.json in the same commit.

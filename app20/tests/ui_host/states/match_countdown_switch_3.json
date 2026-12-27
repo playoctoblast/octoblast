@@ -1,0 +1,11 @@
+{
+ // [v3 T1] F1 on the Switch preset: Gökçe (own seat) still waits, 2.5 s left: "Tur 3 sn içinde başlıyor", no reminder
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "match": {
+  "roster": [ { "is_me": false }, null, null, { "is_me": true } ],
+  "ok_wait": { "active": true, "seconds": 12.0, "countdown_s": 2.5,
+               "mark": [ "pressed", "pressed", "waiting", "waiting", "pressed", "waiting", "none", "none" ] }
+ }
+}

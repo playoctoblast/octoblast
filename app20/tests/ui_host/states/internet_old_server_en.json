@@ -1,0 +1,10 @@
+{
+ // [3.7 T-CILA4] ruling 312: the same row in English (app_state.cpp row_of)
+ "base": "internet",
+ "internet": {
+  "rooms": [
+   { "room_id": "surum-3.1", "name": "Old version server", "host_name": "Server", "players": 0, "in_game": false, "compatible": false }
+  ]
+ },
+ "settings": { "language": "en" }
+}

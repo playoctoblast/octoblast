@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- IOS-1 (docs/v35/IOS-1.md): the Octoblast iPad/iPhone app (@OCTO_CHANNEL@ channel). Free Personal Team: no entitlements
+     beyond get-task-allow (no JIT, no multicast, no app groups). -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>@OCTO_APP_NAME@</string>
+	<key>CFBundleExecutable</key>
+	<string>@OCTO_EXE@</string>
+	<key>CFBundleIdentifier</key>
+	<string>@OCTO_BUNDLE_ID@</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>@OCTO_APP_NAME@</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@OCTO_VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@OCTO_BUILD@</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>MinimumOSVersion</key>
+	<string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
+	<!-- s64 (ruling 175): the save folder (the app's Documents) shows in the Files app -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- LAN rooms: discovery broadcast + unicast sweep and the room's UDP/TCP to a local address ask for the Local Network
+	     permission (IOS-DAG F8). Texts: ruling 424 (docs/v35/IOS-1.md). -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>@OCTO_LOCALNET_EN@</string>
+	<!-- Q-IOS3: shown by the system at the first use of voice chat, never at the start -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>@OCTO_MIC_EN@</string>
+	<!-- Q-IOS4, P-GALERI: a finished video goes to Photos (add only; the app never reads the library) -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>@OCTO_PHOTOS_EN@</string>
+	<!-- Q-KOL: the app plays with game controllers (what Xcode's Game Controllers capability writes; no entitlement) -->
+	<key>GCSupportsControllerUserInteraction</key>
+	<true/>
+	<key>GCSupportedGameControllers</key>
+	<array>
+		<dict>
+			<key>ProfileName</key>
+			<string>ExtendedGamepad</string>
+		</dict>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UIStatusBarHidden</key>
+	<true/>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+{
+ // [3.7 Z-ANAHTAR] Ayarlar with the "Spiker" row under "Sesli sohbet", as every computer and phone shows it
+ "base": "settings",
+ "own_key": { "available": true },
+ "voice": {"available": true, "enabled": true, "volume": 80, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "toggle_key": "M", "toggle_key_label": "M", "ptt_pad_label": "LT / ZL"}
+}

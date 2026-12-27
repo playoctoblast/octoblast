@@ -1,0 +1,9 @@
+{
+ // [SEY-9] the watched match did not play the same on this device (owner-approved text, 17 Nov); the next match is watched
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "problem": {
+  "title": ["Bu oyun bu cihazda aynı oynanmadı.", "This game did not play the same on this device."],
+  "action": ["Sonraki oyun izlenecek.", "The next game will be shown."]
+ }
+}

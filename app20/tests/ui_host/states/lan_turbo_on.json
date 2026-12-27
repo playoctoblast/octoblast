@@ -1,0 +1,16 @@
+{
+ // [3.6 TURBO-BOMBA] LAN "Oda kur" with the room's "Turbo bomba" switched on and "Yetişme payı" on 4
+ "base": "lan",
+ "settings": {
+  "room_lcap_l": 6,
+  "room_cush": 4,
+  "room_turbo": 2
+ },
+ "lan": {
+  "rooms": [
+   {
+    "l_max": 5
+   }
+  ]
+ }
+}

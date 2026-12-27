@@ -1,0 +1,7 @@
+{
+ // [v3.1 SWPARTY] C2: a Switch that hosts neither room kind ("nolanhost" + "noinethost" NRO) only joins: "Odaya katıl"
+ "base": "party",
+ "platform": { "preset": "switch", "online_party": true, "can_host_lan": false, "can_host_internet": false },
+ "input": { "last_device": "pad" },
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 } ] }
+}

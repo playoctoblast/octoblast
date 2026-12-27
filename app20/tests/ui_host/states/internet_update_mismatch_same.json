@@ -1,0 +1,11 @@
+{
+ // [3.5 SURUM-BILDIRIM] the same refusal without a newer release (the server announces this app's own build): the Sorun card as before
+ "base": "internet",
+ "update": { "known": true, "version": "2.2.0", "build": 1234 },
+ "problem": {
+  "code": "build_mismatch",
+  "title": [ "Sunucu bu oyunu odaya almadı: sürümler farklı", "The server did not let this game into the room: different versions" ],
+  "action": [ "Odadaki herkes aynı sürümü kullanmalı.", "Everyone in the room must use the same version." ],
+  "version_refusal": true
+ }
+}

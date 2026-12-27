@@ -1,0 +1,13 @@
+{
+ // [v3.1 LDN-7] the Kablosuz card "mitm" (host/switch/ldn/ldn_cards.cpp, the same texts as the console)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": {
+  "wireless": true,
+  "rooms": [],
+  "seconds_in_screen": 3
+ },
+ "ldn_card": "mitm",
+ "problem": { "detail": "start-up probe: ldn_mitm SUSPECTED (app20.log, [blt2][switch][ldn] ldn_mitm:)" }
+}

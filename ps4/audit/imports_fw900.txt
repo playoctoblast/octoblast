@@ -1,0 +1,250 @@
+# ps4/audit/imports_fw900.txt -- allow-list of the PS4 app's dynamic imports (ps4/tools/audit_imports.py; PS4-8 round 1).
+# Each import of blt2_app20_ps4.elf must be listed with its library and the evidence that it resolves on firmware 9.00.
+# A NEW import fails the build (ps4/tools/build_app.sh) until it is added here WITH evidence. Background: the 0101 package
+# called sceNetInit while libSceNet was not loaded and crashed (PRX_NOT_RESOLVED_FUNCTION, 15 Nov 2026); see docs/v35/PS4-8.md.
+# Evidence words: "ps4present" = in the import table of ps4present.elf (PS4-5), which ran on this console on 15 Nov 2026
+# (imports bind lazily, so this proves the NID exists for the functions it called and that the import table loads);
+# "called:" = a console run called it; "name-resolved:" = sceKernelDlsym found it in the loaded module on 9.00;
+# "UNPROVEN" = no console evidence yet: kept off the startup path where possible, listed in docs/v35/PS4-8.md K-IMP.
+#
+# module <library> <who loads it before the first call>
+module libkernel auto (loaded at process start: module list of the 15 Nov crash report)
+module libSceLibcInternal auto (process start)
+module libSceSysmodule auto (process start)
+module libSceSystemService sdl PS4_LoadModules SYSTEM_SERVICE in SDL_Init; main_ps4 ps4_exit_now loads it itself before SDL is up
+module libSceUserService sdl PS4_LoadModules USER_SERVICE
+module libScePad sdl PS4_LoadModules PAD
+module libSceAudioOut sdl PS4_LoadModules AUDIOOUT
+module libScePigletv2VSH sdl PS4_PigletInit sceKernelLoadStartModule
+module libSceNet main_ps4 load_net (sysmodule NET 0x8000001C; sceNetInit by sceKernelDlsym; the resolver only after ps4_dns_set_net_ready)
+#
+# [3.5 PS4-11] NOT imports, listed here so the next reader finds them: voice chat's console calls are taken BY NAME with sceKernelDlsym
+# from the loaded modules (main_ps4.cpp load_voice_devices), after sceSysmoduleLoadModuleInternal(0x80000002 = INTERNAL_AUDIOIN, the
+# call SDL makes for AUDIOOUT with 0x80000001; already an import above). The eboot has no new import and no libSceAudioIn entry in
+# NEEDED: a console without the module or a name gives "no microphone" (listen only), never PRX_NOT_RESOLVED_FUNCTION.
+#   libSceAudioIn   sceAudioInInit sceAudioInOpen sceAudioInInput sceAudioInClose   UNPROVEN (module id, names, signatures: the PS4-11 console session)
+#   libSceAudioOut  sceAudioOutInit sceAudioOutOpen sceAudioOutOutput sceAudioOutClose sceAudioOutSetVolume   (imports above, proven by the PS4-8 series; here by name)
+#
+# <symbol> <library> <evidence>
+__error libkernel ps4present
+__pthread_cleanup_pop_imp libkernel ps4present
+__pthread_cleanup_push_imp libkernel ps4present
+__tls_get_addr libkernel ps4present
+_exit libkernel ps4present
+_fstatfs libkernel ps4present
+_read libkernel ps4present
+_readv libkernel ps4present
+_write libkernel ps4present
+_writev libkernel ps4present
+accept libkernel UNPROVEN libkernel POSIX export; not on the startup path (PS4-10: only when the player hosts a LAN room: the in-process LAN server; the loopback probe is off on the PS4)
+bind libkernel ps4present
+chdir libkernel ps4present
+clock_getres libkernel ps4present
+clock_gettime libkernel ps4present
+close libkernel ps4present
+connect libkernel ps4present
+eglBindAPI libScePigletv2VSH ps4present
+eglChooseConfig libScePigletv2VSH ps4present
+eglCreateContext libScePigletv2VSH ps4present
+eglCreatePbufferSurface libScePigletv2VSH ps4present
+eglCreateWindowSurface libScePigletv2VSH ps4present
+eglDestroyContext libScePigletv2VSH ps4present
+eglDestroySurface libScePigletv2VSH ps4present
+eglGetConfigAttrib libScePigletv2VSH ps4present
+eglGetDisplay libScePigletv2VSH ps4present
+eglGetError libScePigletv2VSH ps4present
+eglGetProcAddress libScePigletv2VSH ps4present
+eglInitialize libScePigletv2VSH ps4present
+eglMakeCurrent libScePigletv2VSH ps4present
+eglQueryAPI libScePigletv2VSH ps4present
+eglQueryString libScePigletv2VSH ps4present
+eglSwapBuffers libScePigletv2VSH ps4present
+eglSwapInterval libScePigletv2VSH ps4present
+eglTerminate libScePigletv2VSH ps4present
+eglWaitGL libScePigletv2VSH ps4present
+eglWaitNative libScePigletv2VSH ps4present
+fchmod libkernel ps4present
+fcntl libkernel ps4present
+fstat libkernel ps4present
+fsync libkernel called: probe_sys 01.06 file step ok on 9.00 (S8, 9 Nov 2026); app: probe_writable, bundle import
+ftruncate libkernel ps4present
+getdents libkernel ps4present
+getpid libkernel called: probe_sys 01.06 on 9.00 (S8); app: temp names in probe_writable / save write / random MAC
+getsockname libkernel ps4present
+getsockopt libkernel called: probe_sys 01.06 net steps on 9.00 (S8); app: tcp_connect (rooms, PS4-10)
+gettimeofday libkernel ps4present
+glActiveTexture libScePigletv2VSH ps4present
+glAttachShader libScePigletv2VSH ps4present
+glBindAttribLocation libScePigletv2VSH ps4present
+glBindBuffer libScePigletv2VSH ps4present
+glBindFramebuffer libScePigletv2VSH ps4present
+glBindTexture libScePigletv2VSH ps4present
+glBlendEquationSeparate libScePigletv2VSH ps4present
+glBlendFuncSeparate libScePigletv2VSH ps4present
+glBufferData libScePigletv2VSH ps4present
+glBufferSubData libScePigletv2VSH ps4present
+glCheckFramebufferStatus libScePigletv2VSH ps4present
+glClear libScePigletv2VSH ps4present
+glClearColor libScePigletv2VSH ps4present
+glCompileShader libScePigletv2VSH ps4present
+glCreateProgram libScePigletv2VSH ps4present
+glCreateShader libScePigletv2VSH ps4present
+glDeleteBuffers libScePigletv2VSH ps4present
+glDeleteFramebuffers libScePigletv2VSH ps4present
+glDeleteProgram libScePigletv2VSH ps4present
+glDeleteShader libScePigletv2VSH ps4present
+glDeleteTextures libScePigletv2VSH ps4present
+glDisable libScePigletv2VSH ps4present
+glDisableVertexAttribArray libScePigletv2VSH ps4present
+glDrawArrays libScePigletv2VSH ps4present
+glEnable libScePigletv2VSH ps4present
+glEnableVertexAttribArray libScePigletv2VSH ps4present
+glFinish libScePigletv2VSH ps4present
+glFramebufferTexture2D libScePigletv2VSH ps4present
+glGenBuffers libScePigletv2VSH ps4present
+glGenFramebuffers libScePigletv2VSH ps4present
+glGenTextures libScePigletv2VSH ps4present
+glGetAttribLocation libScePigletv2VSH ps4present
+glGetError libScePigletv2VSH ps4present
+glGetIntegerv libScePigletv2VSH ps4present
+glGetProgramInfoLog libScePigletv2VSH ps4present
+glGetProgramiv libScePigletv2VSH ps4present
+glGetShaderInfoLog libScePigletv2VSH ps4present
+glGetShaderiv libScePigletv2VSH ps4present
+glGetString libScePigletv2VSH ps4present
+glGetUniformLocation libScePigletv2VSH ps4present
+glLinkProgram libScePigletv2VSH ps4present
+glPixelStorei libScePigletv2VSH ps4present
+glReadPixels libScePigletv2VSH ps4present
+glScissor libScePigletv2VSH ps4present
+glShaderBinary libScePigletv2VSH ps4present
+glShaderSource libScePigletv2VSH ps4present
+glTexImage2D libScePigletv2VSH ps4present
+glTexParameteri libScePigletv2VSH ps4present
+glTexSubImage2D libScePigletv2VSH ps4present
+glUniform1i libScePigletv2VSH ps4present
+glUniform4f libScePigletv2VSH ps4present
+glUniformMatrix4fv libScePigletv2VSH ps4present
+glUseProgram libScePigletv2VSH ps4present
+glVertexAttribPointer libScePigletv2VSH ps4present
+glViewport libScePigletv2VSH ps4present
+htonl libkernel ps4present
+htons libkernel ps4present
+inet_pton libkernel ps4present
+ioctl libkernel ps4present
+kill libkernel UNPROVEN libkernel POSIX export; startup path: blt2_save_configure (first call 0102, stage app/session)
+listen libkernel UNPROVEN libkernel POSIX export; not on the startup path (PS4-10: only when the player hosts a LAN room: the in-process LAN server, tcp_port_free; the loopback probe is off on the PS4)
+lseek libkernel ps4present
+lstat libkernel ps4present
+madvise libkernel ps4present
+mkdir libkernel ps4present
+mmap libkernel ps4present
+mprotect libkernel ps4present
+munmap libkernel ps4present
+nanosleep libkernel ps4present
+ntohl libkernel UNPROVEN libkernel export; startup path: app::net::local_ipv4 (first call 0102, stage app)
+ntohs libkernel ps4present
+open libkernel ps4present
+poll libkernel ps4present
+pthread_attr_init libkernel ps4present
+pthread_attr_setdetachstate libkernel ps4present
+pthread_attr_setstacksize libkernel ps4present
+pthread_cond_broadcast libkernel ps4present
+pthread_cond_destroy libkernel ps4present
+pthread_cond_init libkernel UNPROVEN libkernel POSIX export; zstd multithread pools only (savestate compression; first call 0102 if used)
+pthread_cond_signal libkernel ps4present
+pthread_cond_timedwait libkernel ps4present
+pthread_cond_wait libkernel ps4present
+pthread_create libkernel ps4present
+pthread_detach libkernel ps4present
+pthread_equal libkernel ps4present
+pthread_getschedparam libkernel ps4present
+pthread_getspecific libkernel ps4present
+pthread_join libkernel ps4present
+pthread_key_create libkernel ps4present
+pthread_mutex_destroy libkernel ps4present
+pthread_mutex_init libkernel ps4present
+pthread_mutex_lock libkernel ps4present
+pthread_mutex_trylock libkernel ps4present
+pthread_mutex_unlock libkernel ps4present
+pthread_mutexattr_destroy libkernel ps4present
+pthread_mutexattr_init libkernel ps4present
+pthread_mutexattr_settype libkernel ps4present
+pthread_rwlock_rdlock libkernel ps4present
+pthread_rwlock_unlock libkernel ps4present
+pthread_rwlock_wrlock libkernel ps4present
+pthread_self libkernel ps4present
+pthread_set_name_np libkernel ps4present
+pthread_setcancelstate libkernel ps4present
+pthread_setcanceltype libkernel ps4present
+pthread_setschedparam libkernel ps4present
+pthread_setspecific libkernel ps4present
+pthread_sigmask libkernel ps4present
+raise libkernel ps4present
+read libkernel ps4present
+recv libkernel called: probe_sys 01.06 net-mac-tcp ok on 9.00 (S8); app: TCP lobby client (rooms, PS4-10)
+recvfrom libkernel ps4present
+rename libkernel ps4present
+rmdir libkernel ps4present
+sceAudioOutClose libSceAudioOut ps4present
+sceAudioOutInit libSceAudioOut ps4present
+sceAudioOutOpen libSceAudioOut ps4present
+sceAudioOutOutput libSceAudioOut ps4present
+sceAudioOutSetVolume libSceAudioOut name-resolved: PS4-1f probe_sdl took it with sceKernelDlsym from libSceAudioOut on 9.00 (KONSOL-PS4-S7 heard series 3-6); first PLT call 0102 (SDL audio open)
+sceKernelDebugOutText libkernel ps4present
+sceKernelDlsym libkernel ps4present
+sceKernelGetCurrentCpu libkernel ps4present
+sceKernelGetFsSandboxRandomWord libkernel ps4present
+sceKernelGetModuleInfo libkernel ps4present
+sceKernelGetModuleList libkernel ps4present
+sceKernelIsNeoMode libkernel called: S8 interpreter bench logged "NeoMode 0" on 9.00 (9 Nov 2026, evidence ps4_s8_20261109)
+sceKernelLoadStartModule libkernel ps4present
+sceKernelMmap libkernel ps4present
+sceKernelMprotect libkernel ps4present
+sceKernelMunmap libkernel ps4present
+sceKernelSleep libkernel ps4present
+sceKernelStopUnloadModule libkernel ps4present
+sceNetGetDnsInfo libSceNet ps4present
+sceNetPoolCreate libSceNet UNPROVEN; only after load_net (ps4_dns_set_net_ready): libc_dns ps4_resolve, host names (rooms, PS4-10)
+sceNetResolverCreate libSceNet UNPROVEN; only after load_net: libc_dns ps4_resolve (rooms, PS4-10)
+sceNetResolverDestroy libSceNet UNPROVEN; only after load_net: libc_dns ps4_resolve (rooms, PS4-10)
+sceNetResolverStartNtoa libSceNet UNPROVEN; only after load_net: libc_dns ps4_resolve (rooms, PS4-10)
+scePadClose libScePad ps4present
+scePadInit libScePad ps4present
+scePadOpen libScePad ps4present
+scePadReadState libScePad ps4present
+scePadSetLightBar libScePad ps4present
+scePadSetVibration libScePad ps4present
+scePigletGetConfigurationVSH libScePigletv2VSH ps4present
+scePigletSetConfigurationVSH libScePigletv2VSH ps4present
+sceSysmoduleLoadModuleInternal libSceSysmodule ps4present
+sceSystemServiceHideSplashScreen libSceSystemService ps4present
+sceSystemServiceLoadExec libSceSystemService ps4present
+sceUserServiceGetLoginUserIdList libSceUserService ps4present
+sceUserServiceInitialize libSceUserService ps4present
+sched_get_priority_max libkernel ps4present
+sched_get_priority_min libkernel ps4present
+sched_yield libkernel ps4present
+select libkernel ps4present
+sem_destroy libkernel ps4present
+sem_getvalue libkernel ps4present
+sem_init libkernel ps4present
+sem_post libkernel ps4present
+sem_timedwait libkernel ps4present
+sem_trywait libkernel ps4present
+sem_wait libkernel ps4present
+send libkernel called: probe_sys 01.06 net-mac-tcp ok on 9.00 (S8); app: TCP lobby client (rooms, PS4-10)
+sendto libkernel ps4present
+setsockopt libkernel ps4present
+sigaction libkernel ps4present
+sigaddset libkernel ps4present
+sigemptyset libkernel ps4present
+signal libkernel ps4present
+sigprocmask libkernel ps4present
+socket libkernel ps4present
+stat libkernel ps4present
+sysconf libkernel ps4present
+sysctlbyname libkernel called: probe_sys 01.06 entropy step (kern.arandom) on 9.00 (S8); app: ps4_fill_random
+truncate libkernel ps4present
+unlink libkernel ps4present
+write libkernel called: probe_sys 01.06 file step ok on 9.00 (S8); app: probe_writable, save write

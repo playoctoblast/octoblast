@@ -1,0 +1,10 @@
+{
+ // [3.7 V-LISANS] Hakkında, the licence list of the Switch build
+ "base": "advanced",
+ "voice": {"available": true},
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "list", "serial": 2 },
+  { "verb": "ui_about_product", "arg": "4", "serial": 3 }
+ ]
+}

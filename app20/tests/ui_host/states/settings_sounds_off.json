@@ -1,0 +1,5 @@
+{
+ // [B1] Ayarlar with "Menü sesleri" off (the candidate set row is greyed)
+ "base": "settings",
+ "settings": { "menu_sounds": false, "menu_sound_set": 2 }
+}

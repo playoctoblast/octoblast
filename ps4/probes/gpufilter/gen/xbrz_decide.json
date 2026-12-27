@@ -1,0 +1,26 @@
+{
+ "descriptors": "imm",
+ "inputs": [
+  {
+   "name": "v_texCoord",
+   "type": "float2"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "gl_FragColor",
+   "type": "float4"
+  }
+ ],
+ "stage": "fragment",
+ "textures": [
+  {
+   "name": "uSrc",
+   "resource": 0
+  },
+  {
+   "name": "uInfo",
+   "resource": 1
+  }
+ ]
+}

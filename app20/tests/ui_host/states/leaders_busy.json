@@ -1,0 +1,110 @@
+{
+ // [3.7 W-LIDER] Liderlik Tablosu fixture
+ "base": "home",
+ "state": "leaders",
+ "stats": {
+  "available": true,
+  "state": "ready",
+  "on": true,
+  "busy": true,
+  "note": "limit",
+  "rows": [
+   {
+    "rank": 1,
+    "name": "Bomber1",
+    "device": "macOS",
+    "v": [
+     40,
+     20,
+     60,
+     90,
+     30,
+     0,
+     2,
+     1,
+     3,
+     7,
+     1,
+     15,
+     120,
+     2,
+     1,
+     8
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Çağrışım",
+    "device": "Windows",
+    "v": [
+     37,
+     18,
+     55,
+     85,
+     31,
+     1,
+     2,
+     1,
+     3,
+     7,
+     1,
+     15,
+     120,
+     2,
+     1,
+     7
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Oyuncu3",
+    "device": "Android Redmi A1",
+    "v": [
+     34,
+     16,
+     50,
+     80,
+     32,
+     2,
+     2,
+     1,
+     3,
+     7,
+     1,
+     15,
+     120,
+     2,
+     1,
+     6
+    ],
+    "mine": true
+   }
+  ],
+  "mine": [
+   {
+    "rank": 3,
+    "name": "Oyuncu3",
+    "device": "Android Redmi A1",
+    "v": [
+     34,
+     16,
+     50,
+     80,
+     32,
+     2,
+     2,
+     1,
+     3,
+     7,
+     1,
+     15,
+     120,
+     2,
+     1,
+     6
+    ],
+    "mine": true
+   }
+  ]
+ }
+}

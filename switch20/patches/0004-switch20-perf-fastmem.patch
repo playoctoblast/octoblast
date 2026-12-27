@@ -1,0 +1,477 @@
+diff --git a/src/ARMJIT_Memory.cpp b/src/ARMJIT_Memory.cpp
+index 157f4e0..9220d19 100644
+--- a/src/ARMJIT_Memory.cpp
++++ b/src/ARMJIT_Memory.cpp
+@@ -116,12 +116,14 @@ using Platform::LogLevel;
+ #endif
+ 
+ #if defined(__SWITCH__)
+-// blt2 switch20 (E10): the upstream Switch fastmem fault handler here predates
+-// the NDS-instance refactor (it uses NDS::CurCPU, Melon::FaultHandler and
+-// static FastMem*Start) and no longer compiles. E10 runs the JIT with
+-// FastMemory OFF on the Switch (IsFastMemSupported() returns false), so no
+-// fault is ever expected; the frontend (switch20/src/main_switch.cpp) owns
+-// __libnx_exception_handler and writes crash reports to the SD card.
++// blt2 switch20 (0004): the upstream Switch fastmem fault handler here predated
++// the NDS-instance refactor. It is rewritten as ARMJIT_Memory::HandleSwitchFault
++// (below, after FaultHandler); the frontend's __libnx_exception_handler calls it
++// first and writes its crash report only when it returns false.
++extern "C" void ARM_RestoreContext(u64* registers) __attribute__((noreturn));
++bool ARMJIT_Memory::Blt2SwitchFastMemWanted = false;
++bool ARMJIT_Memory::Blt2SwitchFastMemActive = false;
++ARMJIT_Memory::Blt2SwitchStatsT ARMJIT_Memory::Blt2SwitchStats = {};
+ 
+ #elif defined(_WIN32)
+ 
+@@ -709,11 +711,12 @@ u32 ARMJIT_Memory::PageShift = 0;
+ bool ARMJIT_Memory::IsFastMemSupported()
+ {
+ #if defined(__SWITCH__)
+-    // blt2 switch20 (E10): FastMemory off on the Switch (the upstream fault
+-    // handler is bit-rotted, see above); 4 KiB pages for the code tracking
++    // blt2 switch20 (0004): FastMemory on the Switch only when the constructor
++    // brought the mapping up and the fault round trip self-test passed;
++    // 4 KiB pages for the code tracking
+     PageSize = RegularPageSize;
+     PageShift = __builtin_ctz(RegularPageSize);
+-    return false;
++    return Blt2SwitchFastMemActive;
+ #elif defined(__APPLE__) || defined(__OpenBSD__)
+     return false;
+ #else
+@@ -816,25 +819,233 @@ bool ARMJIT_Memory::FaultHandler(FaultDescription& faultDesc, melonDS::NDS& nds)
+     return false;
+ }
+ 
++#if defined(__SWITCH__)
++// ---- blt2 switch20 (0004): Switch FastMemory ---------------------------------
++
++[[noreturn]] static void Blt2SwitchResume(ThreadExceptionDump* ctx, u64 pc)
++{
++    // ARM_RestoreContext (ARMJIT_Linkage.S) reloads x0..x30, sp and jumps to
++    // pc; the kernel side of the exception is already finished (libnx's
++    // __libnx_exception_entry calls svcReturnFromException before it runs the
++    // handler), so jumping back into the JIT code is legal and repeatable.
++    alignas(16) u64 regs[34];
++    for (int i = 0; i < 29; i++)
++        regs[i] = ctx->cpu_gprs[i].x;
++    regs[29] = ctx->fp.x;
++    regs[30] = ctx->lr.x;
++    regs[31] = ctx->sp.x;
++    regs[32] = pc;
++    regs[33] = 0;
++    ARM_RestoreContext(regs);
++}
++
++static u8* volatile Blt2SelfTestAddr = nullptr;
++static u8* volatile Blt2SelfTestSrc = nullptr;
++static volatile bool Blt2SelfTestArmed = false;
++
++bool ARMJIT_Memory::HandleSwitchFault(ThreadExceptionDump* ctx)
++{
++    const u64 t0 = armGetSystemTick();
++    const u64 far = ctx->far.x;
++
++    // the constructor's own round-trip test (SwitchSelfTest): map the test page
++    // and retry the very same instruction
++    if (Blt2SelfTestArmed && far == (u64)Blt2SelfTestAddr)
++    {
++        Blt2SelfTestArmed = false;
++        Result r = svcMapProcessMemory(Blt2SelfTestAddr, envGetOwnProcessHandle(), (u64)Blt2SelfTestSrc, 0x1000);
++        Blt2SwitchStats.SelfTestRc = r;
++        Blt2SwitchStats.SelfTestHits++;
++        if (R_FAILED(r))
++            return false;
++        Blt2SwitchResume(ctx, ctx->pc.x);
++    }
++
++    if (!Blt2SwitchFastMemActive)
++        return false;
++    melonDS::NDS* nds = melonDS::NDS::Current;
++    if (!nds)
++        return false;
++    ARMJIT_Memory& mem = nds->JIT.Memory;
++    const u64 base = (u64)(nds->CurCPU == 0 ? mem.FastMem9Start : mem.FastMem7Start);
++    if (!base || far < base || far - base >= AddrSpaceSize)
++        return false;
++
++    FaultDescription desc {};
++    desc.EmulatedFaultAddr = (u32)(far - base);
++    desc.FaultPC = (u8*)ctx->pc.x;
++
++    const u8* status = nds->CurCPU == 0 ? mem.MappingStatus9 : mem.MappingStatus7;
++    const bool wasUnmapped = status[desc.EmulatedFaultAddr >> PageShift] == memstate_Unmapped;
++    if (!FaultHandler(desc, *nds))
++        return false;
++
++    Blt2SwitchStats.Faults++;
++    if (wasUnmapped && status[desc.EmulatedFaultAddr >> PageShift] != memstate_Unmapped)
++        Blt2SwitchStats.Maps++;
++    else
++        Blt2SwitchStats.Rewrites++;
++    if (Blt2SwitchStats.Faults <= 6)
++        Log(LogLevel::Info, "[switch20] fm fault #%llu cpu%d ds addr %08x pc=%p -> %s\n",
++            (unsigned long long)Blt2SwitchStats.Faults, nds->CurCPU, desc.EmulatedFaultAddr, ctx->pc.x,
++            wasUnmapped ? "mapped/rewritten" : "rewritten to slow path");
++    Blt2SwitchStats.HandlerTicks += armGetSystemTick() - t0;
++    Blt2SwitchResume(ctx, (u64)desc.FaultPC);
++}
++
++bool ARMJIT_Memory::SwitchSetupFastMem() noexcept
++{
++    const Handle proc = envGetOwnProcessHandle();
++    Blt2SwitchStats.SetupStage = 1;
++    u8* cm = nullptr;
++    void* f9 = nullptr;
++    void* f7 = nullptr;
++    VirtmemReservation* r9 = nullptr;
++    VirtmemReservation* r7 = nullptr;
++    bool aliasMapped = false;
++    bool ok = false;
++
++    virtmemLock();
++    do
++    {
++        cm = (u8*)virtmemFindCodeMemory(MemoryTotalSize, 0x1000);
++        if (!cm) { Blt2SwitchStats.SetupRc[0] = 0xFFFF0001; break; }
++        Result rc = svcMapProcessCodeMemory(proc, (u64)cm, (u64)MemoryBaseHeap, MemoryTotalSize);
++        Blt2SwitchStats.SetupRc[0] = rc;
++        if (R_FAILED(rc)) break;
++        aliasMapped = true;
++        rc = svcSetProcessMemoryPermission(proc, (u64)cm, MemoryTotalSize, Perm_Rw);
++        Blt2SwitchStats.SetupRc[1] = rc;
++        if (R_FAILED(rc)) break;
++        // reserve the first area before looking for the second (virtmemFindAslr
++        // only avoids reservations and mapped memory)
++        f9 = virtmemFindAslr(AddrSpaceSize, 0x1000);
++        if (!f9) { Blt2SwitchStats.SetupRc[2] = 0xFFFF0002; break; }
++        r9 = virtmemAddReservation(f9, AddrSpaceSize);
++        f7 = r9 ? virtmemFindAslr(AddrSpaceSize, 0x1000) : nullptr;
++        if (!f7) { Blt2SwitchStats.SetupRc[2] = 0xFFFF0003; break; }
++        r7 = virtmemAddReservation(f7, AddrSpaceSize);
++        if (!r7) { Blt2SwitchStats.SetupRc[2] = 0xFFFF0004; break; }
++        ok = true;
++    } while (false);
++
++    if (!ok)
++    {
++        if (r7) virtmemRemoveReservation(r7);
++        if (r9) virtmemRemoveReservation(r9);
++        virtmemUnlock();
++        if (aliasMapped)
++            svcUnmapProcessCodeMemory(proc, (u64)cm, (u64)MemoryBaseHeap, MemoryTotalSize);
++        return false;
++    }
++    virtmemUnlock();
++
++    MemoryBaseCodeMem = cm;
++    MemoryBase = cm;            // all accessors now use the RW alias
++    FastMem9Start = f9;
++    FastMem7Start = f7;
++    FastMem9Reservation = r9;
++    FastMem7Reservation = r7;
++    Log(LogLevel::Info, "[switch20] FastMemory setup: alias rw=%p (heap block %p), arm9 area %p, arm7 area %p\n",
++        cm, MemoryBaseHeap, f9, f7);
++    return true;
++}
++
++bool ARMJIT_Memory::SwitchSelfTest() noexcept
++{
++    // a real fault round trip through __libnx_exception_handler -> HandleSwitchFault
++    // -> ARM_RestoreContext, before any JIT code exists
++    const Handle proc = envGetOwnProcessHandle();
++    u8* src = MemoryBaseCodeMem + 0x1000;
++    u8* dst = (u8*)FastMem9Start + 0x2000;
++    const u32 magic = 0xB172C0DE, magic2 = 0x5A17E5E7;
++    *(volatile u32*)src = magic;
++    Blt2SelfTestAddr = dst;
++    Blt2SelfTestSrc = src;
++    Blt2SwitchStats.SelfTestHits = 0;
++    Blt2SwitchStats.SelfTestRc = 0xFFFFFFFF;
++    Blt2SelfTestArmed = true;
++    u32 v = 0;
++    asm volatile("ldr %w0, [%1]" : "=&r"(v) : "r"(dst) : "memory", "x17", "x18");
++    bool ok = Blt2SwitchStats.SelfTestHits == 1 && R_SUCCEEDED(Blt2SwitchStats.SelfTestRc) && v == magic;
++    Log(LogLevel::Info, "[switch20] FastMemory selftest read: hits %llu rc 0x%x value 0x%08x (want 0x%08x)\n",
++        (unsigned long long)Blt2SwitchStats.SelfTestHits, Blt2SwitchStats.SelfTestRc, v, magic);
++    if (ok)
++    {
++        asm volatile("str %w1, [%0]" : : "r"(dst), "r"(magic2) : "memory", "x17", "x18");
++        ok = *(volatile u32*)src == magic2;
++        Log(LogLevel::Info, "[switch20] FastMemory selftest write through the view: %s\n", ok ? "visible in the alias" : "NOT visible");
++    }
++    Blt2SelfTestArmed = false;
++    if (Blt2SwitchStats.SelfTestHits >= 1)
++    {
++        Result ru = svcUnmapProcessMemory(dst, proc, (u64)src, 0x1000);
++        Log(LogLevel::Info, "[switch20] FastMemory selftest unmap rc 0x%x\n", ru);
++        if (R_FAILED(ru))
++            ok = false;
++    }
++    *(volatile u32*)src = 0;
++    if (!ok)
++    {
++        // undo everything: back to the plain heap block
++        virtmemLock();
++        if (FastMem9Reservation) virtmemRemoveReservation(FastMem9Reservation);
++        if (FastMem7Reservation) virtmemRemoveReservation(FastMem7Reservation);
++        virtmemUnlock();
++        svcUnmapProcessCodeMemory(proc, (u64)MemoryBaseCodeMem, (u64)MemoryBaseHeap, MemoryTotalSize);
++        MemoryBase = MemoryBaseHeap;
++        MemoryBaseCodeMem = nullptr;
++        FastMem9Start = FastMem7Start = nullptr;
++        FastMem9Reservation = FastMem7Reservation = nullptr;
++        memset(MemoryBase, 0, MemoryTotalSize);
++    }
++    return ok;
++}
++#endif
++
+ ARMJIT_Memory::ARMJIT_Memory(melonDS::NDS& nds) : NDS(nds)
+ {
+     ARMJIT_Global::Init();
+ #if defined(__SWITCH__)
+-    // blt2 switch20 (E10): FastMemory is off on the Switch, so the DS memory
+-    // regions are plain heap memory (no svcMapProcessCodeMemory alias, no 2 x
+-    // 4 GiB address-space reservations: fewer kernel calls on the first boot)
+-    MemoryBase = (u8*)aligned_alloc(0x1000, MemoryTotalSize);
+-    if (MemoryBase)
+-        memset(MemoryBase, 0, MemoryTotalSize);
++    // blt2 switch20 (0004): the DS memory regions are an aligned_alloc block.
++    // Plain mode (0003): used in place, no kernel calls. FastMemory mode (only
++    // when the frontend asked for it): the block is remapped as code-memory
++    // alias (svcMapProcessCodeMemory, RW) and MemoryBase points at the alias;
++    // two 4 GiB virtmem reservations take the ARM9/ARM7 views that are filled
++    // lazily by the fault handler (svcMapProcessMemory), as in melonDS-switch.
++    MemoryBaseHeap = (u8*)aligned_alloc(0x1000, MemoryTotalSize);
++    if (MemoryBaseHeap)
++        memset(MemoryBaseHeap, 0, MemoryTotalSize);
+     else
+         Log(LogLevel::Error, "[switch20] FATAL: cannot allocate %u bytes of DS memory\n", (unsigned)MemoryTotalSize);
+-    MemoryBaseCodeMem = MemoryBase;
++    MemoryBase = MemoryBaseHeap;
++    MemoryBaseCodeMem = nullptr;
+     FastMem9Reservation = nullptr;
+     FastMem7Reservation = nullptr;
+     FastMem9Start = nullptr;
+     FastMem7Start = nullptr;
+     PageSize = RegularPageSize;
+     PageShift = __builtin_ctz(RegularPageSize);
++    Blt2SwitchFastMemActive = false;
++    Blt2SwitchStats = {};
++    if (Blt2SwitchFastMemWanted && MemoryBaseHeap)
++    {
++        if (SwitchSetupFastMem() && SwitchSelfTest())
++        {
++            Blt2SwitchFastMemActive = true;
++            Blt2SwitchStats.SetupStage = 2;
++            Log(LogLevel::Info, "[switch20] FastMemory ON: alias=%p fastmem9=%p fastmem7=%p\n",
++                MemoryBaseCodeMem, FastMem9Start, FastMem7Start);
++        }
++        else
++        {
++            Log(LogLevel::Error, "[switch20] FastMemory setup failed (stage rc %x/%x/%x/%x, selftest rc %x): plain mode\n",
++                Blt2SwitchStats.SetupRc[0], Blt2SwitchStats.SetupRc[1], Blt2SwitchStats.SetupRc[2],
++                Blt2SwitchStats.SetupRc[3], Blt2SwitchStats.SelfTestRc);
++            Blt2SwitchStats.SetupStage = 1;
++            // SwitchSetupFastMem undid its partial work: MemoryBase is the heap block again
++        }
++    }
+ #elif defined(_WIN32)
+     if (virtualAlloc2Ptr)
+     {
+@@ -898,8 +1109,13 @@ ARMJIT_Memory::ARMJIT_Memory(melonDS::NDS& nds) : NDS(nds)
+ ARMJIT_Memory::~ARMJIT_Memory() noexcept
+ {
+ #if defined(__SWITCH__)
+-    free(MemoryBase);
++    // blt2 switch20 (0004): in FastMemory mode the views and the code-memory
++    // alias are left in place (the process ends right after the NDS is torn
++    // down; unmapping needs the ARM objects that are already gone here)
++    if (!Blt2SwitchFastMemActive)
++        free(MemoryBaseHeap);
+     MemoryBase = nullptr;
++    MemoryBaseHeap = nullptr;
+ #elif defined(_WIN32)
+     if (virtualAlloc2Ptr)
+     {
+diff --git a/src/ARMJIT_Memory.h b/src/ARMJIT_Memory.h
+index 4bf660e..1d3625b 100644
+--- a/src/ARMJIT_Memory.h
++++ b/src/ARMJIT_Memory.h
+@@ -144,6 +144,27 @@ public:
+     static void RegisterFaultHandler();
+     static void UnregisterFaultHandler();
+ 
++#if defined(__SWITCH__)
++    // blt2 switch20 (0004): Switch FastMemory. The frontend sets Wanted before
++    // the NDS is constructed; the constructor sets Active when the code-memory
++    // alias, the two 4 GiB reservations and the fault round trip self-test all
++    // worked (otherwise the plain heap mode of 0003 stays in force).
++    // HandleSwitchFault() is called from __libnx_exception_handler: it returns
++    // false when the fault is not ours, and does not return when it is handled
++    // (the faulting context is resumed).
++    struct Blt2SwitchStatsT
++    {
++        u64 Faults, Maps, Rewrites, HandlerTicks, SelfTestHits;
++        u32 SetupRc[4];
++        u32 SelfTestRc;
++        int SetupStage;   // 0 not requested, 1 refused/failed (see rc), 2 active
++    };
++    static bool Blt2SwitchFastMemWanted;
++    static bool Blt2SwitchFastMemActive;
++    static Blt2SwitchStatsT Blt2SwitchStats;
++    static bool HandleSwitchFault(ThreadExceptionDump* ctx);
++#endif
++
+     static u32 PageSize;
+     static u32 PageShift;
+ private:
+@@ -175,6 +196,9 @@ private:
+ #if defined(__SWITCH__)
+     VirtmemReservation* FastMem9Reservation, *FastMem7Reservation;
+     u8* MemoryBaseCodeMem;
++    u8* MemoryBaseHeap = nullptr;   // blt2 switch20 (0004): the aligned_alloc block behind MemoryBaseCodeMem
++    bool SwitchSetupFastMem() noexcept;
++    bool SwitchSelfTest() noexcept;
+ #elif defined(_WIN32)
+     struct VirtmemPlaceholder
+     {
+diff --git a/src/GPU3D_Soft.cpp b/src/GPU3D_Soft.cpp
+index e620270..b10092f 100644
+--- a/src/GPU3D_Soft.cpp
++++ b/src/GPU3D_Soft.cpp
+@@ -24,6 +24,24 @@
+ #include "NDS.h"
+ #include "GPU.h"
+ 
++#ifdef BLT2_PERF
++// blt2 switch20 (0004): per-frame attribution counters read (and reset) by the
++// frontend: wall time of the 3D rasterisation (render thread or inline) and
++// the time the emulation thread waited for the render thread
++#include <atomic>
++#include <chrono>
++namespace melonDS
++{
++std::atomic<unsigned long long> Blt2PerfRaster3dNs{0};
++std::atomic<unsigned long long> Blt2PerfWaitNs{0};
++static inline unsigned long long Blt2PerfNow()
++{
++    return (unsigned long long)std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++}
++#endif
++
+ namespace melonDS
+ {
+ 
+@@ -1740,7 +1758,15 @@ void SoftRenderer3D::RenderPolygons(bool threaded, Polygon** polygons, int npoly
+ void SoftRenderer3D::FinishRendering()
+ {
+     if (RenderThreadRunning.load(std::memory_order_relaxed) && !GPU3D.AbortFrame)
++    {
++#ifdef BLT2_PERF
++        const unsigned long long w0 = Blt2PerfNow();
++#endif
+         Platform::Semaphore_Wait(Sema_RenderDone);
++#ifdef BLT2_PERF
++        Blt2PerfWaitNs.fetch_add(Blt2PerfNow() - w0, std::memory_order_relaxed);
++#endif
++    }
+ }
+ 
+ void SoftRenderer3D::RenderFrame()
+@@ -1760,8 +1786,14 @@ void SoftRenderer3D::RenderFrame()
+     }
+     else if (!FrameIdentical)
+     {
++#ifdef BLT2_PERF
++        const unsigned long long r0 = Blt2PerfNow();
++#endif
+         ClearBuffers();
+         RenderPolygons(false, &GPU3D.RenderPolygonRAM[0], GPU3D.RenderNumPolygons);
++#ifdef BLT2_PERF
++        Blt2PerfRaster3dNs.fetch_add(Blt2PerfNow() - r0, std::memory_order_relaxed);
++#endif
+     }
+ }
+ 
+@@ -1792,8 +1824,14 @@ void SoftRenderer3D::RenderThreadFunc()
+         }
+         else
+         {
++#ifdef BLT2_PERF
++            const unsigned long long r0 = Blt2PerfNow();
++#endif
+             ClearBuffers();
+             RenderPolygons(true, &GPU3D.RenderPolygonRAM[0], GPU3D.RenderNumPolygons);
++#ifdef BLT2_PERF
++            Blt2PerfRaster3dNs.fetch_add(Blt2PerfNow() - r0, std::memory_order_relaxed);
++#endif
+         }
+ 
+         // Tell the main thread that we're done rendering
+@@ -1816,10 +1854,18 @@ u32* SoftRenderer3D::GetLine(int line)
+     if (RenderThreadRunning.load(std::memory_order_relaxed))
+     {
+         if (line < 192)
++        {
+             // We need a scanline, so let's wait for the render thread to finish it.
+             // (both threads process scanlines from top-to-bottom,
+             // so we don't need to wait for a specific row)
++#ifdef BLT2_PERF
++            const unsigned long long w0 = Blt2PerfNow();
++#endif
+             Platform::Semaphore_Wait(Sema_ScanlineCount);
++#ifdef BLT2_PERF
++            Blt2PerfWaitNs.fetch_add(Blt2PerfNow() - w0, std::memory_order_relaxed);
++#endif
++        }
+     }
+ 
+     u32* rawline = &ColorBuffer[(line * ScanlineWidth) + FirstPixelOffset];
+diff --git a/src/GPU_Soft.cpp b/src/GPU_Soft.cpp
+index 861c1a6..8d377ba 100644
+--- a/src/GPU_Soft.cpp
++++ b/src/GPU_Soft.cpp
+@@ -20,6 +20,29 @@
+ #include "GPU_Soft.h"
+ #include "GPU_ColorOp.h"
+ 
++#ifdef BLT2_PERF
++// blt2 switch20 (0004): wall time of SoftRenderer::DrawScanline (2D layers, composition,
++// capture; includes any wait for the threaded 3D renderer, which is counted separately)
++#include <atomic>
++#include <chrono>
++namespace melonDS
++{
++std::atomic<unsigned long long> Blt2PerfDraw2dNs{0};
++namespace
++{
++struct Blt2Draw2dScope
++{
++    std::chrono::steady_clock::time_point t0 = std::chrono::steady_clock::now();
++    ~Blt2Draw2dScope()
++    {
++        Blt2PerfDraw2dNs.fetch_add((unsigned long long)std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now() - t0).count(), std::memory_order_relaxed);
++    }
++};
++}
++}
++#endif
++
+ namespace melonDS
+ {
+ 
+@@ -94,6 +117,9 @@ void SoftRenderer::SetRenderSettings(RendererSettings& settings)
+ 
+ void SoftRenderer::DrawScanline(u32 line)
+ {
++#ifdef BLT2_PERF
++    Blt2Draw2dScope blt2Draw2dScope;
++#endif
+     u32 *dstA, *dstB;
+     u32 dstoffset = 256 * line;
+     if (GPU.ScreenSwap)

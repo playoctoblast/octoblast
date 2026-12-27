@@ -1,0 +1,18 @@
+{
+ // [3.7 T-CILA5] rulings 346/347: Hakkında of a TEST build of the current (clean) WM layer: "Sürüm 3.7 (1234) (TEST · ağ v2)"
+ "base": "advanced",
+ "identity": {
+  "app_title": "Octoblast TEST",
+  "is_test_build": true,
+  "public_brand": true,
+  "version": "3.7",
+  "net_layer": "clean"
+ },
+ "debug_cmds": [
+  {
+   "verb": "ui_about",
+   "arg": "on",
+   "serial": 1
+  }
+ ]
+}

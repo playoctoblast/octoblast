@@ -1,0 +1,17 @@
+{
+ // [3.5 PS4-KURULUMYOL] the PS4's first run after the package: the game file not copied yet (app/ still hands the Switch's
+ // sentence; ui/ replaces it on the PS4); the rows show the console's /data/octoblast/ places (Ps4Platform::display_path)
+ "base": "setup",
+ "platform": {"preset": "ps4"},
+ "input": {"last_device": "pad"},
+ "setup": {
+  "fixed_paths": true,
+  "can_pick": false,
+  "can_drop": false,
+  "files": [
+   {"state": "missing", "path_display": "/data/octoblast/blt2.nds",
+    "problem": ["Dosya yok: SD kartta bu adla bu yolda olmalı.",
+                "Not there: it must be on the SD card under this name and path."]}
+  ]
+ }
+}

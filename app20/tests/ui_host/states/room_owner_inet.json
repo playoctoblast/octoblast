@@ -1,0 +1,18 @@
+{
+ // [3.5 ODA-YETKI] the owner of an internet room whose server takes the owner's powers: "Yönet" on the own seat (hand over, close)
+ "base": "room",
+ "room": {
+  "mode": "internet",
+  "i_am_host": true,
+  "my_slot": 0,
+  "can_kick": true,
+  "can_close": true,
+  "can_transfer": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": true },
+   { "present": true, "slot": 1, "name": "Çağlar", "ready": true, "can_own": true },
+   { "present": true, "slot": 2, "name": "Mert", "ready": true, "can_own": true },
+   { "present": true, "slot": 3, "name": "Gökçe", "owner_slot": 2 }
+  ]
+ }
+}

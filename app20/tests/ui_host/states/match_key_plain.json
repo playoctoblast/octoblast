@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD] another rule (key_mode off): even a stray carrier mask shows nothing
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": false,
+   "key_holders": 8
+  }
+ }
+}

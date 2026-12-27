@@ -1,0 +1,7 @@
+{
+ // [3.6 C-ISTEK] room_lcap_host in English
+ "base": "room",
+ "settings": { "language": "en" },
+ "room": {"lcap": {"present": true, "l_max": 3, "bound": 9, "can_edit": true, "live_l": 7, "live_name": "Veli",
+   "live_text": ["Ping'e göre: 117 ms", "By ping: 117 ms"]}}
+}

@@ -1,0 +1,26 @@
+{
+ // [3.6 C-PAY-ODA] LAN "Oda kur" with the room's "Yetişme payı" on 4 under the ceiling stepper and its suggestion
+ "base": "lan",
+ "settings": {
+  "room_lcap_l": 6,
+  "lcap_last": {
+   "present": true,
+   "rec_l": 4,
+   "slow_pct": 0,
+   "cause": "link",
+   "late_fill": true,
+   "text": [
+    "Son oyun akıcı geçti; Ekin'in bağlantısı dalgalıydı, tuşları geç kaldı. Öneri: 67 ms",
+    "The last game ran smoothly; Ekin's connection was spiky, those keys arrived late. Suggested: 67 ms"
+   ]
+  },
+  "room_cush": 4
+ },
+ "lan": {
+  "rooms": [
+   {
+    "l_max": 5
+   }
+  ]
+ }
+}

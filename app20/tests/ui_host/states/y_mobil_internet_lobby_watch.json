@@ -1,0 +1,12 @@
+{
+ // [3.7 Y-MOBIL] TELEFON-IZLE-LOBI (H-405): a phone's İnternet list with two watchable server rooms in the lobby (one open, one full): "İzle"
+ // stands under "Katıl" / "Dolu" as on the desktop row (ruling 289: a lobby room keeps its İzle = watch the next game)
+ "base": "internet",
+ "platform": { "preset": "android", "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "name": "Oda 1", "host_name": "Oyuncu 1", "in_game": false, "watchable": true, "spectators": 1, "spectators_max": 8 },
+   { "name": "Oda 2", "host_name": "Oyuncu 2", "in_game": false, "players": 8, "max_players": 8, "watchable": true, "spectators": 0, "spectators_max": 8 }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ // [3.5 VI-1] the lobby (before a match): Mert pressed "Odadan çık" -> "Mert odadan çıktı" (an Info toast, text approved 27 Nov 2026);
+ // a pruned member would read "<isim> koptu"
+ "base": "room",
+ "toasts": [
+  { "id": 1, "text": [ "Mert odadan çıktı.", "Mert left the room." ], "kind": "info", "age_s": 1.0 },
+  { "id": 2, "text": [ "Şule koptu.", "Şule dropped." ], "kind": "info", "age_s": 0.5 }
+ ]
+}

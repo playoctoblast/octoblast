@@ -1,0 +1,6 @@
+{
+ // [3.5 SURUM-BILDIRIM] İnternetten Oyna: the internet server announced a newer release (build 99999 > the fixture's own 1234) with a
+ // download line: the "Yeni sürüm var" card comes up once (Tamam / B closes it)
+ "base": "internet",
+ "update": { "known": true, "version": "3.6", "build": 99999, "download": "octoblast.example/indir" }
+}

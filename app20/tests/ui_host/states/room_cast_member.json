@@ -1,0 +1,18 @@
+{
+ // [3.7 P-LANCAST] a member of a LAN room whose owner turned the cast on: the badge (no switch)
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "cast_badge": true,
+  "members": [
+   {
+    "is_me": false
+   },
+   {
+    "is_me": true,
+    "ready": false
+   }
+  ]
+ }
+}

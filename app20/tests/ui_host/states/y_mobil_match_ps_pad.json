@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-MOBIL] PS-SIMGE-MASAUSTU (H-407): a match on Windows with a DualSense pressed last: the menu pill reads "CREATE basılı tut: menü"
+ "base": "match",
+ "platform": { "preset": "windows" },
+ "input": { "last_device": "pad", "pad_ps": 5 }
+}

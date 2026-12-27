@@ -1,0 +1,5 @@
+{
+ // [3.5 SES-AYRI-1] sound off: the three bars dimmed, the values kept; English
+ "base": "settings",
+ "settings": { "language": "en", "sound_on": false, "volume": 70, "music_volume": 25, "effects_volume": 100 }
+}

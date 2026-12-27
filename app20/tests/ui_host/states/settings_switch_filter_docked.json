@@ -1,0 +1,6 @@
+{
+ // [v3-upscale] the Switch docked: the docked mode's own value (xBRZ)
+ "base": "settings",
+ "platform": { "preset": "switch" },
+ "display": { "switch_docked": true, "chosen": "xbrz", "active": "xbrz" }
+}

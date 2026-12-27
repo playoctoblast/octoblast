@@ -1,0 +1,61 @@
+{
+ // [3.7 X-GIRIS H-125] the seat request of a member the match started without: the card stands where the chat was, as for a return
+ "base": "room",
+ "room": {
+  "mode": "internet",
+  "i_am_host": false,
+  "my_slot": 2,
+  "leave_closes": false,
+  "phase": "in_match",
+  "out_of_game": false,
+  "left_out": true,
+  "members": [
+   {
+    "present": true,
+    "slot": 0,
+    "name": "PS4 Ev",
+    "is_host": true,
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 1,
+    "name": "Mert",
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 2,
+    "name": "Telefon",
+    "is_me": true,
+    "conn": "gone",
+    "left": true,
+    "outside": true
+   }
+  ]
+ },
+ "state": "booting",
+ "match": {
+  "spect": {
+   "active": true,
+   "catching_up": true
+  }
+ },
+ "problem": {
+  "code": "other",
+  "notice": true,
+  "title": [
+   "Oyuna yetişiliyor… %40",
+   "Catching up with the game… 40%"
+  ],
+  "action": [
+   "Oyun durumu alınıyor: %40",
+   "Receiving the game state: 40%"
+  ],
+  "recheck_label": [
+   "Vazgeç",
+   "Cancel"
+  ],
+  "recheck_emit": 4
+ }
+}

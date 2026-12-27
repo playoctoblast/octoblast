@@ -1,0 +1,8 @@
+{
+ // task E (V21-OK): the round-end waiting screen, 2 s in: mixed marks; Çağrı (koptu) keeps "koptu", the COMs nothing
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 2.0,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "pressed", "waiting", "none", "none" ] }
+ }
+}

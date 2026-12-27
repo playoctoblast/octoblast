@@ -1,0 +1,31 @@
+{
+ // [3.7 P-LANCAST] internet_cast on an Android phone: the cast row's "İzle"
+ "base": "internet",
+ "platform": {
+  "preset": "android",
+  "can_spectate": true
+ },
+ "internet": {
+  "rooms": [
+   {},
+   {},
+   {
+    "room_id": "ODA-007",
+    "server_addr": "oyun.example.net:26790",
+    "name": "Ece'nin evi",
+    "host_name": "Ece",
+    "players": 5,
+    "max_players": 8,
+    "in_game": true,
+    "compatible": true,
+    "rtt_ms": 41,
+    "mode": "internet",
+    "watchable": true,
+    "spectators": 1,
+    "spectators_max": 8,
+    "match_age_s": 40,
+    "cast": true
+   }
+  ]
+ }
+}

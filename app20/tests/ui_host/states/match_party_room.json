@@ -1,0 +1,9 @@
+{
+ // [v22-party] Results in a room with a virtual player (slot 1, owner 0): it gets no OK mark (V22_S1 S1-1)
+ "base": "match",
+ "match": {
+  "ram": { "valid": false },
+  "ok_wait": { "active": true, "seconds": 2.0, "mark": [ "pressed", "waiting", "waiting", "none", "none", "none", "none", "none" ] },
+  "roster": [ null, { "owner_slot": 0, "name": "Oyuncu 2" } ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  // [3.7 P-YEREL] the same Mac with a server that does not take uploads (a 3.6 server): the button greyed with its reason
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_export": true,
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "14 Ara 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5, "share": "off", "share_note": "off" },
+    { "path": "/r/b.blt2rep", "when": "14 Ara 21:20", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert" ], "duration_ms": 245000, "rounds": 3, "share": "off", "share_note": "off" },
+    { "path": "/r/c.blt2rep", "when": "14 Ara 20:55", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Can", "Deniz" ], "duration_ms": 300000, "rounds": 4, "share": "done", "share_note": "stored", "pinned": true },
+    { "path": "/r/d.blt2rep", "when": "13 Ara 23:05", "room_name": "Cuma akşamı", "room_kind": "lan",
+      "players": [ "Ayşe", "Elif" ], "duration_ms": 190000, "rounds": 2, "share": "off", "share_note": "off" },
+    { "path": "/r/e.blt2rep", "when": "13 Ara 22:00", "room_name": "Cuma akşamı", "room_kind": "internet",
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "rounds": 3 },
+    { "path": "/r/f.blt2rep", "when": "12 Ara 22:47", "room_name": "Cuma akşamı", "room_kind": "lan",
+      "players": [ "Ayşe", "Kaan" ], "duration_ms": 200000, "rounds": 3, "share": "done", "share_note": "exists" }
+   ]
+  }
+ }
+}

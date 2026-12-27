@@ -1,0 +1,56 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: distinguish synchronous 2D commands and display capture in the rec8 profile
+
+diff --git a/src/GPU_Soft.cpp b/src/GPU_Soft.cpp
+--- a/src/GPU_Soft.cpp
++++ b/src/GPU_Soft.cpp
+@@ -20,8 +20,18 @@
+ #include "GPU_Soft.h"
+ #include "GPU_ColorOp.h"
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++#include <orbis/libkernel.h>
++#endif
++
+ namespace melonDS
+ {
++
++#ifdef BLT2_PS4_REC8_PROFILE
++u64 Ps4ProfileInline2DTicks = 0;
++u64 Ps4ProfileCaptureTicks = 0;
++u32 Ps4ProfileCaptureLines = 0;
++#endif
+ 
+ SoftRenderer::SoftRenderer(melonDS::NDS& nds)
+     : Renderer(nds.GPU)
+@@ -1197,7 +1207,13 @@
+         if (NumWorkers == 0 || forceInline || InlineFrame)
+         {
+             Drain();
++#ifdef BLT2_PS4_REC8_PROFILE
++            const u64 profileStart = sceKernelReadTsc();
++#endif
+             Exec(c, -1);
++#ifdef BLT2_PS4_REC8_PROFILE
++            Ps4ProfileInline2DTicks += sceKernelReadTsc() - profileStart;
++#endif
+             if (NumWorkers > 0) FrameInline++;
+             return;
+         }
+@@ -1361,7 +1377,16 @@
+     M.End(c, capture);
+     // display capture writes emulated VRAM: inline, at the stock renderer's moment, from this line's output
+     if (capture && c.VCount < 192)
++    {
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 profileStart = sceKernelReadTsc();
++#endif
+         DoCapture(c.VCount);
++#ifdef BLT2_PS4_REC8_PROFILE
++        Ps4ProfileCaptureTicks += sceKernelReadTsc() - profileStart;
++        ++Ps4ProfileCaptureLines;
++#endif
++    }
+ }
+ 
+ void SoftRendererT2D::SwapBuffers()

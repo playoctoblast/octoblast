@@ -1,0 +1,12 @@
+{
+ // [3.7 Y-PS4IZLE] the PS4 copy of internet_watch_switch.json: İnternetten Oyna on the PS4 (pad only): "İzle" on watchable rooms (a room in its lobby, a running game); circle presses it
+ "platform": { "preset": "ps4", "can_spectate": true },
+ "input": { "last_device": "pad" },
+ "base": "internet",
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ // G06 fix F2: the quit card over the Switch's Tab menu (the base fixture is the room host: "Oyun herkes için biter."); "Kapat" -> back to hbmenu
+ "base": "match_menu",
+ "platform": { "preset": "switch" },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

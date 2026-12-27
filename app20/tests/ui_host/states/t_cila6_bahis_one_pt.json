@@ -1,0 +1,12 @@
+{
+ // [3.7 T-CILA6] T-CILA5-PLURAL-REPLAY (bahis): the dead own seat picked Şule when one player was alive: "Your pick: Şule · 1 pt" (never
+ // "1 pts"); Turkish "Seçimin: Şule · 1 puan"
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 1, "rnd": 256 }, { "slot": 5, "pick": 3, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

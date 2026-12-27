@@ -1,0 +1,28 @@
+{
+ // [3.5 YEREL-AD] the Parti board with renamed guests (Turkish letters; one still "Oyuncu 4")
+ "base": "party",
+ "party": {
+  "count": 4,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Çağlar",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Şebnem",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ }
+}

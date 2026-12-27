@@ -1,0 +1,87 @@
+{
+ // [ANAHTAR-HUD] a room in round 1 of a key game (invented names tkn, sinan, ARDA, Bade + 4 CPU): the carrier series is Bade (seat 3) -> CPU (seat 7) -> Bade -> nobody; the pad script walks it
+
+ "base": "match",
+ "settings": {
+  "fps_counter_on": false
+ },
+ "match": {
+  "roster": [
+   {
+    "name": "tkn",
+    "rtt_ms": 31,
+    "conn": "connected"
+   },
+   {
+    "name": "sinan",
+    "rtt_ms": 58,
+    "conn": "connected"
+   },
+   {
+    "name": "ARDA",
+    "rtt_ms": 52,
+    "conn": "connected"
+   },
+   {
+    "name": "Bade",
+    "rtt_ms": 24,
+    "conn": "connected"
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   }
+  ],
+  "ram": {
+   "slot": [
+    {
+     "kind": "human",
+     "alive": false,
+     "dying": true
+    },
+    {
+     "kind": "human",
+     "alive": false,
+     "dying": true
+    },
+    {
+     "kind": "human",
+     "alive": false,
+     "dying": true
+    },
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    }
+   ]
+  },
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 8
+  }
+ }
+}

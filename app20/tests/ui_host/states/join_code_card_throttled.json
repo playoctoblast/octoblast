@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8] too many wrong codes from this address
+ "base": "lan",
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "error": 2, "open_serial": 1 }
+}

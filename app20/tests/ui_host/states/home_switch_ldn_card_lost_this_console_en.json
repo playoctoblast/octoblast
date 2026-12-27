@@ -1,0 +1,9 @@
+{
+ // [3.5 LDN-KART] the card "lost:this_console" waiting on Ana ekran after a local-play room ended (the Switch host keeps it until it is closed)
+ "base": "home",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "settings": { "language": "en" },
+ "ldn_card": "lost:this_console",
+ "problem": { "detail": "the network was lost: DisconnectedBySystem" }
+}

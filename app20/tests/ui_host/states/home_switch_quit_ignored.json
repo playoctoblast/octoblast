@@ -1,0 +1,7 @@
+{
+ // task E: the quit card is never drawn on the Switch's Ana ekran, even when asked for (HOME is the exit there; the
+ // Tab menu and Ayarlar have the quit since the G06 fix round: quit_confirm_switch_menu, settings_quit_from_menu_switch)
+ "base": "home",
+ "platform": { "preset": "switch" },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "on", "serial": 1 } ]
+}

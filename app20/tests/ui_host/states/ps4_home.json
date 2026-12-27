@@ -1,0 +1,6 @@
+{
+ // [3.5 PS4-12] the PS4 copy of home_switch (PlayStation hints)
+ // task E: Ana ekran on the Switch: no "Çıkış" pill
+ "base": "home",
+ "platform": { "preset": "ps4" }
+}

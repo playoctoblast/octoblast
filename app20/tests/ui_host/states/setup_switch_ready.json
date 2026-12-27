@@ -1,0 +1,14 @@
+{
+ "base": "setup",
+ "platform": {"preset": "switch"},
+ "input": {"last_device": "pad"},
+ "setup": {
+  "fixed_paths": true,
+  "can_pick": false,
+  "can_drop": false,
+  "files": [
+   {"state": "ok", "path_display": "/switch/octoblast/blt2.nds"}
+  ],
+  "ready": true
+ }
+}

@@ -1,0 +1,70 @@
+[package]
+name = "blt2-net"
+version = "3.7.0"
+edition = "2021"
+rust-version = "1.88"
+description = "BLT2 WM-level network service: B2W/2 codec, relay, DataSharing sequencer, impairment, lobby (plan D3)"
+publish = false
+license = "AGPL-3.0-only"
+
+# Standalone package with its own workspace root on purpose:
+# - the launcher (../../launcher) must not change in M1, and a parent
+#   workspace at bomberman-lt2/ would change how it builds;
+# - in M6 the launcher adds `blt2-net = { path = "../net/blt2-net" }`
+#   and only links the library (no GUI deps flow back into this crate).
+[workspace]
+
+[lib]
+name = "blt2_net"
+path = "src/lib.rs"
+
+[[bin]]
+name = "blt2-server"
+path = "src/bin/blt2-server.rs"
+
+[[bin]]
+name = "netprobe"
+path = "src/bin/netprobe.rs"
+
+[[bin]]
+name = "replay"
+path = "src/bin/replay.rs"
+
+[[bin]]
+name = "blt2-evlog"
+path = "src/bin/blt2-evlog.rs"
+
+[features]
+# K1 (blt2-2.0/docs/WP4_K1.md): a live-release build turns the client-drop
+# statue off by default (relay::K1_DEFAULT); TEST builds keep it on.
+live-release = []
+
+[dependencies]
+hmac = "0.13"
+sha2 = "0.11"
+hkdf = "0.13"
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SEC-2 (3.5): the B2L/3 lobby channel (Noise NK: X25519 + HKDF-SHA256 + ChaCha20-Poly1305 IETF; docs/v35/SEC-2_PROTOCOL.md).
+# Offline from the local cargo cache; no rand_core/getrandom 0.2 feature (keys come from getrandom 0.3 above).
+x25519-dalek = { version = "=2.0.1", default-features = false, features = ["static_secrets", "zeroize", "precomputed-tables"] }
+chacha20poly1305 = { version = "=0.10.1", default-features = false }
+
+# V3-VOICE: the voice thread lowers its own priority (Linux nice, macOS QoS); already in Cargo.lock via getrandom
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+proptest = "1"
+
+[profile.release]
+debug = 1
+overflow-checks = true
+# SEC1-10 (3.5): a panic ends the process (systemd restarts it) instead of
+# unwinding one thread and leaving a poisoned lobby mutex or a dead relay
+# thread behind a server that still accepts connections.
+panic = "abort"
+
+[profile.test]
+opt-level = 2

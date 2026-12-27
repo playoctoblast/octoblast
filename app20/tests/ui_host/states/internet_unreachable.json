@@ -1,0 +1,7 @@
+{
+ "base": "internet",
+ "internet": {
+  "reach": "unreachable",
+  "detail": "connect oyun.example.net:26790: timed out after 3 s (os error 60)"
+ }
+}

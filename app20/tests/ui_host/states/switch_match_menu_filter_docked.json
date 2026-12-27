@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-OYUNFILTRE] the docked Switch: the label names the mode whose value is shown and saved
+ "base": "match_menu",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "display": { "switch_docked": true, "chosen": "xbrz", "active": "xbrz" },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

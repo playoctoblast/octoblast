@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-OYUNFILTRE] the PS4 without its GPU programs: no HQx row
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "base": "match_menu",
+ "display": { "offered": 7 },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

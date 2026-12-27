@@ -1,0 +1,13 @@
+{
+ // [v3.1 LDN-7] the Kablosuz card "identity" (host/switch/ldn/ldn_cards.cpp, the same texts as the console)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": {
+  "wireless": true,
+  "rooms": [],
+  "seconds_in_screen": 3
+ },
+ "ldn_card": "identity",
+ "problem": { "detail": "ldn:u refused: 2116-0002; LCID 0x056EC342EFC20000" }
+}

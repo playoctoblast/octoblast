@@ -1,0 +1,11 @@
+{
+ // [SEY-9] İnternetten Oyna on a build that can watch: "İzle" on watchable rooms (2 of 8 watch the first; the second runs a match)
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ }
+}

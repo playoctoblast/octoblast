@@ -1,0 +1,13 @@
+{
+ // [GEC-1] the relay gave the newcomer empty seat 3: BOT-1's approved line "Tur bitince 3. bombacı senin."
+ "base": "internet",
+ "platform": { "can_spectate": true, "can_take": true },
+ "settings": { "language": "en" },
+ "problem": {
+  "notice": true,
+  "title": ["Bu turu izliyorsun.", "You are watching this round."],
+  "action": ["Tur bitince 3. bombacı senin.", "When the round ends bomber 3 is yours."],
+  "recheck_label": ["Vazgeç", "Cancel"],
+  "recheck_emit": 4
+ }
+}

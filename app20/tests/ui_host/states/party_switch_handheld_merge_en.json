@@ -1,0 +1,8 @@
+{
+ // [v3.1 SWPARTY] C3b in English, with two players and the online button (the longest bar)
+ "base": "party",
+ "platform": { "preset": "switch", "online_party": true },
+ "settings": { "language": "en" },
+ "input": { "last_device": "pad", "handheld_merge": true },
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Player 2", "device": "pad", "pad_number": 2 } ] }
+}

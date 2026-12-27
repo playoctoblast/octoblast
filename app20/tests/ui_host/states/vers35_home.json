@@ -1,0 +1,10 @@
+{
+ // [VERS-35] the live main screen of 3.5: the version label bottom right reads "3.5 (1234)" (1234 = the fixture's fixed build number)
+ "base": "home",
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": false,
+  "public_brand": true,
+  "version": "3.5"
+ }
+}

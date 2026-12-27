@@ -1,0 +1,46 @@
+{
+ "base": "home",
+ "state": "events",
+ "events": {
+  "available": true,
+  "state": "ready",
+  "can_calendar": true,
+  "rows": [
+   {
+    "id": "a1b2c3d4e5f60718",
+    "title": "Cuma oyun gecesi",
+    "creator": "Ayşe",
+    "when": "Cuma 27 Kas 21:00",
+    "until": "Başladı",
+    "my_answer": 1,
+    "text": "8 kişi, savaş modu. Sesli sohbet açık olsun.",
+    "coming": [
+     "Ayşe",
+     "*Çağrı",
+     "Mert",
+     "Zeynep"
+    ],
+    "not_coming": [
+     "Can"
+    ],
+    "mine": true,
+    "soon": true,
+    "started": true
+   }
+  ],
+  "home_have": true,
+  "home_title": "Cuma oyun gecesi",
+  "home_when": "Cuma 27 Kas 21:00",
+  "home_until": "Başladı",
+  "days": [
+   "Cuma 27 Kas",
+   "Cumartesi 28 Kas",
+   "Pazar 29 Kas",
+   "Pazartesi 30 Kas",
+   "Salı 1 Ara"
+  ],
+  "default_day": 1,
+  "default_minutes": 1260,
+  "home_soon": true
+ }
+}

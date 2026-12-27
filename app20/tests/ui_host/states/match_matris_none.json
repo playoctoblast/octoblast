@@ -1,0 +1,23 @@
+{
+ // [3.5 OLUM-MATRIS] another mode / before the first battle (the tracker saw no battle): no button even when dead
+
+ "base": "match",
+ "match": {
+  "karne": {
+   "live": false,
+   "game": 0
+  },
+  "ram": {
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    }
+   ]
+  },
+  "local_keys": {
+   "n": 1
+  }
+ },
+ "toasts": []
+}

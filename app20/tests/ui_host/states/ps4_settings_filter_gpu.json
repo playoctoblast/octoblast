@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-PS4GPU2] the PS4 with the GPU path up (ps4/src/ps4_gpu_filter.h; ps4_filter_host.h offered_bits(true)): Standart, xBRZ, CRT
+ // and HQx offered (bits 1 | 2 | 4 | 8; ruling 372), the filters available, nothing greyed, Standart saved
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "display": { "offered": 15, "available": true, "unfit": 0, "chosen": "standard", "active": "standard" }
+}

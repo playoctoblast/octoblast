@@ -1,0 +1,9 @@
+{
+ "base": "lan",
+ "problem": {
+  "code": "kicked",
+  "title": ["Oda sahibi seni odadan attı", "The room owner kicked you from the room"],
+  "action": ["İstersen odaya yeniden katılabilirsin. Başka bir oda da seçebilir ya da kendi odanı kurabilirsin.", "You can join the room again if you like. You can also pick another room or make your own."],
+  "detail": "Oda kapandi / room closed: Oda sahibi seni odadan cikardi."
+ }
+}

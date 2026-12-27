@@ -1,0 +1,13 @@
+{
+ // [3.6 D-SONAN] the same Party round with the stand-in battle asked for by the state itself (ekran_gate renders it) and Gökçe (seat 3, a guest) the winner: her tile carries the trophy.
+ // [3.5 SONAN-DAR REV-1] a Party in a room at the round end: this device holds the owner (Ayşe, seat 0) and two guests (seats 1 and 3, owner_slot 0).
+ // The Son An board frames the tile of every local seat (run with --sonan-sim; check_sonan.sh reads the "framed seats" of the log).
+ "base": "match",
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 8 },
+ "party_room": { "active": true, "local_players": 3 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] },
+  "roster": [ null, { "owner_slot": 0 }, null, { "owner_slot": 0 }, null, null, null, null ]
+ }
+}

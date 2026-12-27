@@ -1,0 +1,18 @@
+{
+ // [REPLAY-SP] Tekrarlar with a recorded single-player match next to a Party and a LAN one ("Tek oyunculu", "Bu cihazda")
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 50,
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "16 Kas 21:40", "room_name": "", "room_kind": "single",
+      "players": [ "Ayşe" ], "duration_ms": 183000, "rounds": 3 },
+    { "path": "/r/b.blt2rep", "when": "16 Kas 20:12", "room_name": "Cuma akşamı", "room_kind": "lan",
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "rounds": 3 },
+    { "path": "/r/c.blt2rep", "when": "15 Kas 23:05", "room_name": "", "room_kind": "party",
+      "players": [ "Ayşe", "Oyuncu 2", "Oyuncu 3" ], "duration_ms": 120000, "rounds": 2 }
+   ]
+  }
+ }
+}

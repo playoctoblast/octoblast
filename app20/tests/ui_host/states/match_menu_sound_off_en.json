@@ -1,0 +1,5 @@
+{
+ // task E: the Ses row with the sound off (bar dimmed), English
+ "base": "match_menu",
+ "settings": { "language": "en", "sound_on": false, "volume": 80 }
+}

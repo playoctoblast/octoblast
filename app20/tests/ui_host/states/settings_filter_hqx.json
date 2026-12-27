@@ -1,0 +1,5 @@
+{
+ // [v3-upscale] HQx passed the check and is saved (the fourth cell of the row)
+ "base": "settings",
+ "display": { "chosen": "hqx", "active": "hqx", "note": ["HQx açık (ölçülen 60,0 FPS).", "HQx is on (measured 60.0 FPS)."] }
+}

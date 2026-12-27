@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-MOBIL] PS-SIMGE-MASAUSTU (H-407): Kontroller, P1's pad page on a Mac with a DualShock 4 pressed last: the rows name its buttons
+ // (cross, circle, L1, OPTIONS, SHARE ...)
+ "base": "controls",
+ "platform": { "preset": "mac" },
+ "input": { "last_device": "pad", "pad_ps": 4 },
+ "controls": { "player": 0, "show_p1_pad": true }
+}

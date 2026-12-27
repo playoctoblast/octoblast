@@ -1,0 +1,9 @@
+{
+ // [DURUM-TEKRAR] a replay in round 3 of 5: «Önceki tur» next to «Sonraki tur» (a round before exists)
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Ayşe'nin odası", "when": "25 Eki 21:40", "speed": 2, "round": 3, "rounds": 5,
+              "t_ms": 254000, "total_ms": 512000, "can_next_round": true, "can_prev_round": true }
+ }
+}

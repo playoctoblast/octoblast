@@ -1,0 +1,9 @@
+{
+ // [v3-voice2] RV2-P1 / RV2-P6: a room match with "Hep açık" on (the saved choice), listening: beside the players count
+ // (1280x720), on its own line under the title in a 4:3 window (1024x768), at the bottom of the left band in the narrow
+ // strips (960x720), the two-line chip when that band is narrow (720x720)
+ "base": "match",
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "LT / ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "talking": false,
+           "mic_open": true, "mic_level": 0.2, "seats": [{"has_voice": true}, {"has_voice": true}]}
+}

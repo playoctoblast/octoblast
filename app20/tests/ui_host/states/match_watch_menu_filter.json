@@ -1,0 +1,7 @@
+{
+ // [3.7 Y-OYUNFILTRE] a viewer of a live room (match_watch_menu.json): the same page
+ "base": "match_menu",
+ "state": "match_menu",
+ "match": { "kind": "room", "spect": { "active": true, "catching_up": false, "spectators": 3, "room_name": "Şule'nin odası" } },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

@@ -1,0 +1,13 @@
+{
+ // [3.7 T-BAHIS-DIK] H-507, ... the owner's pick (seat 5) died, so only the guest in seat 3 may pick: the button and the page are the guest's
+ "base": "match",
+ "input": { "last_device": "touch" },
+ "room": { "bets": { "supported": true, "list": [{"slot": 0, "pick": 5, "pts": 5, "rnd": 256}] } },
+ "match": {
+  "karne": { "live": true, "tracker": 3, "game": 1, "rounds": 1, "round_open": true, "round_key": 256, "round_tick": 900, "n_players": 8 },
+  "local_keys": { "n": 3 },
+  "roster": [null, {"owner_slot": 0}, null, {"owner_slot": 0}, null, null, null, null],
+  "ram": { "slot": [{"alive": false, "dying": true}, {"alive": true, "dying": false}, null, {"alive": false, "dying": true}, {"alive": true, "dying": false}, {"alive": false, "dying": true}, null, null] }
+ },
+ "toasts": []
+}

@@ -1,0 +1,10 @@
+{
+ // [DURUM-TEKRAR] the same in English: "Previous round" next to "Next round"
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Ayşe's room", "when": "25 Oct 21:40", "speed": 2, "round": 3, "rounds": 5,
+              "t_ms": 254000, "total_ms": 512000, "can_next_round": true, "can_prev_round": true }
+ }
+}

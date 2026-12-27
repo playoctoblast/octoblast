@@ -1,0 +1,12 @@
+{
+ // [v3 T1] F1 on the Switch preset at the deadline: "Tur 0 sn içinde başlıyor" stays until the screen changes
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "match": {
+  "roster": [ { "is_me": false }, null, null, { "is_me": true } ],
+  "ok_wait": { "active": true, "seconds": 15.0, "countdown_s": 0.0,
+               "mark": [ "pressed", "pressed", "pressed", "waiting", "pressed", "waiting", "none", "none" ] }
+ },
+ "toasts": []
+}

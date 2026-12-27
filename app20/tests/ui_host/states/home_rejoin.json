@@ -1,0 +1,5 @@
+{
+ // [3.5 DONUS-DUGME] Ana ekran after an app restart with a kept return key: the same ONE red button, no card
+ "base": "home",
+ "rejoin": { "offer": true }
+}

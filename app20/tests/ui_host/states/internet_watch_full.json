@@ -1,0 +1,11 @@
+{
+ // [SEY-9] the running match's watch seats are full: "İzle" is grey; the first room has seats and a join as well
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 0, "spectators_max": 8 },
+   { "watchable": true, "spectators": 8, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ }
+}

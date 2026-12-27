@@ -1,0 +1,11 @@
+{
+ // [3.7 T-CILA6] internet_watch with the second room's match running (in_game): the ios layout draws "İzle" on that row
+ "base": "internet",
+ "platform": { "preset": "ios", "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412, "in_game": true }
+  ]
+ }
+}

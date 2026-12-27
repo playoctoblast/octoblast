@@ -1,0 +1,11 @@
+{
+ // [v3-voice2] RV2-P1: a replay played from the room's Tekrarlar while "Hep açık" sends: the mark beside the players
+ // count of the replay's players panel (1280x720), under the title in a 4:3 window, the strips' corner when narrow
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": { "player": { "room_name": "Oda", "when": "25 Eki 21:40", "speed": 1, "round": 2, "rounds": 5,
+              "t_ms": 154000, "total_ms": 512000, "can_next_round": true } },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "LT / ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "always_on_override": true,
+           "talking": true, "mic_open": true, "mic_level": 0.7, "seats": [{"has_voice": true}, {"has_voice": true}]}
+}

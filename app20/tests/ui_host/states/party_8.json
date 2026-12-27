@@ -1,0 +1,41 @@
+{
+ "base": "party",
+ "party": {
+  "count": 8,
+  "slots": [
+   null,
+   null,
+   null,
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 5",
+    "device": "pad",
+    "pad_number": 5
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 6",
+    "device": "pad",
+    "pad_number": 6
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 7",
+    "device": "pad",
+    "pad_number": 7
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 8",
+    "device": "pad",
+    "pad_number": 8
+   }
+  ]
+ }
+}

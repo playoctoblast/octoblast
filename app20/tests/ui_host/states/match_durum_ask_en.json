@@ -1,0 +1,6 @@
+{
+ // [3.6 DURUM-UYGULAMA] the question card in English, two newcomers waiting ("(+1)")
+ "base": "match",
+ "settings": { "language": "en" },
+ "durum": { "on": true, "host": true, "asks": [ "Bomber5", "Bomber6" ] }
+}

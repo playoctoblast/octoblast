@@ -1,0 +1,5 @@
+{
+ // [B5-FMT2] the Sunucu tab on an older server (no answer code): the heading "Sunucu güncel değil." (owner, 23 Nov 2026)
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "unavailable", "problem": "old" } } }
+}

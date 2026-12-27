@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-PS4GPU2] the PS4 with the GPU path up: HQx passed its check and is saved
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "display": { "offered": 15, "available": true, "chosen": "hqx", "active": "hqx",
+              "note": ["HQx açık (ölçülen 60,0 FPS).", "HQx is on (measured 60.0 FPS)."] }
+}

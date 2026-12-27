@@ -1,0 +1,139 @@
+{
+ // [3.5 OLUM-MATRIS] 8 humans with long names (cut with an ellipsis), the own bomber dead
+
+ "base": "match",
+ "match": {
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": true,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,2,1,0,0,0,1,0",
+     "self_kills": 0,
+     "deaths": 3
+    },
+    {
+     "present": true,
+     "kills": 5,
+     "kills_on": "1,0,0,3,1,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,1,0,0,0",
+     "self_kills": 2,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "1,1,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,0,0,0,1",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "0,0,1,0,0,1,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "1,0,0,0,0,0,0,0",
+     "self_kills": 1,
+     "deaths": 2
+    }
+   ]
+  },
+  "roster": [
+   {
+    "present": true,
+    "slot": 0,
+    "name": "Ayşe"
+   },
+   {
+    "present": true,
+    "slot": 1,
+    "name": "Bartholomew"
+   },
+   {
+    "present": true,
+    "slot": 2,
+    "name": "Şule"
+   },
+   {
+    "present": true,
+    "slot": 3,
+    "name": "Gökçe-Nur Yıldırım"
+   },
+   {
+    "present": true,
+    "slot": 4,
+    "name": "İlker"
+   },
+   {
+    "present": true,
+    "slot": 5,
+    "name": "Çağrı"
+   },
+   {
+    "present": true,
+    "slot": 6,
+    "name": "Deniz Ali Yılmazoğlu"
+   },
+   {
+    "present": true,
+    "slot": 7,
+    "name": "Zeynep"
+   }
+  ],
+  "ram": {
+   "n_players": 8,
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "human"
+    }
+   ]
+  },
+  "local_keys": {
+   "n": 1
+  }
+ },
+ "toasts": []
+}

@@ -1,0 +1,8 @@
+{
+ // [E-FREEBIOS-YAZI] Hakkında, the melonDS text (the core's GPL-3.0 notice)
+ "base": "advanced",
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "melonds", "serial": 2 }
+ ]
+}

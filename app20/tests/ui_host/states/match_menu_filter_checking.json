@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-OYUNFILTRE] the page while xBRZ is tried on the running match
+ "base": "match_menu",
+ "display": { "chosen": "standard", "checking": true, "checking_filter": "xbrz", "check_left_s": 2.1 },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

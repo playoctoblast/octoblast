@@ -1,0 +1,21 @@
+xBRZ
+Copyright (C) Zenju
+https://sourceforge.net/projects/xbrz/
+
+The "xBRZ" display filter of this app is a port of the xBRZ pixel-art
+scaling algorithm (corner pre-processing, line and corner blending, the
+2x to 6x blend tables) to the graphics card. xBRZ is free software: you
+can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, version 3.
+
+This port (app20/present/xbrz.h, xbrz.cpp, filter_chain.cpp) is
+distributed under the same licence, the GNU General Public License,
+version 3 (GPL-3.0).
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+The "CRT" display filter was written for this app.

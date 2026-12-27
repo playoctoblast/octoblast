@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8] the code card (typed entry: desktop keyboard, the Switch's system keyboard, a phone's soft keyboard)
+ "base": "lan",
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "open_serial": 1 }
+}

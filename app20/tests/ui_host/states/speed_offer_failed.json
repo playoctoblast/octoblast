@@ -1,0 +1,5 @@
+{
+ // the last test failed: asked again from a server room
+ "base": "internet",
+ "speed": { "available": true, "stage": 1, "why": 2, "has_last": true, "last_fps": 61, "open_serial": 1 }
+}

@@ -1,0 +1,15 @@
+{
+ "base": "home",
+ "problem": {
+  "code": "crashed",
+  "title": [
+   "Oyun beklenmedik şekilde kapandı",
+   "The game closed unexpectedly"
+  ],
+  "action": [
+   "Tekrar deneyin; olmazsa oyunu size ilk gönderen kişiden yeniden isteyip onu açın. Başka bir yerden ya da başkasının paylaştığı bir bağlantıdan indirmeyin.",
+   "Try again; if it still fails, ask the person who first sent you the game for it again and open that copy. Do not download it from anywhere else or from a link someone else shares."
+  ],
+  "detail": "session: rom checksum mismatch (expected YB2P)"
+ }
+}

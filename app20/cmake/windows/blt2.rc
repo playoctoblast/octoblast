@@ -1,0 +1,49 @@
+/* Resource script of blt2.exe: the application manifest (RT_MANIFEST = 24, CREATEPROCESS_MANIFEST_RESOURCE_ID = 1) and,
+   for the public v3 channel only ([v3 polish 1], BLT2_V3_SETUP defined by cmake/windows/attach_manifest.cmake), a version
+   resource with the public name (PLAN 8.1 ruling 61 (2)): Explorer's details, the firewall prompt and Task Manager show
+   "Octoblast" instead of the file name. The 2.x friend package keeps the manifest only (no version resource).
+   [v3 r-host] The v3 channel also gets version 3.0 (PLAN 8.1 ruling 78) and the owner's 3.0 icon (ruling 80):
+   ../../assets/icon/octoblast.ico (tools/pkg/make_icons.sh; 16/24/32 close-up, 48/64/256 whole picture) as icon group 1,
+   the first and only icon of blt2.exe. Explorer and the taskbar show a program's first icon group, and SDL2 gives its
+   window class the module's first icon (SDL_RegisterApp: ExtractIconEx(<exe>, 0, ...) unless the hint
+   SDL_WINDOWS_INTRESOURCE_ICON names one), so the window's title bar and Alt-Tab use it too, with no code change.
+   Compiled by MinGW windres from cmake/windows.cmake (see cmake/windows/attach_manifest.cmake). Numeric constants only,
+   so no Windows header is needed: FILEOS 0x40004 = VOS_NT_WINDOWS32, FILETYPE 1 = VFT_APP. */
+1 24 "blt2.manifest"
+
+#ifdef BLT2_V3_SETUP
+#ifdef BLT2_CHANNEL_LIVE
+#define BLT2_RC_NAME "Octoblast"
+#else
+#define BLT2_RC_NAME "Octoblast TEST"
+#endif
+1 ICON "../../assets/icon/octoblast.ico"
+1 VERSIONINFO
+FILEVERSION 3,7,0,0
+PRODUCTVERSION 3,7,0,0
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Unofficial fan project"
+      VALUE "FileDescription", BLT2_RC_NAME
+      VALUE "FileVersion", "3.7"
+      VALUE "InternalName", "blt2"
+      VALUE "OriginalFilename", "blt2.exe"
+      VALUE "ProductName", BLT2_RC_NAME
+      VALUE "ProductVersion", "3.7"
+      VALUE "Comments", "Unofficial fan project, not affiliated with any game company."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
+#endif

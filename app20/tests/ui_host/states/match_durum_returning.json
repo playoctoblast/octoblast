@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] a player comes back to their own seat (never asked, ruling 287 item 2): told only
+ "base": "match",
+ "durum": { "on": true, "host": true, "returning": [ "Bomber3" ] }
+}

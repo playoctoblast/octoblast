@@ -1,0 +1,5 @@
+{
+ // [3.5 KUCUK-3] Gelişmiş with "Yetişme payı" on 0 (kapalı)
+ "base": "advanced",
+ "settings": { "late_cushion_max": 0 }
+}

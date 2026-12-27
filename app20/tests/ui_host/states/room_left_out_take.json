@@ -1,0 +1,37 @@
+{
+ // [3.7 X-GIRIS H-125] the match started without this member and has free seats: one button takes one (LeftOutGo 1)
+ "base": "room",
+ "room": {
+  "mode": "internet",
+  "i_am_host": false,
+  "my_slot": 2,
+  "leave_closes": false,
+  "phase": "in_match",
+  "out_of_game": true,
+  "left_out": true,
+  "members": [
+   {
+    "present": true,
+    "slot": 0,
+    "name": "PS4 Ev",
+    "is_host": true,
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 1,
+    "name": "Mert",
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 2,
+    "name": "Telefon",
+    "is_me": true,
+    "conn": "gone",
+    "left": true
+   }
+  ],
+  "can_take": true
+ }
+}

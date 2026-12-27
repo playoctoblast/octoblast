@@ -1,0 +1,18 @@
+{
+ "base": "internet",
+ "settings": {
+  "server_address": "",
+  "server_saved": false
+ },
+ "internet": {
+  "has_address": false,
+  "address_rejected": true
+ },
+ "text_overrides": [
+  {
+   "field": "server",
+   "text": "oyun..example:99999",
+   "serial": 1
+  }
+ ]
+}

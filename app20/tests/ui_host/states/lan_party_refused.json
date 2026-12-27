@@ -1,0 +1,12 @@
+{
+ // [v22-party] the server refused the local players: the card quotes its text (the room was left)
+ "base": "lan",
+ "party_room": { "active": true, "local_players": 1, "names": [ "Ayşe", "Oyuncu 2" ] },
+ "problem": {
+  "code": "party_refused",
+  "title": [ "Yerel oyuncular odaya alınamadı", "Your local players could not join the room" ],
+  "action": [ "Sunucunun cevabı: “Bu sunucu ayni cihazdan birden fazla oyuncuyu desteklemiyor.” Odadan çıktın. Başka bir oda seç ya da yerel oyuncular olmadan katıl.",
+              "The server said: “Bu sunucu ayni cihazdan birden fazla oyuncuyu desteklemiyor.” You left the room. Pick another room or join without your local players." ],
+  "detail": "Bu sunucu ayni cihazdan birden fazla oyuncuyu desteklemiyor."
+ }
+}

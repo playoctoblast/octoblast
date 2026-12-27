@@ -1,0 +1,9 @@
+{
+ // [3.7 T-CILA4] ruling 312: the row a 3.5+ app draws for a 3.1 server (lobby_client.cpp, ChanFail::OldServer): no version number
+ "base": "internet",
+ "internet": {
+  "rooms": [
+   { "room_id": "surum-3.1", "name": "Eski sürüm sunucu", "host_name": "Sunucu", "players": 0, "in_game": false, "compatible": false }
+  ]
+ }
+}

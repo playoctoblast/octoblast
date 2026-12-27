@@ -1,0 +1,14 @@
+{
+ // [3.5 LDN-KART] the Lokal oyun card "lost:this_console" (host/switch/ldn/ldn_cards.cpp, the same texts as the console; PROPOSED texts)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "settings": { "language": "en" },
+ "lan": {
+  "wireless": true,
+  "rooms": [],
+  "seconds_in_screen": 3
+ },
+ "ldn_card": "lost:this_console",
+ "problem": { "detail": "the network was lost: DisconnectedBySystem" }
+}

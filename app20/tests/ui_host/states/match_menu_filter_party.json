@@ -1,0 +1,7 @@
+{
+ // [3.7 Y-OYUNFILTRE] Parti Modu (the game is paused behind the menu)
+ "base": "match",
+ "state": "match_menu",
+ "match": { "kind": "party", "paused": true },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

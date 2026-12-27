@@ -1,0 +1,8 @@
+{
+ // [v3-upscale] no OpenGL for the filters on this device: the row is greyed
+ "base": "settings",
+ "display": { "available": false,
+              "note": ["Görüntü filtreleri bu cihazda çalışmıyor (OpenGL açılamadı).",
+                       "Display filters do not work on this device (OpenGL could not be opened)."],
+              "note_warn": true }
+}

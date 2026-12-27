@@ -1,0 +1,21 @@
+{
+ // [3.7 P-LANCAST] room_cast_member in English
+ "base": "room",
+ "settings": {
+  "language": "en"
+ },
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "cast_badge": true,
+  "members": [
+   {
+    "is_me": false
+   },
+   {
+    "is_me": true,
+    "ready": false
+   }
+  ]
+ }
+}

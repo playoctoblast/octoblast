@@ -1,0 +1,14 @@
+{
+ // [v3.1 LCAP + B10] "Oda kur" with the ceiling stepper at 100 ms and the last hosted match's suggestion beside it
+ // (shown, never selected by itself); the found room lists its ceiling
+ "base": "lan",
+ "settings": {
+  "room_lcap_l": 6,
+  "lcap_last": {
+   "present": true, "rec_l": 4, "slow_pct": 0, "cause": "link", "late_fill": true,
+   "text": ["Son oyun akıcı geçti; Ekin'in bağlantısı dalgalıydı, tuşları geç kaldı. Öneri: 67 ms",
+            "The last game ran smoothly; Ekin's connection was spiky, those keys arrived late. Suggested: 67 ms"]
+  }
+ },
+ "lan": { "rooms": [ { "l_max": 5 } ] }
+}

@@ -1,0 +1,7 @@
+{
+ // [B15] the own network icon in the narrow layout (window corner, left of the FPS badge) with the FPS counter off
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": { "net_late": true },
+ "toasts": []
+}

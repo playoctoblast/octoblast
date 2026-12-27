@@ -1,0 +1,38 @@
+{
+ // [3.5 PS4-KLAVYE] the PS4: the name sheet of P3, opened by the guest's own pad (its field opens the system keyboard)
+ "base": "party",
+ "party": {
+  "count": 4,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Çağlar",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Şebnem",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ },
+ "platform": {
+  "text_entry": true,
+  "clipboard": false
+ },
+ "guest_entry": {
+  "open": true,
+  "by_pad": true,
+  "seat": 2,
+  "current": "Şebnem"
+ }
+}

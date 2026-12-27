@@ -1,0 +1,31 @@
+{
+ // [3.5 YEREL-AD] the PS4 has no text-entry path: no pencil on the guests' cards
+ "base": "party",
+ "party": {
+  "count": 4,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Çağlar",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Şebnem",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ },
+ "platform": {
+  "text_entry": false
+ }
+}

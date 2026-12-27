@@ -1,0 +1,17 @@
+{
+ // [3.7 T-CILA6] T-CILA5-PLURAL-REPLAY: Tekrarlar with a one-round match beside three-round ones: the English row says "1 round"
+ // (never "1 rounds"); Turkish has one form ("1 tur")
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert" ], "duration_ms": 98000, "rounds": 1 },
+    { "path": "/r/b.blt2rep", "when": "25 Eki 20:12", "room_name": "Cuma akşamı", "room_kind": "internet",
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "rounds": 3 }
+   ]
+  }
+ }
+}

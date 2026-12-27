@@ -1,0 +1,143 @@
+{
+ // [KARNE-CPU, ruling 206] The Result card with the host's own seat (0, Ayşe) read as a computer bomber by the RAM for this frame: the card still names her; the real bots (6, 7) stay "CPU"
+
+ "base": "match",
+ "match": {
+  "karne": {
+   "show": true,
+   "live": true,
+   "game": 1,
+   "rounds": 6,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "alive_frames": 5200,
+     "bombs_set": 31,
+     "throws": 0,
+     "deaths": 3,
+     "self_kills": 2,
+     "grave_kills": 0,
+     "items": 41,
+     "kills": 1,
+     "streak": 1,
+     "steps": 558,
+     "dead_frames": 1500,
+     "kills_on": "0,0,0,0,1,0,0,0"
+    },
+    {
+     "present": true,
+     "alive_frames": 7000,
+     "bombs_set": 55,
+     "throws": 4,
+     "deaths": 3,
+     "self_kills": 0,
+     "grave_kills": 1,
+     "items": 38,
+     "kills": 5,
+     "streak": 3,
+     "kick_kills": 2,
+     "combo_kills": 3,
+     "throw_kills": 1,
+     "steps": 640,
+     "dead_frames": 2210,
+     "kills_on": "0,0,4,0,1,0,0,0"
+    },
+    {
+     "present": true,
+     "alive_frames": 3000,
+     "bombs_set": 41,
+     "throws": 1,
+     "deaths": 8,
+     "self_kills": 1,
+     "grave_kills": 0,
+     "items": 22,
+     "kills": 4,
+     "streak": 2,
+     "steps": 904,
+     "dead_frames": 4400,
+     "kills_on": "1,2,0,0,0,0,0,1"
+    },
+    {
+     "present": true,
+     "alive_frames": 9000,
+     "bombs_set": 22,
+     "throws": 0,
+     "deaths": 0,
+     "self_kills": 0,
+     "grave_kills": 0,
+     "items": 27,
+     "kills": 0,
+     "steps": 120,
+     "dead_frames": 0
+    },
+    {
+     "present": true,
+     "alive_frames": 5800,
+     "bombs_set": 38,
+     "throws": 2,
+     "deaths": 3,
+     "self_kills": 0,
+     "grave_kills": 0,
+     "items": 41,
+     "kills": 1,
+     "steps": 612,
+     "dead_frames": 900,
+     "kills_on": "0,1,0,0,0,0,0,0"
+    },
+    {
+     "present": true,
+     "alive_frames": 9000,
+     "bombs_set": 47,
+     "throws": 3,
+     "deaths": 0,
+     "self_kills": 0,
+     "grave_kills": 0,
+     "items": 9,
+     "kills": 2,
+     "steps": 120,
+     "dead_frames": 3000,
+     "kills_on": "0,0,0,0,1,0,0,1"
+    },
+    {
+     "present": true,
+     "alive_frames": 3600,
+     "bombs_set": 19,
+     "throws": 0,
+     "deaths": 4,
+     "self_kills": 2,
+     "grave_kills": 0,
+     "items": 5,
+     "kills": 0,
+     "steps": 120,
+     "dead_frames": 3000
+    },
+    {
+     "present": true,
+     "alive_frames": 6100,
+     "bombs_set": 60,
+     "throws": 0,
+     "deaths": 2,
+     "self_kills": 0,
+     "grave_kills": 0,
+     "items": 14,
+     "kills": 3,
+     "steps": 701,
+     "dead_frames": 700,
+     "kills_on": "0,0,3,0,0,0,0,0"
+    }
+   ]
+  },
+  "ram": {
+   "valid": true,
+   "n_players": 8,
+   "own_slot": 0,
+   "slot": [
+    {
+     "valid": true,
+     "kind": "cpu"
+    }
+   ]
+  }
+ }
+}

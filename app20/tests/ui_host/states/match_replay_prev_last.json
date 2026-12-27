@@ -1,0 +1,9 @@
+{
+ // [DURUM-TEKRAR] the last round: «Önceki tur» alone (no round after it)
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Ayşe'nin odası", "when": "25 Eki 21:40", "speed": 1, "round": 5, "rounds": 5,
+              "t_ms": 480000, "total_ms": 512000, "can_next_round": false, "can_prev_round": true }
+ }
+}

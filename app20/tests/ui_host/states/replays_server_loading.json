@@ -1,0 +1,5 @@
+{
+ // [B5-2] the Sunucu tab while the list is being fetched
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "loading" } } }
+}

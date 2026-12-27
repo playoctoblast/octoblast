@@ -1,0 +1,8 @@
+{
+ "base": "lan",
+ "lan_link": 0,
+ "lan": {
+  "rooms": [],
+  "seconds_in_screen": 12
+ }
+}

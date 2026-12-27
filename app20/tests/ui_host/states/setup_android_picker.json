@@ -1,0 +1,12 @@
+{
+ // [3.5 PS4-KURULUMYOL] the phones' Kurulum (picker, no fixed paths): drawn before and after the PS4 change to show it is untouched; [E-FREEBIOS] one row (the game file), shown wrong so the phone's problem line stays covered
+ "base": "setup",
+ "platform": {"preset": "android"},
+ "setup": {
+  "files": [
+   {"state": "wrong", "path_display": "archive.zip",
+    "problem": ["Bu bir arşiv (zip, 7z, rar). Önce içindeki dosyayı çıkar, sonra onu göster.",
+                "This is an archive (zip, 7z, rar). Extract the file inside first, then pick that."]}
+  ]
+ }
+}

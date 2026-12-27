@@ -1,0 +1,12 @@
+{
+ // [GEC-1] İnternetten Oyna, two running matches: the first has 2 empty seats and 1 computer seat ("Katıl", "· 2 boş yer":
+ // a newcomer goes to an empty seat first), the second only computer seats ("Katıl", BOT-1's "· 3 bilgisayar yeri boş")
+ "base": "internet",
+ "platform": { "can_spectate": true, "can_take": true },
+ "internet": {
+  "rooms": [
+   { "in_game": true, "watchable": true, "spectators": 0, "spectators_max": 8, "match_age_s": 95, "takeable": true, "free_seats": 2, "com_seats": 1 },
+   { "in_game": true, "watchable": true, "spectators": 1, "spectators_max": 8, "match_age_s": 412, "takeable": true, "com_seats": 3 }
+  ]
+ }
+}

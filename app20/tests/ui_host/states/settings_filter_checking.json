@@ -1,0 +1,5 @@
+{
+ // [v3-upscale] Ayarlar > Ekran: xBRZ picked, the 3 s check runs (1.4 s left)
+ "base": "settings",
+ "display": { "checking": true, "checking_filter": "xbrz", "check_left_s": 1.4 }
+}

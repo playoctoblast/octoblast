@@ -1,0 +1,8 @@
+{
+ // [v22-party] İnternetten Oyna carrying 3 local players (the strip above the list)
+ "base": "internet",
+ "party_room": { "active": true, "local_players": 2, "names": [ "Ayşe", "Oyuncu 2", "Oyuncu 3" ] },
+ "internet": { "rooms": [
+   { "room_id": "i1", "server_addr": "example.invalid:26790", "name": "Akşam maçı", "host_name": "Mert", "players": 3, "max_players": 8,
+     "supports_party": true, "mode": "internet" } ] }
+}

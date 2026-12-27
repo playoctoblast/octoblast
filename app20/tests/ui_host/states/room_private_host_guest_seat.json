@@ -1,0 +1,17 @@
+{
+ // [3.5 SEC-8] as room_private_host, with a local guest of the host's device in seat 2: no "At" there
+ "base": "room",
+ "room": {
+  "i_am_host": true,
+  "my_slot": 0,
+  "is_private": true,
+  "join_code": "K7QM3X",
+  "can_kick": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": true },
+   { "present": true, "slot": 1, "name": "Çağlar", "owner_slot": 0 },
+   { "present": true, "slot": 2, "name": "Mert", "ready": true },
+   { "present": true, "slot": 3, "name": "Gökçe" }
+  ]
+ }
+}

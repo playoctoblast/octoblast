@@ -1,0 +1,14 @@
+{
+ // [v3.1 BAHIS2] a party: the owner (Ayşe, seat 0) and two guests of the same device (Mert seat 1, Gökçe seat 3) are all dead; four are
+ // alive (Şule, İlker and the two CPUs). Each local player picks for its own seat: a click picks for the first (Ayşe)
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 1, "pick": 2, "pts": 4, "rnd": 256 }, { "slot": 3, "pick": 4, "pts": 4, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "local_keys": { "n": 3 },
+  "roster": [ null, { "owner_slot": 0 }, null, { "owner_slot": 0 }, null, null, null, null ],
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

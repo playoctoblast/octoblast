@@ -1,0 +1,11 @@
+{
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "settings": { "language": "en" },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ }
+}

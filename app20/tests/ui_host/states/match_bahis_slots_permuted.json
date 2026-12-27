@@ -1,0 +1,12 @@
+{
+ // [v3.1 BAHIS3] stations associated out of lobby-slot order (also what a host migration leaves): the roster is by SEAT (DS aid), the lobby slots
+ // are permuted. The dot of a seat must still wear the bomber colour of the SEAT (white, black, red, blue, green, yellow, pink, aqua)
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "roster": [ { "name": "Ayşe", "slot": 3 }, null, { "name": "Mert", "slot": 5 }, null, null, { "name": "Şule", "slot": 0 }, null, { "name": "Gökçe", "slot": 6 } ],
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, null, null, null, null ] }
+ },
+ "toasts": []
+}

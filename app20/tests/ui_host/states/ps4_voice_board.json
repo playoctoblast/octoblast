@@ -1,0 +1,11 @@
+{
+ // [3.5 PS4-11] Ayarlar > Sesli sohbet on the PS4: the headset jack input, the level while talking, the controller row only (L2), the L2 + R2 hint (the PS4 copy of the Switch state; platform preset "ps4")
+ "base": "settings",
+ "state": "voice",
+ "platform": { "preset": "ps4" },
+ "voice": {"available": true, "enabled": true, "volume": 140, "mic_gain": 160, "echo_cancel": true, "noise_suppress": true, "agc": true,
+           "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "L2", "toggle_key": "M", "toggle_key_label": "M",
+           "link": "live", "in_room": true, "always_on": false, "mic_open": true, "mic_level": 0.64, "talking": true, "ptt_down": true,
+           "mic_kind": 2, "can_talk": true,
+           "seats": [{"has_voice": true}, {"has_voice": true}, {"has_voice": true}, {"has_voice": false}]}
+}

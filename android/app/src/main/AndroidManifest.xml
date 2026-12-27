@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="auto">
+
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <!-- rooms over the internet / Wi-Fi (AND-OS; AND-8: all normal permissions, granted at install, no prompt). ACCESS_NETWORK_STATE:
+         the LAN screen's Wi-Fi link callback; ACCESS_WIFI_STATE + WAKE_LOCK: the Wi-Fi low-latency lock in a room;
+         CHANGE_WIFI_MULTICAST_STATE: the MulticastLock on the LAN list. targetSdk stays <= 36: Android 17's local network
+         permission applies from targetSdk 37 on. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- AND-10: voice chat. The only runtime permission from Android 10 on: asked the first time voice is used or switched on, never at start
+         (OctoblastActivity.voiceRequestPermission; the card is app20/ui/screens/mic_card.cpp). No MODIFY_AUDIO_SETTINGS, no
+         BLUETOOTH_CONNECT, no foreground service: the microphone is released when the app is hidden. The microphone is not required
+         to install or play (voice is a listen-only feature without it). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- [3.7 P-GALERI] a finished video goes to the gallery (Movies/Octoblast): Android 10 and later need nothing for it; 8 and 9 this one, asked
+         when a video is made (Gallery.java) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <application
+        android:label="${appName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+        <!-- AND-12: the channel the Java test hooks check (TestGate): "test" only in the TEST flavor -->
+        <meta-data android:name="octoblast.channel" android:value="${channel}" />
+
+        <activity
+            android:name=".OctoblastActivity"
+            android:label="${appName}"
+            android:alwaysRetainTaskState="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="fullUser"
+            android:windowSoftInputMode="adjustNothing"
+            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:preferMinimalPostProcessing="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- EVT-2: the event calendar's .ics file for the system's calendar app (CalendarProvider: one folder, one name pattern, read
+             only). Not exported and no grant-uri-permission: only the intent's own receiver gets the one file (FLAG_GRANT_READ_URI_PERMISSION). -->
+        <provider
+            android:name=".CalendarProvider"
+            android:authorities="${applicationId}.calendar"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- AND-7, TEST builds: content:// URIs for the picker-less test hook; inert unless the app is debuggable -->
+        <provider
+            android:name=".TestPickProvider"
+            android:authorities="${applicationId}.testpick"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,14 @@
+{
+ // [3.5 PS4-12] the PS4 copy of lan_private_create_switch (PlayStation hints)
+ // [3.5 SEC-8] the Switch's layout: the toggle, a private row (the Switch joins private rooms; its code card has the system keyboard)
+ "base": "lan",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "lan": {
+  "create_private": true,
+  "rooms": [
+   { "is_private": true, "name": "Özel oda", "host_name": "" },
+   { "in_game": false }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ // [3.6 TURBO-AYAR] a match on a phone with the player's "Turbo bomba" on: the touch controller is the usual one (no separate Turbo
+ // button since ruling 292; the bomb button itself repeats while held)
+ "base": "match",
+ "input": { "last_device": "touch", "pads_connected": 0 },
+ "settings": { "bomb_turbo": true },
+ "toasts": []
+}

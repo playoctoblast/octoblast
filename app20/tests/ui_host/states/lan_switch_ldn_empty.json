@@ -1,0 +1,7 @@
+{
+ // [v3.1 LDN-7] the selector on Wi-Fi, no room yet: "Oda Kur" has the focus (the pad steps start here)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": { "rooms": [], "seconds_in_screen": 3 }
+}

@@ -1,0 +1,29 @@
+{
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [
+   {
+    "is_me": false
+   },
+   {
+    "is_me": true
+   }
+  ]
+ },
+ "problem": {
+  "code": "build_mismatch",
+  "title": [
+   "Sunucu bu oyunu odaya almadı: sürümler farklı",
+   "The server did not let this game into the room: different versions"
+  ],
+  "action": [
+   "Odadaki herkes aynı TEST sürümünü kullanmalı. Herkes aynı BIOS dosyalarını kullanmalı. Aşağıdaki kimliği odadakilerle karşılaştırın (Ayarlar > Gelişmiş).",
+   "Everyone in the room must use the same TEST build. Everyone must use the same BIOS files. Compare the identity below (Settings > Advanced)."
+  ],
+  "detail_always_visible": true,
+  "own_identity": "73ee1ba6",
+  "room_identity": "b41f9843"
+ }
+}

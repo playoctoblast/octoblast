@@ -1,0 +1,13 @@
+{
+ // [3.7 Z-ANAHTAR] "Spiker": the player's own Claude key (invented)
+ "base": "settings",
+ "state": "own_key",
+ "own_key": {
+  "available": true,
+  "note_good": false,
+  "note": [
+   "Sistem kayıtlı anahtarı uygulamaya vermiyor (güncellemeden sonra olabilir). Anahtarı bir kez daha yapıştır.",
+   "The system does not give the stored key to the app (this can happen after an update). Paste the key once more."
+  ]
+ }
+}

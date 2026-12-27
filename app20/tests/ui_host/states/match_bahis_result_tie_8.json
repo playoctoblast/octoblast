@@ -1,0 +1,14 @@
+{
+ // [owner ruling 121] a six-way finish of 8 humans (mask 0xFC: seats 2..7): the card shows four winners and "+2", all with dots
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [ { "slot": 0, "pick": 1, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "roster": [ { "present": true, "slot": 0, "name": "Ayşe" }, { "present": true, "slot": 1, "name": "Bartholomew" }, { "present": true, "slot": 2, "name": "Şule" }, { "present": true, "slot": 3, "name": "Gökçe-Nur Yıldırım" },
+              { "present": true, "slot": 4, "name": "İlker" }, { "present": true, "slot": 5, "name": "Çağrı" }, { "present": true, "slot": 6, "name": "Deniz Ali Yılmazoğlu" }, { "present": true, "slot": 7, "name": "Zeynep" } ],
+  "karne": { "tracker": 1, "game": 1, "round_open": false, "round_key": 256, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 252, "valid": true } ] },
+  "ram": { "n_players": 8, "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, null, null, null,
+                                     { "kind": "human" }, { "kind": "human" } ] }
+ },
+ "toasts": []
+}

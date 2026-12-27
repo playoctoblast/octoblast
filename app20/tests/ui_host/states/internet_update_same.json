@@ -1,0 +1,5 @@
+{
+ // [3.5 SURUM-BILDIRIM] the server's release is this app's own build (1234): no card, no mark
+ "base": "internet",
+ "update": { "known": true, "version": "2.2.0", "build": 1234, "download": "octoblast.example/indir" }
+}

@@ -1,0 +1,24 @@
+{
+ // [3.5 DONUS-DUGME] the Mac member who left a running 8-player game from the Tab menu (ruling 269): the room screen shows the game going
+ // on, this seat is out ("Oyun dışı"), and ONE red button "Oyuna dön" stands in the bottom bar (no card, no sentence) (a key that cannot be used: no button, a quiet status)
+ "base": "room",
+ "room": {
+  "mode": "lan",
+  "i_am_host": false,
+  "my_slot": 1,
+  "leave_closes": false,
+  "phase": "in_match",
+  "out_of_game": true,
+  "can_return": false,
+  "members": [
+   { "present": true, "slot": 0, "name": "PS4 Ev", "is_host": true, "conn": "connected" },
+   { "present": true, "slot": 1, "name": "Bomber2", "is_me": true, "conn": "gone", "left": true },
+   { "present": true, "slot": 2, "name": "Mert", "conn": "connected" },
+   { "present": true, "slot": 3, "name": "Ayşe", "conn": "connected" },
+   { "present": true, "slot": 4, "name": "Çağlar", "conn": "slow" },
+   { "present": true, "slot": 5, "name": "Şule", "conn": "gone" },
+   { "present": true, "slot": 6, "name": "Deniz", "conn": "connected" },
+   { "present": true, "slot": 7, "name": "Ece", "conn": "connected" }
+  ]
+ }
+}

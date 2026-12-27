@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD] the key carrier dropped out (Çağrı, seat 5, K1: the statue keeps the key): gold row, dimmed like every dropped row, the key and "koptu" side by side
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 32
+  }
+ }
+}

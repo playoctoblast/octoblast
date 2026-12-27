@@ -1,0 +1,15 @@
+{
+ // [3.6 TURBO-BOMBA] İnternet "Oda kur" with the room's "Turbo bomba" switched on (under "Yetişme payı")
+ "base": "internet",
+ "settings": {
+  "room_lcap_l": 3,
+  "room_turbo": 2
+ },
+ "internet": {
+  "rooms": [
+   {
+    "l_max": 3
+   }
+  ]
+ }
+}

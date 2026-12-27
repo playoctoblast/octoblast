@@ -1,0 +1,25 @@
+hqx (hq2x, hq3x, hq4x)
+Copyright (C) 2003 Maxim Stepin
+Copyright (C) 2010 Cameron Zemek
+Copyright (C) 2011 Francois Gannaz
+https://github.com/grom358/hqx
+
+The "HQx" display filter of this app is a port of the hqx pixel-art
+scaling algorithm (the YUV colour test, the 256 neighbourhood patterns
+and the hq2x, hq3x and hq4x interpolation rules) to the graphics card.
+
+hqx is free software; you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation; either version 2.1 of the License, or (at
+your option) any later version.
+
+This port (app20/present/hqx.h, hqx.cpp, hqx_rules.h) is distributed
+under the same licence, the GNU Lesser General Public License, version
+2.1 or (at your option) any later version (LGPL-2.1-or-later). Its
+source code is part of this app's source code.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser
+General Public License for more details:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html

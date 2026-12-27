@@ -1,0 +1,24 @@
+{
+ // [3.5 PS4-ARAYUZ] the longest Tab menu of an internet room game: its owner (Oyuncu at, Odayı kapat, Uygulamayı kapat) while dead (Kim kimi / Kim kazanır?),
+ // with the voice page and a recording ("Tekrarı kaydet"): every optional row on
+ "base": "match_menu",
+ "room": {
+  "mode": "internet",
+  "i_am_host": true,
+  "my_slot": 0,
+  "can_kick": true,
+  "can_close": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": true },
+   { "present": true, "slot": 1, "name": "Çağlar" },
+   { "present": true, "slot": 2, "name": "Mert" }
+  ],
+  "bets": { "supported": true, "list": [ { "slot": 2, "pick": 3, "pts": 7, "rnd": 256 } ] }
+ },
+ "match": {
+  "replay_recording": true,
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "voice": {"available": true, "enabled": true, "volume": 80, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "toggle_key": "M", "toggle_key_label": "M", "ptt_pad_label": "LT / ZL", "link": "live", "in_room": true}
+}

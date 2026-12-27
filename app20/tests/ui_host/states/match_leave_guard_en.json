@@ -1,0 +1,10 @@
+{
+ // [v22-s1] V22-BGUARD, English
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": {
+  "ram": { "valid": false },
+  "leave_guard": { "screen": true, "asking": true, "host": true }
+ },
+ "toasts": []
+}

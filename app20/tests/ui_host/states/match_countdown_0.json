@@ -1,0 +1,11 @@
+{
+ // [v3 T1] F1: the deadline: countdown_s 0 keeps "Tur 0 sn içinde başlıyor" until the screen changes; a waiting
+ // client (Şule, own seat) 16 s in, no reminder card next to it
+ "base": "match",
+ "match": {
+  "roster": [ { "is_me": false }, null, { "is_me": true } ],
+  "ok_wait": { "active": true, "seconds": 16.0, "countdown_s": 0.0,
+               "mark": [ "pressed", "pressed", "waiting", "pressed", "waiting", "waiting", "none", "none" ] }
+ },
+ "toasts": []
+}

@@ -1,0 +1,13 @@
+{
+ // (the Tab menu: no "Kim kazanır?" row) the own seat (Ayşe, seat 0) picked Şule (seat 2) and Şule died: the bet is lost, the panel says
+ // "Seçimin elendi" and every pick route is closed for the rest of the round (five players are alive)
+ "base": "match_menu",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 3, "pick": 4, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "local_keys": { "n": 1 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, { "alive": false, "dying": true }, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

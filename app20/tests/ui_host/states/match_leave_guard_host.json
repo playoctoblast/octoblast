@@ -1,0 +1,9 @@
+{
+ // [v22-s1] V22-BGUARD: the host pressed B on "Recruiting": the card also says the room closes for everyone
+ "base": "match",
+ "match": {
+  "ram": { "valid": false },
+  "leave_guard": { "screen": true, "asking": true, "host": true }
+ },
+ "toasts": []
+}

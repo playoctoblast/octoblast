@@ -1,0 +1,12 @@
+{
+ // [v3.1 SWPARTY] C2: the Switch's narrow İnternetten Oyna carrying 2 local players (the yellow strip above the list)
+ "base": "internet",
+ "platform": { "preset": "switch", "online_party": true },
+ "input": { "last_device": "pad" },
+ "party_room": { "active": true, "local_players": 2, "names": [ "Ayşe", "Oyuncu 2", "Oyuncu 3" ] },
+ "internet": { "rooms": [
+   { "room_id": "i1", "server_addr": "example.invalid:26790", "name": "Akşam maçı", "host_name": "Mert", "players": 3, "max_players": 8,
+     "supports_party": true, "mode": "internet" },
+   { "room_id": "i2", "server_addr": "example.invalid:26790", "name": "Kalabalık oda", "host_name": "Ece", "players": 6, "max_players": 8,
+     "supports_party": true, "mode": "internet" } ] }
+}

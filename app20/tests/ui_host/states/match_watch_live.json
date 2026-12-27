@@ -1,0 +1,62 @@
+{
+ // [SEY-9] the viewer at the live edge: no card; "İzliyorsun" and the number of spectators in the panel
+ "base": "match",
+ "room": {
+  "present": true,
+  "name": "Şule'nin odası",
+  "mode": "internet"
+ },
+ "match": {
+  "kind": "room",
+  "spect": {
+   "active": true,
+   "catching_up": false,
+   "spectators": 3,
+   "room_name": "Şule'nin odası"
+  },
+  "roster": [
+   {
+    "present": true,
+    "slot": 0,
+    "name": "Şule",
+    "is_host": true,
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 1,
+    "name": "Ali",
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 2,
+    "name": "Deniz",
+    "conn": "connected"
+   },
+   {
+    "present": true,
+    "slot": 3,
+    "name": "Ece",
+    "conn": "connected"
+   }
+  ],
+  "ram": {
+   "n_players": 4,
+   "slot": [
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "human"
+    },
+    {
+     "kind": "human"
+    }
+   ]
+  }
+ }
+}

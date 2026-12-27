@@ -1,0 +1,5 @@
+{
+ // [3.6 TURBO-AYAR] Ayarlar, English, "Turbo bomb" on
+ "base": "settings",
+ "settings": { "language": "en", "bomb_turbo": true }
+}

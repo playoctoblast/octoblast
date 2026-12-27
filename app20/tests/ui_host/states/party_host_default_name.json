@@ -1,0 +1,37 @@
+{
+ // [3.7 T-CILA5] P317-SLOT0: the Parti board when P1's own name is "Oyuncu 1" (as the servers name a guest): "Player 1" in English,
+ // like the guest "Oyuncu 4" ("Player 4"); the Turkish UI keeps both
+ "base": "party",
+ "settings": {
+  "player_name": "Oyuncu 1"
+ },
+ "party": {
+  "count": 4,
+  "slots": [
+   {
+    "joined": true,
+    "name": "Oyuncu 1",
+    "device": "keyboard_and_pad",
+    "pad_number": 1
+   },
+   {
+    "joined": true,
+    "name": "Bomber2",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Bomber3",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ }
+}

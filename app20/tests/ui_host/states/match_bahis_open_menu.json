@@ -1,0 +1,9 @@
+{
+ // [v3.1 B13] the Tab menu of a dead player has the "Kim kazanır?" row
+ "base": "match_menu",
+ "room": { "bets": { "supported": true, "list": [ { "slot": 2, "pick": 3, "pts": 7, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ }
+}

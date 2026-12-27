@@ -1,0 +1,22 @@
+{
+ // [3.7 Q-TELEFON3] the Sunucu tab: the second match is being analysed by itself (the row says so, «Analiz» shows the running job)
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_analyse": true,
+   "server": {
+    "available": true, "tab": true, "state": "ready",
+    "entries": [
+     { "id": "5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f", "when": "23 Kas 20:12", "players": [ "Ayşe", "Mert", "Zeynep", "Can" ],
+       "duration_ms": 512000, "size_bytes": 143000 },
+     { "id": "6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f", "when": "22 Kas 22:47", "players": [ "Mert", "Ayşe" ],
+       "duration_ms": 245000, "size_bytes": 61000, "cached": true, "ozet_auto": true },
+     { "id": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f", "when": "21 Kas 19:30", "players": [ "Deniz", "Elif", "Kaan", "Ece", "Can", "Mert", "Ayşe", "Zeynep" ],
+       "duration_ms": 1830000, "size_bytes": 2400000, "cached": true, "analysed": true }
+    ]
+   }
+  }
+ }
+}

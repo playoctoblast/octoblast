@@ -1,0 +1,7 @@
+{
+ // G06 fix F2: Ayarlar opened from the Switch's Tab menu (single player): "Uygulamayı kapat" asks first (no direct quit)
+ "base": "settings",
+ "back_to": "match_menu",
+ "platform": { "preset": "switch" },
+ "match": { "kind": "single" }
+}

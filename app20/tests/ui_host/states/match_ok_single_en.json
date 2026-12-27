@@ -1,0 +1,11 @@
+{
+ // task E: single player (own seat = ram.own_slot 0), English: "Press A to continue"
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": {
+  "kind": "single",
+  "ram": { "n_players": 4, "slot": [ { "kind": "human" }, { "kind": "cpu" }, { "kind": "cpu" }, { "kind": "cpu" } ] },
+  "ok_wait": { "active": true, "seconds": 5.0, "mark": [ "waiting", "none", "none", "none", "none", "none", "none", "none" ] }
+ },
+ "toasts": []
+}

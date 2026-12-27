@@ -1,0 +1,15 @@
+{
+ // [3.7 X-MASTER] the first-run address form with "Sunucu listesinden seç"
+ "base": "internet",
+ "settings": {
+  "server_address": "",
+  "server_saved": false
+ },
+ "internet": {
+  "has_address": false,
+  "rooms": []
+ },
+ "servers": {
+  "available": true
+ }
+}

@@ -1,0 +1,12 @@
+{
+ // [v3.1 BAHIS2] the last input was a pad (also the Switch with the Joy-Cons): the note names the direct route
+ "base": "match",
+ "input": { "last_device": "pad" },
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 2, "pick": 3, "pts": 7, "rnd": 256 }, { "slot": 3, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 5, "pick": 2, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

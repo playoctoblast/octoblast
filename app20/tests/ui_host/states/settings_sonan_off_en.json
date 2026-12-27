@@ -1,0 +1,5 @@
+{
+ // [3.5 SONAN-35] Ayarlar, English, "Last Moment" off
+ "base": "settings",
+ "settings": { "language": "en", "son_an": false }
+}

@@ -1,0 +1,26 @@
+{
+ "base": "match",
+ "state": "match_menu",
+ "match": {
+  "kind": "party",
+  "paused": true,
+  "ram": {
+   "n_players": 4
+  }
+ },
+ "party": {
+  "count": 4,
+  "slots": [
+   null,
+   null,
+   null,
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ },
+ "toasts": []
+}

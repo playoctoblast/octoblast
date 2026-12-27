@@ -1,0 +1,10 @@
+{
+ // [3.7 T-CILA5] V-EKRAN-1: a one-round game whose leaders all have exactly 1 (English singular: "1 time", "1 item", "1 player",
+ // "1 bomb", "1 step"; the line under the title "1 round, 2 players")
+ "base": "match",
+ "match": {
+  "karne": { "show": true, "live": true, "game": 1, "rounds": 1, "n_players": 2,
+             "seat": [ { "present": true, "alive_frames": 600, "bombs_set": 1, "throws": 1, "deaths": 1, "self_kills": 1, "grave_kills": 1, "items": 1, "kills": 1, "streak": 1, "kick_kills": 1, "combo_kills": 1, "throw_kills": 1, "steps": 1, "dead_frames": 10, "kills_on": "0,1,0,0,0,0,0,0" },
+                       { "present": true, "alive_frames": 300, "bombs_set": 0, "throws": 0, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 0, "kills": 0, "steps": 2, "dead_frames": 300 } ] }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ // [v3-voice2] V3R-2: a room match on a Switch whose headset jack looked empty (its open gave only exact zeros) while
+ // "Hep açık" keeps it open: a headset plugged in now is heard at once, so the "Mikrofon açık" mark shows (the own seat
+ // keeps its struck microphone until the first sound)
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "voice": {"available": true, "enabled": true, "volume": 80, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "toggle_key": "M",
+           "toggle_key_label": "M", "ptt_pad_label": "ZL", "link": "live", "in_room": true, "talking": false, "always_on": true,
+           "mic_kind": 2, "can_talk": false, "mic_open": true, "mic_silent": true, "mic_live": true,
+           "seats": [{"has_voice": true}, {"has_voice": true, "speaking": true}, {"has_voice": true, "muted": true}, {"has_voice": true}]}
+}

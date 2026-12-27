@@ -1,0 +1,11 @@
+{
+ // [3.6 D-SAHIP-CEVAP NAME-SEAT] the room has no roster entry for the own seat (seat 0): the app cannot map that seat to a name, so that tile alone keeps the colour word;
+ // the other tiles still wear their names.
+ "base": "match",
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 4, "decided": true, "killers": 1 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] },
+  "roster": [ { "present": false } ]
+ }
+}

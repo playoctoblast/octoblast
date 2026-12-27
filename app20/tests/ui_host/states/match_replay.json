@@ -1,0 +1,9 @@
+{
+ // [v22-replay] a replay playing at 2x: the players panel and the playback bar instead of the room panel
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Ayşe'nin odası", "when": "25 Eki 21:40", "speed": 2, "round": 2, "rounds": 5,
+              "t_ms": 154000, "total_ms": 512000, "can_next_round": true }
+ }
+}

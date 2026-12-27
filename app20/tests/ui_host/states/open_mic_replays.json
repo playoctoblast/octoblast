@@ -1,0 +1,12 @@
+{
+ // [v3-voice2] RV2-P1 (ruling 75: a clear mark while the microphone is open): Tekrarlar opened from the room (its pill)
+ // while this run's toggle has "Hep açık" on and it sends: the "Mikrofon açık" mark at the top centre
+ "base": "home",
+ "state": "replays",
+ "replay": { "list": { "keep_auto": 5, "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Oda", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert" ], "duration_ms": 512000, "rounds": 5 } ] } },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "LT / ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "always_on_override": true,
+           "talking": true, "mic_open": true, "mic_level": 0.7, "seats": [{"has_voice": true}, {"has_voice": true}]}
+}

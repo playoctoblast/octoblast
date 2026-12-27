@@ -1,0 +1,5 @@
+{
+ // [3.7 Y-MOBIL] TELEFON-ODA-TEKRARLAR (H-406): a room name that fills a phone's header: "Tekrarlar" keeps a round 48 pt button there
+ "base": "room",
+ "room": { "name": "Akşam maçları için uzun bir oda adı" }
+}

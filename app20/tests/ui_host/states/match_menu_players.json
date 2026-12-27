@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8B] the host's Tab menu: the "Oyuncular" page, one row per other real player with its "At" (a dropped seat can be kicked too)
+ "base": "match_menu",
+ "room": { "can_kick": true },
+ "debug_cmds": [{"verb": "ui_players_menu", "arg": "on", "serial": 1}]
+}

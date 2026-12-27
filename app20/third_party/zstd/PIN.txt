@@ -1,0 +1,32 @@
+Zstandard (zstd), vendored for app20 replays (task H, docs/V22_REPLAY.md)
+
+  tag            v1.5.7  (ZSTD_VERSION_MAJOR/MINOR/RELEASE 1/5/7)
+  commit         f8745da6ff1ad1e7bab384bd1f9d742439278e99  (read from the tarball's pax comment)
+  tarball        https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
+  tarball sha256 eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+                 (equal to the release's own zstd-1.5.7.tar.gz.sha256)
+  licence        BSD-3-Clause (zstd is dual BSD / GPLv2; app20 uses it under BSD). LICENSE in this
+                 directory (kept); the same text is shown on Hakkında (tools/licences/components.json)
+
+Files:
+
+  zstd.h    lib/zstd.h of the tarball, unmodified
+            sha256 9b4bc8245565c98ccfc61c07749928b57e7c0f6fddb0530c4f6aa1971893d88b
+  zstd_errors.h   lib/zstd_errors.h of the tarball (zstd.h includes it), unmodified
+            sha256 66a8c3f71d12ea6e797e4f622f31f3f8f81c41b36f48cad4f5de7d8bfb6aac0a
+  LICENSE   LICENSE of the tarball, unmodified
+            sha256 7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8
+  zstd.c    the single-file amalgamation, GENERATED from the tarball with its own script and
+            input, nothing edited:
+              cd build/single_file_libs
+              python3 combine.py -r ../../lib -x legacy/zstd_legacy.h -o zstd.c zstd-in.c
+            (= create_single_file_library.sh; Python 3.12). sha256
+            208e110a1f052d007242d4eef6ed20a03ab1dc6e13eb2c4ff8d158112120ba8e
+
+The amalgamation bakes in DEBUGLEVEL 0, ZSTD_LEGACY_SUPPORT 0, ZSTD_DISABLE_ASM 1 and
+ZSTD_MULTITHREAD (pthreads / Win32 threads); app20 never asks for worker threads
+(ZSTD_c_nbWorkers stays 0) but the target links Threads for the pool code.
+
+Build: CMake target blt2_zstd (C, static), linked PRIVATE into blt2_app (app20/CMakeLists.txt,
+"# task H" block). Upgrades only on purpose: regenerate zstd.c with the new tag's script, update
+this file (tag, commit, the four sha256 values) in the same commit.

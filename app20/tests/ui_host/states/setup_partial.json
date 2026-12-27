@@ -1,0 +1,14 @@
+{
+ // [E-FREEBIOS] ruling 283: a 3.5 player drops the old BIOS file; the row stays empty and the note says it is not needed
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "missing"}
+  ],
+  "note": [
+   "bios7.bin: Bu bir BIOS ya da firmware dosyası (16 KB). Artık gerekmez: uygulama kendi BIOS'uyla gelir. Oyun dosyasını (.nds) göster.",
+   "bios7.bin: This is a BIOS or firmware file (16 KB). It is not needed any more: the app comes with its own BIOS. Pick the game file (.nds)."
+  ],
+  "note_bad": true
+ }
+}

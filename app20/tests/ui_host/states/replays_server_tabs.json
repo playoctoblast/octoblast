@@ -1,0 +1,17 @@
+{
+ // [B5-2] the device tab of Tekrarlar with the Sunucu tab offered (the board as it is, plus the pills)
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "server": { "available": true, "tab": false, "state": "idle" },
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5, "pinned": true },
+    { "path": "/r/b.blt2rep", "when": "25 Eki 20:12", "room_name": "Cuma akşamı", "room_kind": "internet",
+      "players": [ "Mert", "Ayşe" ], "duration_ms": 245000, "rounds": 3 }
+   ]
+  }
+ }
+}

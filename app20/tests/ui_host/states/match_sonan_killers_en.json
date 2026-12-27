@@ -1,0 +1,11 @@
+{
+ // [3.6 D-SAHIP-CEVAP K9] in English: Son An board of the ROM-free stand-in battle at the round end: every tile wears the seat's NAME (the colour is the small dot), the death tiles say who killed them
+ // ("Vuran: <ad>"; a self-kill "Kendi bombası"; no line when no player did; a phone's narrow tile carries it in the badge: "Öldü ← <ad>" / "Öldü ↺").
+ "base": "match",
+ "settings": { "language": "en" },
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 4, "decided": true, "killers": 1 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

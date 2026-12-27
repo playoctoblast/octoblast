@@ -1,0 +1,7 @@
+{
+ // [v3-upscale] the check did not hold 59.5 FPS: Standart stays, the note says why
+ "base": "settings",
+ "display": { "note": ["xBRZ açılmadı: bu cihazda 59,5 FPS tutmadı (ölçülen 47,8 FPS).",
+                       "xBRZ was not turned on: this device did not hold 59.5 FPS (measured 47.8 FPS)."],
+              "note_warn": true }
+}

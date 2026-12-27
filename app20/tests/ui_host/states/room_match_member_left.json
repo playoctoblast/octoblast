@@ -1,0 +1,15 @@
+{
+ // [3.5 VI-1] the room cards during a match: Şule lost the connection ("Bağlantı koptu"), Çağrı left on purpose ("Odadan çıktı")
+ "base": "room",
+ "room": {
+  "phase": "in_match",
+  "members": [
+   null,
+   null,
+   { "conn": "gone" },
+   null,
+   null,
+   { "conn": "gone", "left": true }
+  ]
+ }
+}

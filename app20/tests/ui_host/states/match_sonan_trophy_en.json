@@ -1,0 +1,10 @@
+{
+ // [3.6 D-SONAN] Son An board of the ROM-free stand-in battle (ui_host: the "sonan_sim" key; ekran_gate renders it) in English: the own tile wears the name, the winner (seat 3, Gökçe, blue) the trophy.
+ "base": "match",
+ "settings": { "language": "en" },
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 8 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

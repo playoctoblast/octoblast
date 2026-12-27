@@ -1,0 +1,30 @@
+{
+ // [ANAHTAR-HUD] a replay (the players panel and the bar): the carrier is shown there too
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "kind": "replay",
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 8
+  }
+ },
+ "replay": {
+  "player": {
+   "room_name": "Ayşe'nin odası",
+   "when": "25 Eki 21:40",
+   "speed": 2,
+   "round": 2,
+   "rounds": 5,
+   "t_ms": 154000,
+   "total_ms": 512000,
+   "can_next_round": true
+  }
+ }
+}

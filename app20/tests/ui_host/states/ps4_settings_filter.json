@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-PS4FILTRE2] the PS4's Ayarlar > Ekran "Görüntü filtresi" as ps4/src/ps4_filter_host.h fills it: Standart, xBRZ and CRT offered
+ // (bits 1 | 2 | 4) on the CPU route (Y-PS4GPU2: the GPU programs did not load; HQx only after its console measurement there), the filters available, nothing greyed, Standart saved
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "display": { "offered": 7, "available": true, "unfit": 0, "chosen": "standard", "active": "standard" }
+}

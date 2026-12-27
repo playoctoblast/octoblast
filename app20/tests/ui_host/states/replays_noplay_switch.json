@@ -1,0 +1,15 @@
+{
+ // [v22-replay] Tekrarlar on the Switch in a build without layer C's replay hook (R1): every Oynat greyed
+ "base": "home",
+ "platform": { "preset": "switch" },
+ "state": "replays",
+ "replay": {
+  "list": {
+   "can_play": false,
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert" ], "duration_ms": 312000, "rounds": 3 }
+   ]
+  }
+ }
+}

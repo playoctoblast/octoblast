@@ -1,0 +1,5 @@
+{
+ // task E (V21-SES): the Tab menu's Ses row at 45 %
+ "base": "match_menu",
+ "settings": { "volume": 45 }
+}

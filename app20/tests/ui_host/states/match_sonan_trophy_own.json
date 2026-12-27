@@ -1,0 +1,9 @@
+{
+ // [3.6 D-SONAN] Son An board of the ROM-free stand-in battle (ui_host: the "sonan_sim" key; ekran_gate renders it) at the round end: the own seat (Ayşe, seat 0) won: the trophy on the own tile, which wears the name.
+ "base": "match",
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 1 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

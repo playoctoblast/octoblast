@@ -1,0 +1,7 @@
+{
+ // [v3.1 LDN-7] Wi-Fi picked right after Kablosuz: Oda Kur waits until ldn:u is closed and the internet is back
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": { "wireless": false, "rooms": [], "seconds_in_screen": 1, "create_blocked_reason": ["Wi-Fi'a dönülüyor…", "Returning to Wi-Fi…"] }
+}

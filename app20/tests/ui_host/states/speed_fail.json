@@ -1,0 +1,4 @@
+{
+ "base": "internet",
+ "speed": { "available": true, "stage": 4, "fps": 58, "p99_ms": 21.4, "has_last": true, "last_fps": 58, "open_serial": 1 }
+}

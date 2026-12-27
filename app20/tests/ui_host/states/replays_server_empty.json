@@ -1,0 +1,5 @@
+{
+ // [B5-2] the Sunucu tab: the server answered, nothing stored for this build yet
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "ready" } } }
+}

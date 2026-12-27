@@ -1,0 +1,17 @@
+{
+ // [3.5 PS4-KOL] the PS4's Ana ekran with the crash card (PS4-COKME-KART): a real crash record of the previous run while a game ran
+ "base": "home",
+ "platform": { "preset": "ps4" },
+ "problem": {
+  "code": "crashed",
+  "title": [
+   "Oyun beklenmedik şekilde kapandı",
+   "The game closed unexpectedly"
+  ],
+  "action": [
+   "Tekrar deneyin; olmazsa oyunu size ilk gönderen kişiden yeniden isteyip onu açın. Başka bir yerden ya da başkasının paylaştığı bir bağlantıdan indirmeyin.",
+   "Try again; if it still fails, ask the person who first sent you the game for it again and open that copy. Do not download it from anywhere else or from a link someone else shares."
+  ],
+  "detail": "crash marker from the previous run: blt2-session.marker"
+ }
+}

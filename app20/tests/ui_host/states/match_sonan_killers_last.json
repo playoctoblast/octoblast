@@ -1,0 +1,9 @@
+{
+ // [3.6 D-SAHIP-CEVAP K9] the same board, five survivors of six (one death tile) and the killer is the last seat (a COM: "CPU n" by name).
+ "base": "match",
+ "sonan_sim": { "frames": 600, "survivors": 3, "players": 8, "winners": 0, "decided": true, "killers": 2 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

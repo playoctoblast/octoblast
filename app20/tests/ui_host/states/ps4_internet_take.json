@@ -1,0 +1,13 @@
+{
+ // [3.7 Y-PS4IZLE] the PS4 copy of internet_join.json: two running matches with free seats; "Katıl" (take a seat at the next round
+ // start, with the round-start state) and "İzle" on each row, pad only (circle confirms)
+ "platform": { "preset": "ps4", "can_spectate": true, "can_take": true },
+ "input": { "last_device": "pad" },
+ "base": "internet",
+ "internet": {
+  "rooms": [
+   { "in_game": true, "watchable": true, "spectators": 0, "spectators_max": 8, "match_age_s": 95, "takeable": true, "free_seats": 2, "com_seats": 1 },
+   { "in_game": true, "watchable": true, "spectators": 1, "spectators_max": 8, "match_age_s": 412, "takeable": true, "com_seats": 3 }
+  ]
+ }
+}

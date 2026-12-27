@@ -1,0 +1,85 @@
+{
+ // [3.5 OLUM-MATRIS] the first round, nobody blown up yet: the card says so, the awards show the dash
+
+ "base": "match",
+ "match": {
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 0,
+   "round_open": true,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 0
+    }
+   ]
+  },
+  "ram": {
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    }
+   ]
+  },
+  "local_keys": {
+   "n": 1
+  }
+ },
+ "toasts": []
+}

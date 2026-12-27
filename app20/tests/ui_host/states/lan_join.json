@@ -1,0 +1,11 @@
+{
+ // [GEC-1] LAN'da Oyna: a running match with 5 empty seats on a build that can join ("Katıl", "· 5 boş yer")
+ "base": "lan",
+ "platform": { "can_spectate": true, "can_take": true },
+ "lan": {
+  "rooms": [
+   { "in_game": true, "takeable": true, "free_seats": 5 },
+   { "in_game": false }
+  ]
+ }
+}

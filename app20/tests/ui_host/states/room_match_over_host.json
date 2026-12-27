@@ -1,0 +1,11 @@
+{
+ // [v3 T2] ruling 69 F2: the match ended at The Result because its host left; the new owner (Veli) starts the next one
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [ { "is_me": false }, { "is_me": true, "ready": false } ],
+  "hostmig": true,
+  "notice": { "kind": "match_over_host_left", "name": "Veli", "me": false }
+ }
+}

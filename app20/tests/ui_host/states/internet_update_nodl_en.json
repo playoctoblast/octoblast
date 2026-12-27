@@ -1,0 +1,6 @@
+{
+ // [METIN-35] the same card in English, without a download line
+ "base": "internet",
+ "settings": { "language": "en" },
+ "update": { "known": true, "version": "3.6", "build": 99999 }
+}

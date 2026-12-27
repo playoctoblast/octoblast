@@ -1,0 +1,8 @@
+{
+ // task E (U3-Q1): Ayarlar opened from the Tab menu of a room match (client): "Uygulamayı kapat" asks with the menu's line
+ "base": "settings",
+ "back_to": "match_menu",
+ "match": { "kind": "room" },
+ "room": { "present": true, "i_am_host": false },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

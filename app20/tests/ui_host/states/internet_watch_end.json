@@ -1,0 +1,12 @@
+{
+ // [SEY-9] the watched match is over; the registration stays for the room's next match
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "problem": {
+  "notice": true,
+  "title": ["Oyun bitti.", "The game is over."],
+  "action": ["Oda yeni bir oyun başlatınca izlemeye devam edersin.", "You keep watching when the room starts a new game."],
+  "recheck_label": ["İzlemeyi bırak", "Stop watching"],
+  "recheck_emit": 4
+ }
+}

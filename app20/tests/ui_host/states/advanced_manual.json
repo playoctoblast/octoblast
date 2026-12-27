@@ -1,0 +1,22 @@
+{
+ "base": "advanced",
+ "advanced": {
+  "manual_server": "192.168.1.20:26790",
+  "internet_test": {
+   "state": "failed"
+  },
+  "lan_server_running": false,
+  "manual_rooms": [
+   {
+    "room_id": "m1",
+    "name": "Ayşe'nin odası",
+    "players": 2
+   },
+   {
+    "room_id": "m2",
+    "name": "Öğle arası",
+    "players": 4
+   }
+  ]
+ }
+}

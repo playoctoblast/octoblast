@@ -1,0 +1,39 @@
+diff --git a/src/ARMJIT_x64/ARMJIT_Compiler.cpp b/src/ARMJIT_x64/ARMJIT_Compiler.cpp
+index 16ee0bb..f142c6a 100644
+--- a/src/ARMJIT_x64/ARMJIT_Compiler.cpp
++++ b/src/ARMJIT_x64/ARMJIT_Compiler.cpp
+@@ -486,9 +486,14 @@ void Compiler::SaveReg(int reg, X64Reg nativeReg)
+ // invalidates RSCRATCH and RSCRATCH3
+ Gen::FixupBranch Compiler::CheckCondition(u32 cond)
+ {
+-    // hack, ldm/stm can get really big TODO: make this better
+-    bool ldmStm = !Thumb &&
+-        (CurInstr.Info.Kind == ARMInstrInfo::ak_LDM || CurInstr.Info.Kind == ARMInstrInfo::ak_STM);
++    // The skip jump spans everything CompileBlock emits for a conditional ARM
++    // instruction: its body (slow memory calls, Comp_JumpTo with register saves,
++    // an interpreter call), and for a branch the block follows, a whole block
++    // exit (PrepareExit + tail call). That has no bound below 128 bytes, so every
++    // ARM condition takes the 32-bit Jcc (blt2 E13: the 8-bit form overflowed
++    // and SetJumpTarget wrote a wrapped displacement). Thumb only gets here for
++    // B<cond> (T_Comp_BCOND), whose body is bounded, and keeps the 8-bit Jcc.
++    bool longSkip = !Thumb;
+     if (cond >= 0x8)
+     {
+         static_assert(RSCRATCH3 == ECX, "RSCRATCH has to be equal to ECX!");
+@@ -498,14 +503,14 @@ Gen::FixupBranch Compiler::CheckCondition(u32 cond)
+         SHL(32, R(RSCRATCH), R(RSCRATCH3));
+         TEST(32, R(RSCRATCH), Imm32(ARM::ConditionTable[cond]));
+ 
+-        return J_CC(CC_Z, ldmStm);
++        return J_CC(CC_Z, longSkip);
+     }
+     else
+     {
+         // could have used a LUT, but then where would be the fun?
+         TEST(32, R(RCPSR), Imm32(1 << (28 + ((~(cond >> 1) & 1) << 1 | (cond >> 2 & 1) ^ (cond >> 1 & 1)))));
+ 
+-        return J_CC(cond & 1 ? CC_NZ : CC_Z, ldmStm);
++        return J_CC(cond & 1 ? CC_NZ : CC_Z, longSkip);
+     }
+ }
+ 

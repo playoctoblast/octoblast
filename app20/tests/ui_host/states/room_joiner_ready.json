@@ -1,0 +1,16 @@
+{
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [
+   {
+    "is_me": false
+   },
+   {
+    "is_me": true,
+    "ready": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ // [v22-party] after "Odaya katıl / Oda kur": the LAN'da Oyna / İnternetten Oyna choice in the bar (UI-local, debug hook)
+ "base": "party",
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 } ] },
+ "debug_cmds": [ { "verb": "ui_party_pick", "arg": "on", "serial": 1 } ]
+}

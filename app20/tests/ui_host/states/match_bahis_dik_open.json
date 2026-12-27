@@ -1,0 +1,12 @@
+{
+ // [3.7 T-BAHIS-DIK] H-507, a real round on a phone: the own bomber is dead, so «Kim kimi?» is offered too; six alive, nothing picked yet
+ "base": "match",
+ "input": { "last_device": "touch" },
+ "room": { "bets": { "supported": true, "list": [{"slot": 2, "pick": 3, "pts": 7, "rnd": 256}, {"slot": 3, "pick": 2, "pts": 6, "rnd": 256}] } },
+ "match": {
+  "karne": { "live": true, "tracker": 3, "game": 1, "rounds": 1, "round_open": true, "round_key": 256, "round_tick": 900, "n_players": 8 },
+  "local_keys": { "n": 1 },
+  "ram": { "slot": [{"alive": false, "dying": true}, null, null, null, {"alive": true, "dying": false}, {"alive": false, "dying": true}, null, null] }
+ },
+ "toasts": []
+}

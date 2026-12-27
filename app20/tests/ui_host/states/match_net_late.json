@@ -1,0 +1,8 @@
+{
+ // [B15] late fill: a late-fill relay substitutes this station's late records, so the small yellow network icon sits
+ // in the FPS counter's row, left of the counter (docs/v31/w1_B15_design.md 8.2)
+ "base": "match",
+ "settings": { "fps_counter_on": true },
+ "match": { "net_late": true },
+ "toasts": []
+}

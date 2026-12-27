@@ -1,0 +1,12 @@
+{
+ // [v3 stage 5] a "nolanhost" NRO (the way back): the Switch only joins, its LAN "Oda Kur" is greyed out with the note.
+ // The plain Switch preset hosts LAN rooms since console C3 (lan_switch).
+ "base": "lan",
+ "platform": {
+  "preset": "switch",
+  "can_host_lan": false
+ },
+ "input": {
+  "last_device": "pad"
+ }
+}

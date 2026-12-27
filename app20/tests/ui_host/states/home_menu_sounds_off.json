@@ -1,0 +1,5 @@
+{
+ // [B1] Ana ekran with "Menü sesleri" off: the UI raises no sound event
+ "base": "home",
+ "settings": { "menu_sounds": false }
+}

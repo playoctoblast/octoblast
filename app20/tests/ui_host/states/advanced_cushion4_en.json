@@ -1,0 +1,5 @@
+{
+ // [3.5 KUCUK-2] Gelişmiş with the catch-up margin on 4 frames; English
+ "base": "advanced",
+ "settings": { "language": "en", "late_cushion_max": 4 }
+}

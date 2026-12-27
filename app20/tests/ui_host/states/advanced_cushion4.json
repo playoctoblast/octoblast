@@ -1,0 +1,5 @@
+{
+ // [3.5 KUCUK-2] Gelişmiş with "Yetişme payı" on 4 kare
+ "base": "advanced",
+ "settings": { "late_cushion_max": 4 }
+}

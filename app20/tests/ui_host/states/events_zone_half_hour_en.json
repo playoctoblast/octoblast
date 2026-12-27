@@ -1,0 +1,59 @@
+{
+ "base": "home",
+ "state": "events",
+ "platform": {
+  "preset": "mac"
+ },
+ "events": {
+  "available": true,
+  "state": "ready",
+  "can_calendar": true,
+  "rows": [
+   {
+    "id": "a1b2c3d4e5f60718",
+    "title": "Friday game night",
+    "creator": "Ayse",
+    "when": "Sat 28 Nov 01:30",
+    "until": "2 days 3 hours",
+    "my_answer": 1,
+    "text": "Aynı an, her cihazda kendi saatiyle.",
+    "coming": [
+     "Ayse",
+     "*Cagri"
+    ],
+    "not_coming": [
+     "Can"
+    ],
+    "mine": true
+   },
+   {
+    "id": "0f1e2d3c4b5a6978",
+    "title": "Sunday cup",
+    "creator": "Mert",
+    "when": "Sun 29 Nov 02:00",
+    "until": "3 days 4 hours",
+    "text": "Aynı an, her cihazda kendi saatiyle.",
+    "coming": [
+     "Mert"
+    ],
+    "not_coming": []
+   }
+  ],
+  "home_have": true,
+  "home_title": "Friday game night",
+  "home_when": "Sat 28 Nov 01:30",
+  "home_until": "in 2 days 3 hours",
+  "days": [
+   "Fri 27 Nov",
+   "Sat 28 Nov",
+   "Sun 29 Nov"
+  ],
+  "default_day": 1,
+  "default_minutes": 1260,
+  "calendar_link": false
+ },
+ "settings": {
+  "language": "en",
+  "player_name": "Çağrı"
+ }
+}

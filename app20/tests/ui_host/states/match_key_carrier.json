@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD, rulings 205/207, design B3] a key-rule round: Gökçe (seat 3) carries the key: her row is gold and the key sits at the row's right end (left of her ping); the phone strips ring her dot
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 8
+  }
+ }
+}

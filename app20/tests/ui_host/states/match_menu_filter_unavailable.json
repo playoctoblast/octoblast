@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-OYUNFILTRE] no filter works here: only "Geri" can be pressed, the note of Ayarlar says why
+ "base": "match_menu",
+ "display": { "available": false },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

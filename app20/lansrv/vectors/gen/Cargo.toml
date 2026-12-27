@@ -1,0 +1,22 @@
+# app20/lansrv/vectors/gen: interim drift vectors for the C++ LAN server (docs/V3_LANSRV.md "Vectors").
+#
+# Generates app20/lansrv/vectors/*.txt from the CURRENT Rust crate net/blt2-net (the reference the C++ port
+# follows) until stage 2's golden vectors (net/blt2-net tests/golden_lansrv.rs) replace them. It only calls the
+# crate's public API and never changes the crate. Build offline only:
+#   CARGO_TARGET_DIR=<scratch> cargo run --offline --locked --release -- ../
+# (run from this folder; the argument is the output folder, app20/lansrv/vectors).
+[package]
+name = "lansrv-vectors"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# own workspace root, like net/blt2-net (never joins a parent workspace)
+[workspace]
+
+[dependencies]
+blt2-net = { path = "../../../../net/blt2-net" }
+serde_json = "1"
+
+[profile.release]
+overflow-checks = true

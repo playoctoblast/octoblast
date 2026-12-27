@@ -1,0 +1,5 @@
+{
+ // task E: sound off (the bar is dimmed, the value kept), English: "70%"
+ "base": "settings",
+ "settings": { "language": "en", "sound_on": false, "volume": 70 }
+}

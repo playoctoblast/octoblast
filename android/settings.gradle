@@ -1,0 +1,17 @@
+// android/settings.gradle -- AND-2. Gradle runs ONLY with --offline on this project (the caches of the owner's Mac hold
+// AGP 9.2.1 and Gradle 9.4.1); see android/README.md and docs/v35/AND-2.md.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'octoblast-android'
+include ':app'

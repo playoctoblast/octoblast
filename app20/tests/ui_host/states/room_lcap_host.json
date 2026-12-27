@@ -1,0 +1,16 @@
+{
+ // [v3.1 LCAP + B10] the owner's room on a 3.1 server: the ceiling stepper (83 ms), the live suggestion from the
+ // members' round trips and the last match's summary (Ekin's spiky link named, never a higher ceiling)
+ "base": "room",
+ "room": {
+  "lcap": {
+   "present": true, "l_max": 5, "bound": 9, "can_edit": true, "live_l": 4, "live_name": "Veli",
+   "live_text": ["Ping'e göre: 67 ms", "By ping: 67 ms"],
+   "last": {
+    "present": true, "rec_l": 4, "slow_pct": 23, "cause": "link",
+    "text": ["Son oyun: %23 yavaş. Sebep: Ekin'in bağlantısı dalgalı; tavanı yükseltmek herkesi geciktirir. Öneri: 67 ms",
+             "Last game: 23% slow. Cause: Ekin's connection is spiky; a higher ceiling would delay everyone. Suggested: 67 ms"]
+   }
+  }
+ }
+}

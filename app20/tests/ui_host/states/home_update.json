@@ -1,0 +1,5 @@
+{
+ // [3.5 SURUM-BILDIRIM] Ana ekran with a newer release known: the card, then (after Tamam) the small mark beside the version label
+ "base": "home",
+ "update": { "known": true, "version": "3.6", "build": 99999, "download": "octoblast.example/indir" }
+}

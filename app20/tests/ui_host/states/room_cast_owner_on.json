@@ -1,0 +1,11 @@
+{
+ // [3.7 P-LANCAST] the LAN room owner with the cast on and two internet watchers
+ "base": "room",
+ "room": {
+  "cast_can": true,
+  "cast_on": true,
+  "cast_badge": true,
+  "cast_live": true,
+  "cast_watchers": 2
+ }
+}

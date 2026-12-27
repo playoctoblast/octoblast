@@ -1,0 +1,5 @@
+{
+ // [3.5 SURUM-BILDIRIM] the server announces an older build than this app's own (1234): no card, no mark
+ "base": "internet",
+ "update": { "known": true, "version": "2.1", "build": 900 }
+}

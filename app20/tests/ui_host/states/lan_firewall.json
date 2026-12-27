@@ -1,0 +1,26 @@
+{
+ "base": "lan",
+ "platform": {
+  "preset": "windows"
+ },
+ "lan": {
+  "rooms": []
+ },
+ "problem": {
+  "code": "firewall",
+  "title": [
+   "Windows Güvenlik Duvarı bağlantıyı engelliyor olabilir",
+   "Windows Firewall may be blocking the connection"
+  ],
+  "action": [
+   "Windows Güvenlik Duvarı > \"Bir uygulamaya izin ver\" bölümünde Bomberman Land Touch! 2 için \"Özel\" ağa izin verin.",
+   "In Windows Firewall > \"Allow an app\", allow Bomberman Land Touch! 2 on \"Private\" networks."
+  ],
+  "fix": "open_firewall_settings",
+  "fix_label": [
+   "Güvenlik Duvarını Aç",
+   "Open Firewall"
+  ],
+  "detail": "WSAEACCES (10013)"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ // [3.5 SEC-8] İnternetten Oyna: the toggle off (the default look) with a private room in the list
+ "base": "internet",
+ "internet": {
+  "rooms": [
+   { "is_private": true, "name": "Özel oda", "host_name": "" },
+   { "in_game": false }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ // [v3.1 LDN-7] the Kablosuz list in English
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "settings": { "language": "en" },
+ "lan": {
+  "wireless": true,
+  "rooms": [
+   { "room_id": "ODA-1", "server_addr": "169.254.10.1:26790", "name": "Konsol'un odası", "host_name": "Konsol", "players": 2,
+     "max_players": 8, "rtt_ms": -1, "wireless": true, "link_level": 3, "l_max": 5 },
+   { "room_id": "ODA-2", "server_addr": "169.254.24.1:26790", "name": "Cuma akşamı", "host_name": "Zeynep", "players": 8,
+     "max_players": 8, "rtt_ms": -1, "wireless": true, "link_level": 2, "l_max": 5 },
+   { "room_id": "ODA-3", "server_addr": "169.254.141.1:26790", "name": "Turnuva Öğleden Sonra", "host_name": "Çağrı",
+     "players": 5, "max_players": 8, "in_game": true, "rtt_ms": -1, "wireless": true, "link_level": 1, "l_max": 5 },
+   { "room_id": "ODA-4", "server_addr": "127.0.0.1:26790", "name": "Gökçe'nin odası", "host_name": "Gökçe", "players": 1,
+     "max_players": 8, "rtt_ms": -1, "compatible": true, "wireless": true, "link_level": -1, "l_max": 5 }
+  ]
+ }
+}

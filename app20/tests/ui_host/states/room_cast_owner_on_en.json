@@ -1,0 +1,14 @@
+{
+ // [3.7 P-LANCAST] room_cast_owner_on in English
+ "base": "room",
+ "settings": {
+  "language": "en"
+ },
+ "room": {
+  "cast_can": true,
+  "cast_on": true,
+  "cast_badge": true,
+  "cast_live": true,
+  "cast_watchers": 2
+ }
+}

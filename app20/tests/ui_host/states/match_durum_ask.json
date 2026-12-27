@@ -1,0 +1,6 @@
+{
+ // [3.6 DURUM-UYGULAMA] the host during a round: a newcomer asks to join (the question card under the toast column's top,
+ // "Bomber5 oyuna katılmak istiyor" + how to answer); the answer rows are in the Tab menu (match_menu_durum_ask)
+ "base": "match",
+ "durum": { "on": true, "host": true, "asks": [ "Bomber5" ] }
+}

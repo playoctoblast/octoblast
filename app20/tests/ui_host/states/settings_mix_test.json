@@ -1,0 +1,6 @@
+{
+ // [3.5 SES-AYRI-1] the TEST channel's Ses panel (+ "Ses seti (deneme)"): the tallest one, with the music and effects rows
+ "base": "settings",
+ "identity": { "is_test_build": true },
+ "settings": { "music_volume": 40, "effects_volume": 0 }
+}

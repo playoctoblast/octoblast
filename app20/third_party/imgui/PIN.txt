@@ -1,0 +1,26 @@
+Dear ImGui, vendored for app20 (U3 plan section 10)
+
+  tag            v1.92.9b  (IMGUI_VERSION "1.92.9b", IMGUI_VERSION_NUM 19291)
+  commit         f1cc2ae15e53a861a874c3034aae6798fde194ab  (read from the tarball's pax comment)
+  tarball        https://github.com/ocornut/imgui/archive/refs/tags/v1.92.9b.tar.gz
+  tarball sha256 21d8a0a565e85dce943e375db00812c2f3f0ab21f3f0f7964e364a63422d7f99
+  licence        MIT, LICENSE.txt in this directory (kept)
+
+Copied unmodified from the tarball (cmp-checked against the pinned copy in
+u3/imgui/third_party, which is itself the same tarball):
+
+  core      imgui.cpp imgui.h imgui_internal.h imgui_draw.cpp imgui_tables.cpp
+            imgui_widgets.cpp imstb_rectpack.h imstb_textedit.h imstb_truetype.h imconfig.h
+  backends  imgui_impl_sdl2.{h,cpp}  imgui_impl_sdlrenderer2.{h,cpp}
+            imgui_impl_opengl3.{h,cpp}  imgui_impl_opengl3_loader.h   (SW-2D S2, 2026-10-21: the GL
+            presenter of BLT2_RENDERER=gl; copied from the same tarball, sha256 above re-checked, cmp-equal
+            to u3/imgui/third_party/imgui-v1.92.9b/backends)
+
+NOT copied: imgui_demo.cpp (the build defines IMGUI_DISABLE_DEMO_WINDOWS), every other
+backend, examples, docs, misc/ (freetype, cpp helpers). imconfig.h is pristine; all
+configuration is done with compile definitions in app20/CMakeLists.txt (blt2_imgui).
+
+Layer rule: blt2_ui links the core only. The backends belong to host/ (and to the
+ui_host test harness) because they include SDL or GL. imgui_impl_opengl3 is compiled only
+with -DBLT2_RENDERER=gl and uses its own embedded loader (imgui_impl_opengl3_loader.h).
+Upgrades only on purpose; update this file and the sha256 in the same commit.

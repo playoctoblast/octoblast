@@ -1,0 +1,9 @@
+{
+ // [3.6 G-ONE-CIKAN-2] a server replay whose «Öne çıkan anlar» list grows while it plays: "Liste oluşturuluyor…", no row yet
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "25 Eki 21:40", "speed": 1, "round": 1, "rounds": 0,
+              "t_ms": 14000, "total_ms": 412000, "can_next_round": true, "hl_state": 1, "highlights": [] }
+ }
+}

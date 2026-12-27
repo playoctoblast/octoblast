@@ -1,0 +1,9 @@
+{
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "ok", "path_display": "~/Oyunlar/DS/blt2_eu_trimmed.nds"}
+  ],
+  "note": ["Oyun dosyası hazır: blt2_eu_trimmed.nds (kırpılmış kopya)", "The game file ready: blt2_eu_trimmed.nds (a trimmed copy)"]
+ }
+}

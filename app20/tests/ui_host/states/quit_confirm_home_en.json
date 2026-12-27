@@ -1,0 +1,5 @@
+{
+ "base": "home",
+ "settings": { "language": "en" },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "on", "serial": 1 } ]
+}

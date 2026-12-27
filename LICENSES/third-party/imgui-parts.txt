@@ -1,0 +1,5 @@
+Fonts and helpers inside Dear ImGui (imgui_draw.cpp, imstb_*.h), all under the MIT licence above:
+
+ProggyClean: Copyright (c) 2004, 2005 Tristan Grimmer (https://github.com/bluescan/proggyfonts)
+ProggyForever: Copyright (c) 2026 Disco Hello, Copyright (c) 2019,2023 Tristan Grimmer (https://github.com/ocornut/proggyforever)
+stb_rect_pack, stb_textedit, stb_truetype: Copyright (c) 2017 Sean Barrett (MIT, or public domain)

@@ -1,0 +1,25 @@
+# Unit tests of the clean share layer (P2-3): no ROM, no emulator. The relay client of wp2/net_src is built in place.
+#   cmake -S wp2/net_src_clean/tests -B build-share-tests && cmake --build build-share-tests && build-share-tests/share_core_test
+cmake_minimum_required(VERSION 3.16)
+project(share_tests CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(NET ${CMAKE_CURRENT_SOURCE_DIR}/../../net_src)
+set(CLEAN ${CMAKE_CURRENT_SOURCE_DIR}/..)
+find_package(Threads REQUIRED)
+add_library(share_relay_client STATIC ${NET}/wm_net.cpp ${NET}/wm_net_codec.cpp ${NET}/wm_net_crypto.cpp
+            ${NET}/wm_net_impair.cpp ${NET}/wm_net_link.cpp)
+target_include_directories(share_relay_client PUBLIC ${NET})
+target_link_libraries(share_relay_client PUBLIC Threads::Threads)
+add_library(share_layer STATIC ${CLEAN}/share_core.cpp)
+target_include_directories(share_layer PUBLIC ${CLEAN})
+target_link_libraries(share_layer PUBLIC share_relay_client)
+target_compile_options(share_layer PRIVATE -Wall -Wextra)
+add_executable(share_core_test share_core_test.cpp)
+target_link_libraries(share_core_test PRIVATE share_layer)
+add_executable(share_trace_check share_trace_check.cpp)
+target_link_libraries(share_trace_check PRIVATE share_layer)
+# P2-5 fix C-1: the H1 glue (share.cpp) with stubbed shim calls and station calls
+add_executable(share_glue_test share_glue_test.cpp ${CLEAN}/share.cpp)
+target_include_directories(share_glue_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../shim)
+target_link_libraries(share_glue_test PRIVATE share_layer)

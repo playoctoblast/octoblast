@@ -1,0 +1,12 @@
+{
+ // [3.6 IEKRAN-IZLE] the phone rows that offer ONE of "Yerine geç" / "İzle" keep the 88 pt row with one button (compare with internet_join_phone: both buttons, a 116 pt row)
+ "base": "internet",
+ "platform": { "preset": "android", "can_spectate": true, "can_take": true },
+ "internet": {
+  "rooms": [
+   { "in_game": true, "watchable": true, "spectators": 0, "spectators_max": 8, "match_age_s": 95 },
+   { "in_game": true, "watchable": false, "takeable": true, "free_seats": 2, "com_seats": 1 },
+   { "in_game": false, "watchable": true, "spectators": 1, "spectators_max": 8 }
+  ]
+ }
+}

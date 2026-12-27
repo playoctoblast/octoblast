@@ -1,0 +1,9 @@
+{
+ // [SEY-9] the viewer's Tab menu: the menu rows and "İzlemeyi bırak" (no Controls row, no replay row)
+ "base": "match_menu",
+ "state": "match_menu",
+ "match": {
+  "kind": "room",
+  "spect": { "active": true, "catching_up": false, "spectators": 3, "room_name": "Şule'nin odası" }
+ }
+}

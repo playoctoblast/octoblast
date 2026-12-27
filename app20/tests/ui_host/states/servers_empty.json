@@ -1,0 +1,10 @@
+{
+ // [3.7 X-MASTER] Sunucular: no listed server
+ "base": "internet",
+ "state": "servers",
+ "servers": {
+  "available": true,
+  "state": "ready",
+  "master": "198.51.100.20:26701"
+ }
+}

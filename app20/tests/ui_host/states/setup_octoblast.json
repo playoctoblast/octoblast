@@ -1,0 +1,8 @@
+{
+ "base": "setup",
+ "identity": {
+  "app_title": "Octoblast TEST",
+  "is_test_build": true,
+  "public_brand": true
+ }
+}

@@ -1,0 +1,13 @@
+{
+ // [3.6 D-KAHIN, O-035] round end: the own pick (Şule, seat 2, 2 points) won, but it was made 120 ticks (2 s) before the decision: the
+ // card says "Kumarbaz: +0 puan" in yellow with the clock in front ("Seçtiğin oyuncu kazandı:" still names her)
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 2, "rnd": 256, "at": 2880 }, { "slot": 3, "pick": 2, "pts": 6, "rnd": 256, "at": 400 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": false, "round_key": 256, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true, "end_tick": 3000, "alive_end": 4 } ] },
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

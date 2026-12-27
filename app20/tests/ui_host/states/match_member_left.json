@@ -1,0 +1,18 @@
+{
+ // [3.5 VI-1] the match overlay: Çağrı (seat 5) pressed "Odadan çık": the panel row says "çıktı" (not "koptu"), the toast
+ // "Çağrı odadan çıktı, karakteri yerinde duruyor" (texts approved 27 Nov 2026). Şule (seat 2) lost the connection: "koptu".
+ "base": "match",
+ "match": {
+  "roster": [
+   null,
+   null,
+   { "conn": "gone" },
+   null,
+   null,
+   { "conn": "gone", "left": true }
+  ]
+ },
+ "toasts": [
+  { "id": 1, "text": [ "Çağrı odadan çıktı, karakteri yerinde duruyor.", "Çağrı left the room, their bomber stays in place." ], "kind": "drop", "age_s": 1.0 }
+ ]
+}

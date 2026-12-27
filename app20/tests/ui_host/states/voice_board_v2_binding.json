@@ -1,0 +1,8 @@
+{
+ "base": "settings",
+ "state": "voice",
+ "voice": {"available": true, "enabled": true, "volume": 100, "mic_gain": 100,
+           "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "LT / ZL", "toggle_key": "Z", "toggle_key_label": "Z",
+           "toggle_key_conflict": true, "ptt_key_used_by_game": true, "binding_toggle": true, "mics": [], "link": "off", "in_room": false,
+           "seats": []}
+}

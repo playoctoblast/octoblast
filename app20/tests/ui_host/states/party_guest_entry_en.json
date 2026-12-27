@@ -1,0 +1,37 @@
+{
+ // [3.5 YEREL-AD] the sheet in English, opened by the guest's own pad, an empty name
+ "base": "party",
+ "party": {
+  "count": 4,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Çağlar",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Şebnem",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   }
+  ]
+ },
+ "settings": {
+  "language": "en"
+ },
+ "guest_entry": {
+  "open": true,
+  "seat": 3,
+  "by_pad": true,
+  "current": ""
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "base": "internet",
+ "settings": {
+  "server_address": "",
+  "server_saved": false
+ },
+ "internet": {
+  "has_address": false,
+  "rooms": []
+ }
+}

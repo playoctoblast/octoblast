@@ -1,0 +1,15 @@
+{
+ // [owner ruling 121] a party: the owner (Ayşe, seat 0) and two guests (Mert seat 1, Gökçe seat 3) all bet; Şule (seat 2) won. Ayşe and
+ // Gökçe picked her (hit), Mert picked İlker (miss). Every local player's line wears its colour dot
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 4, "rnd": 256 }, { "slot": 1, "pick": 4, "pts": 4, "rnd": 256 }, { "slot": 3, "pick": 2, "pts": 4, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": false, "round_key": 256, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true } ] },
+  "local_keys": { "n": 3 },
+  "roster": [ null, { "owner_slot": 0 }, null, { "owner_slot": 0 }, null, null, null, null ],
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

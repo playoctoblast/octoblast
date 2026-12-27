@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD] a key-rule round, nobody carries the key (it lies on the floor): no row is gold, no icon anywhere
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 0
+  }
+ }
+}

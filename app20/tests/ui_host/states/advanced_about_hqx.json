@@ -1,0 +1,8 @@
+{
+ // [v3-upscale] Hakkında, the HQx text (the LGPL-2.1-or-later notice of the HQx display filter)
+ "base": "advanced",
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "hqx", "serial": 2 }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ // [3.5 PS4-12] the PS4 copy of match_bahis_own_pick
+ "platform": { "preset": "ps4" },
+ // [v3.1 B13] the dead own seat has picked Şule (seat 2): her row is outlined, the note names the pick and its points
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 3, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 5, "pick": 3, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

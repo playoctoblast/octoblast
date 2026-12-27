@@ -1,0 +1,219 @@
+===============================================================================
+@NAME@ @VERSION@ – Android kurulumu (English below)
+===============================================================================
+
+Gerekenler
+----------
+- Android 8.0 ya da daha yeni, 64 bit bir telefon ya da tablet (bugün satılan
+  hemen her cihaz).
+- "@APK@" dosyası.
+- Kendi oyun dosyan (ROM; Avrupa sürümü, oyun kodu YB2P). Paket onu içermez ve
+  biz de vermeyiz. BIOS dosyası gerekmez: uygulama kendi BIOS'uyla gelir.
+
+
+Kurulum
+-------
+1. APK dosyasını telefonuna indir (ya da bilgisayardan kabloyla at). Genelde
+   "İndirilenler" klasörüne gelir.
+2. Dosyaya dokun. Telefon "Bu kaynaktan uygulama yüklemeye izin verilmiyor"
+   (ya da "Bilinmeyen uygulamaları yükle") derse:
+   - "Ayarlar"a dokun, dosyayı açtığın uygulamanın (Dosyalar, Chrome, Drive...)
+     yanındaki "Bu kaynaktan izin ver" düğmesini aç.
+   - Geri dön, tekrar dokun. Kurulumdan sonra bu düğmeyi yeniden kapatabilirsin.
+3. Google Play Korumalı bir uyarı gösterebilir ("Uygulama Play'de tanınmıyor",
+   "Zararlı olabilir"...). Uygulama Play Store'da değil, bu normal. Metnin
+   altındaki "Daha fazla ayrıntı" ya da "Yine de yükle" yazısına dokun. "Uygulamayı
+   tara" diye sorarsa istersen tara; zorunlu değil.
+4. "Yükle"ye bas, bitince "Aç".
+   (Telefonda başka bir imzayla kurulmuş eski bir Octoblast varsa "Güncelleme,
+   silme" bölümündeki uyarıya bak.)
+
+
+İlk açılış: Kurulum ekranı (yalnız bir kez)
+-------------------------------------------
+5. Oyun dosyanı telefonda herhangi bir yere koy; "İndirilenler" yeter. Özel bir
+   klasör adı yok.
+6. İlk açılışta Kurulum ekranı gelir. "Dosya seç"e bas, telefonun dosya
+   seçicisinden oyun dosyanı göster, sonra "Devam"a bas. Yanlış bir dosyayı
+   sebebiyle birlikte gösterir.
+7. Uygulama seçtiğin dosyanın bir kopyasını kendi alanına alır. Eski sürümden
+   kalan bios7.bin ve bios9.bin artık gerekmez.
+
+
+İnternette oynamak
+------------------
+8. "İnternetten Oyna"ya gir, sunucu adresini yaz, "Kaydet"e bas. Adresi sana
+   oyunu gönderen kişi ayrıca verir; port yazmana gerek yok.
+
+
+Sesli sohbet ve mikrofon izni
+-----------------------------
+- Sesli sohbet için mikrofon izni gerekir. Uygulama bunu açılışta değil, sesli
+  sohbeti ilk kullandığında (ilk konuşma tuşuna basınca ya da Ayarlar'da sesli
+  sohbeti açınca) sorar. "Uygulamayı kullanırken izin ver"i seç.
+- İzni vermezsen oyun yine çalışır; yalnızca sen konuşamazsın, başkalarını
+  duyarsın.
+- Sonradan vermek için: Ayarlar › Uygulamalar › Octoblast › İzinler › Mikrofon.
+  (Uygulama izin kapalıysa "Ayarları aç" düğmesini de gösterir.)
+
+
+Güncelleme, silme ve kayıtların
+-------------------------------
+- GÜNCELLEME kayıtlarını ve ayarlarını silmez. Yeni APK'ya dokun, "Güncelle"ye
+  bas; eski uygulamayı silme. Kayıtların, ayarların ve Kurulum'da seçtiğin dosyalar
+  olduğu gibi kalır.
+- SİLMEK ("Kaldır") kayıtlarını, ayarlarını ve uygulamanın aldığı dosya
+  kopyalarını SİLER. Uygulama içinde kaydı dışarı alma yoktur. Silersen Kurulum'u
+  yeniden yaparsın ve kaydın sıfırdan başlar.
+- Telefondaki Ayarlar › Uygulamalar › Octoblast › Depolama › "Verileri sil" de
+  aynısını yapar.
+- FARKLI İMZALI APK eskisinin üstüne kurulmaz ("Uygulama yüklenmedi", "paket
+  çakışıyor" gibi bir hata çıkar). Yalnız aynı imzayla çıkan APK'lar
+  birbirini günceller. Böyle bir hata görürsen önce oyunu gönderen kişiye sor; eski
+  uygulamayı silmek kayıtlarını da siler.
+
+
+"Yeni sürüm var" bildirimi
+--------------------------
+- İnternet odalarına bağlanınca, daha yeni bir sürüm çıkmışsa uygulama bir kez
+  "Yeni sürüm var" kartı gösterir; ana ekranda sürüm yazısının yanında küçük bir
+  işaret de olur.
+- Uygulama yalnızca haber verir. Kendisi hiçbir şey indirmez, açmaz, kurmaz.
+  Yeni APK'yı oyunu gönderen kişiden alıp yukarıdaki gibi üstüne kurarsın.
+
+
+Notlar
+------
+- Ana ekranın sağ altındaki sürüm yazısı "@VERSION@" ile başlamalı.
+- Tablette Parti Modu'nda 1. oyuncu dokunmatiktir. Herkes kumandayla oynayacaksa
+  Kontroller > Dokunmatik tuşlar > Kapalı yap.
+- Pakette ROM, Nintendo'nun BIOS'u, kayıt ya da sunucu adresi yoktur. Kendi
+  dosyalarını başkalarıyla paylaşma.
+- Uygulamanın içindeki BIOS, açık kaynaklı FreeBIOS'tur (lisansı en altta).
+- Tekrar dosyalarını yalnızca güvendiğin kişilerden aç.
+
+
+===============================================================================
+@NAME@ @VERSION@ – Android install
+===============================================================================
+
+You need
+--------
+- A phone or tablet with Android 8.0 or newer, 64-bit (nearly every device sold
+  today).
+- The file "@APK@".
+- Your own game file (ROM; European version, game code YB2P). The package does
+  not hold it, and we do not supply it. No BIOS file is needed: the app comes
+  with its own BIOS.
+
+
+Install
+-------
+1. Download the APK to your phone (or copy it over with a cable). It usually
+   lands in the "Downloads" folder.
+2. Tap the file. If the phone says "For your security, your phone isn't allowed
+   to install unknown apps from this source" (or "Install unknown apps"):
+   - Tap "Settings", then turn on "Allow from this source" for the app you
+     opened the file with (Files, Chrome, Drive...).
+   - Go back and tap the file again. You may turn that switch off again after
+     the install.
+3. Google Play Protect may show a warning ("App not recognised", "might be
+   harmful"...). The app is not in the Play Store, so this is normal. Tap "More
+   details" or "Install anyway" under the text. If it offers to scan the app you
+   may, but you do not have to.
+4. Press "Install", and "Open" when it is done.
+   (If an older Octoblast signed with a different key is already on the phone,
+   see the warning in "Updates, uninstalling and your saves".)
+
+
+First start: the setup screen (once)
+------------------------------------
+5. Put your game file anywhere on the phone; "Downloads" is fine. There is no
+   special folder name.
+6. On the first start the setup screen (Kurulum) comes up. Press "Choose file",
+   pick your game file in the phone's file picker, then press "Continue". A
+   wrong file is shown with the reason.
+7. The app keeps a copy of the file you picked in its own space. The bios7.bin
+   and bios9.bin of an older version are not needed any more.
+
+
+Playing online
+--------------
+8. Open "Play Online", type the server address and press "Save". The person who
+   sent you the game gives you the address separately; no port is needed.
+
+
+Voice chat and the microphone permission
+----------------------------------------
+- Voice chat needs the microphone permission. The app asks for it the first
+  time you use voice chat (the first press of the talk button, or when you
+  switch voice chat on in Settings), not at start. Choose "While using the app".
+- If you say no, the game still works; you just cannot talk, you can hear the
+  others.
+- To allow it later: Settings › Apps › Octoblast › Permissions › Microphone.
+  (If the permission is off, the app also shows an "Open settings" button.)
+
+
+Updates, uninstalling and your saves
+------------------------------------
+- An UPDATE keeps your saves and settings. Tap the new APK and press "Update";
+  do not uninstall the old app first. Your saves, settings and the files you
+  chose in the setup screen stay as they are.
+- UNINSTALLING deletes your saves, settings and the copies of the files the app
+  took. There is no save export inside the app. If you uninstall, you do the
+  setup again and your save starts from nothing.
+- Settings › Apps › Octoblast › Storage › "Clear data" does the same.
+- An APK SIGNED WITH A DIFFERENT KEY cannot be installed over the old one ("App
+  not installed", "package conflicts"). Only APKs with the same signature update
+  each other. If you see such an error, ask the person who sent you the
+  game first; uninstalling the old app deletes your saves too.
+
+
+The "New version available" notice
+----------------------------------
+- When you connect to internet rooms and a newer version exists, the app shows a
+  "New version available" card once, and a small mark beside the version text on
+  the home screen.
+- The app only tells you. It downloads, opens and installs nothing by itself.
+  You get the new APK from the person who sent you the game and install it over
+  the old one as above.
+
+
+Notes
+-----
+- The version text at the bottom right of the home screen must start with "@VERSION@".
+- On a tablet in Party Mode, player 1 uses the touch screen. If everyone plays with
+  controllers, set Controls > Touch buttons > Off.
+- The package holds no ROM, Nintendo BIOS, save or server address. Do not share
+  your own files with others.
+- The BIOS inside the app is the open-source FreeBIOS (license at the end).
+- Open replay files only from people you trust.
+
+
+-------------------------------------------------------------------------------
+Yerleşik BIOS'un lisansı / License of the built-in BIOS (FreeBIOS, melonDS)
+-------------------------------------------------------------------------------
+Custom NDS ARM7/ARM9 BIOS replacement
+Copyright (c) 2013, Gilead Kutnick
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1) Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2) Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

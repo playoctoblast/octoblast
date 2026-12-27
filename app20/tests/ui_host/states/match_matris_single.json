@@ -1,0 +1,65 @@
+{
+ // [3.5 OLUM-MATRIS] single player against CPUs (P1 dead): the button and the Tab-menu row; the names as the card shows them
+
+ "base": "match",
+ "match": {
+  "kind": "single",
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": true,
+   "n_players": 4,
+   "seat": [
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,1,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    },
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,0,3,1,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 5
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "1,0,0,0,0,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 3,
+     "kills_on": "0,3,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    }
+   ]
+  },
+  "ram": {
+   "n_players": 4,
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    },
+    {
+     "kind": "cpu"
+    }
+   ]
+  }
+ },
+ "toasts": []
+}

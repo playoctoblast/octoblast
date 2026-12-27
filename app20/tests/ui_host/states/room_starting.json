@@ -1,0 +1,6 @@
+{
+ "base": "room",
+ "room": {
+  "phase": "starting"
+ }
+}

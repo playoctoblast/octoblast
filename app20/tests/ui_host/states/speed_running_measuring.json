@@ -1,0 +1,4 @@
+{
+ "base": "home",
+ "speed": { "available": true, "stage": 2, "progress": 0.82, "measuring": true, "attempt": 2, "attempts": 2, "open_serial": 1 }
+}

@@ -1,0 +1,22 @@
+{
+ // [3.6 TURBO-BOMBA] a member's room in English: "Turbo bomb  On" as text (only the owner switches it)
+ "base": "room",
+ "settings": {
+  "language": "en"
+ },
+ "room": {
+  "lcap": {
+   "present": true,
+   "l_max": 5,
+   "bound": 9,
+   "can_edit": false,
+   "live_l": 4,
+   "live_name": "Veli",
+   "live_text": [
+    "Ping'e göre: 67 ms",
+    "By ping: 67 ms"
+   ],
+   "turbo": 2
+  }
+ }
+}

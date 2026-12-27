@@ -1,0 +1,18 @@
+{
+ // [3.5 PS4-12] the PS4 copy of internet_first_switch (PlayStation hints)
+ "base": "internet",
+ "platform": {
+  "preset": "ps4"
+ },
+ "input": {
+  "last_device": "pad"
+ },
+ "settings": {
+  "server_address": "",
+  "server_saved": false
+ },
+ "internet": {
+  "has_address": false,
+  "rooms": []
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "base": "room",
+ "room": {
+  "mode": "internet",
+  "name": "Şule'nin odası",
+  "weak_connection": true
+ }
+}

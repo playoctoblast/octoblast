@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] the host's progress line while a granted newcomer waits for the state (63 %)
+ "base": "match",
+ "durum": { "on": true, "host": true, "xfer": 1, "pct": 63 }
+}

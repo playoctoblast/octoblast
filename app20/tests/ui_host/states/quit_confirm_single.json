@@ -1,0 +1,11 @@
+{
+ // task E: single player: "Oyunun kaydetmediği ilerleme kaybolur."
+ "base": "match",
+ "state": "match_menu",
+ "match": {
+  "kind": "single", "paused": true,
+  "ram": { "n_players": 4, "slot": [ { "kind": "human" }, { "kind": "cpu" }, { "kind": "cpu" }, { "kind": "cpu" } ] }
+ },
+ "toasts": [],
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

@@ -1,0 +1,28 @@
+Monocypher, vendored for the B2L/3 lobby channel (SEC-2, docs/v35/SEC-2.md, docs/v35/SEC-2_PROTOCOL.md)
+
+  version        4.0.2  (first line of monocypher.c: "Monocypher version 4.0.2")
+  tarball        monocypher-4.0.2.tar.gz, fetched by the main session under the owner's approval
+                 (PLAN 8.1 ruling 161 / s02); kept outside the repository in
+                 bomberman-lt2/third_party_src/monocypher-4.0.2/
+  tarball sha256 38d07179738c0c90677dba3ceb7a7b8496bcfea758ba1a53e803fed30ae0879c
+                 (compare with the upstream release's published checksum before a live build)
+  licence        dual CC-0 / BSD-2-Clause (LICENCE.md, kept). app20 uses it under CC-0, so no notice
+                 is required in the binaries; the BSD-2 text stays here as the upstream fallback.
+
+Files (copied unmodified from the tarball's src/ and root):
+
+  monocypher.c   src/monocypher.c
+                 sha256 afe2b098c8569577a84488e0b98d276d1fba6506adea68bb9241a52111734c59
+  monocypher.h   src/monocypher.h
+                 sha256 f78bb31255cfb7beba66afd2137f5194c8a025cf40488b6cc1e295234d43f374
+  LICENCE.md     LICENCE.md
+                 sha256 5f8360e4c06ddcc584bdb4b210c6af824c4bb301e6a9a521869b6d90795ca4b3
+
+Used: crypto_x25519, crypto_x25519_public_key, crypto_aead_init_ietf + crypto_aead_write / _read
+(one message per context: RFC 8439 ChaCha20-Poly1305), crypto_verify16, crypto_wipe.
+Not used: the optional SHA-512/Ed25519 file (src/optional), Argon2, BLAKE2b, EdDSA.
+
+Build: compiled as C++ through app20/app/lobby_chan_mono.cpp (#include of monocypher.c), so every app
+build that globs app/*.cpp (desktop, Switch, PS4, Android) and the lansrv get it without a CMake change.
+Identity: app20/third_party/** is outside the option-R identity inputs; the wrapper app/lobby_chan_mono.cpp
+is inside them (it is app/).

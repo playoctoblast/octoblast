@@ -1,0 +1,7 @@
+{
+ // [3.7 T-CILA6] ruling 355: an upload ("Sunucuya gönder") finished while the player was on another screen: the one toast
+ "base": "home",
+ "toasts": [
+  { "id": 1, "text": [ "Tekrar sunucuya gönderildi.", "The replay was sent to the server." ], "kind": "good", "age_s": 0.5 }
+ ]
+}

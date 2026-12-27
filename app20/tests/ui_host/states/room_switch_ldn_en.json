@@ -1,0 +1,8 @@
+{
+ // [3.5 CILA-SWNET L7-6] the same room board in English: the tag reads "Local Play"
+ "base": "room",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "settings": { "language": "en" },
+ "lan": { "wireless": true }
+}

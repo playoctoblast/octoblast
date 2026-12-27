@@ -1,0 +1,5 @@
+{
+ // [SEY-9] during the match only their number
+ "base": "room",
+ "room": { "phase": "in_match", "spectator_count": 3, "spectator_names": [] }
+}

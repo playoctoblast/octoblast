@@ -1,0 +1,6 @@
+{
+ // [3.5 SURUM-BILDIRIM] the longest download line the app keeps (120 characters, no spaces): it wraps inside its box
+ "base": "internet",
+ "update": { "known": true, "version": "3.6.10-test+2", "build": 99999,
+             "download": "https://octoblast.example/indir/surum/3.6.10/octoblast-3.6.10-macos-windows-linux-switch-android-ps4-ios-paket.zip?x=1" }
+}

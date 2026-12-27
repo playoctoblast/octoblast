@@ -1,0 +1,11 @@
+{
+ // [3.5 SEC-8] LAN'da Oyna: the "Özel oda" toggle on, a private room (lock, "Özel oda", "Kodla katılınır") above a public one
+ "base": "lan",
+ "lan": {
+  "create_private": true,
+  "rooms": [
+   { "is_private": true, "name": "Özel oda", "host_name": "" },
+   { "in_game": false }
+  ]
+ }
+}

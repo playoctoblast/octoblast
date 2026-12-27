@@ -1,0 +1,9 @@
+{
+ // [B5-FMT2] a stored server replay after "Sonraki tur": running unpaced to the next round start ("İleri sarılıyor…")
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "23 Kas 20:12", "speed": 1, "round": 2, "rounds": 0, "seeking": true,
+              "t_ms": 201000, "total_ms": 512000, "can_next_round": true }
+ }
+}

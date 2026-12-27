@@ -1,0 +1,11 @@
+{
+ // [v3 T2] ruling 69 F2: the owner left before the match; the lobby elected this device (Veli) owner
+ "base": "room",
+ "room": {
+  "i_am_host": true,
+  "my_slot": 1,
+  "hostmig": true,
+  "members": [ { "is_me": false, "is_host": false }, { "is_me": true, "is_host": true } ],
+  "notice": { "kind": "owner_changed", "name": "Veli", "me": true }
+ }
+}

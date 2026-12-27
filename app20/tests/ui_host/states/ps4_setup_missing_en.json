@@ -1,0 +1,17 @@
+{
+ // [3.5 PS4-KURULUMYOL] English twin of ps4_setup_missing (a wrong file in the third row too)
+ "base": "setup",
+ "platform": {"preset": "ps4"},
+ "settings": {"language": "en"},
+ "input": {"last_device": "pad"},
+ "setup": {
+  "fixed_paths": true,
+  "can_pick": false,
+  "can_drop": false,
+  "files": [
+   {"state": "missing", "path_display": "/data/octoblast/blt2.nds",
+    "problem": ["Dosya yok: SD kartta bu adla bu yolda olmalı.",
+                "Not there: it must be on the SD card under this name and path."]}
+  ]
+ }
+}

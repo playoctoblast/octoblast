@@ -1,0 +1,11 @@
+{
+ // [3.7 W-LIDER] Liderlik Tablosu fixture
+ "base": "home",
+ "state": "leaders",
+ "stats": {
+  "available": true,
+  "state": "failed",
+  "on": true,
+  "note": "net"
+ }
+}

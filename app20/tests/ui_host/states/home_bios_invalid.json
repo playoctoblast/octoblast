@@ -1,0 +1,32 @@
+{
+ "base": "home",
+ "bios": {
+  "status": "invalid",
+  "dir_display": "~/Oyunlar/bios",
+  "bad_files": [
+   "bios9.bin"
+  ]
+ },
+ "problem": {
+  "code": "bios_invalid",
+  "title": [
+   "BIOS dosyası hatalı: bios9.bin",
+   "Wrong BIOS file: bios9.bin"
+  ],
+  "action": [
+   "bios9.bin 4 KiB olmalı (bu dosya 3000 bayt). Doğru dosyayı koyup \"Tekrar kontrol et\"e bas. Düzelene kadar LAN ve İnternet odaları kapalı, çünkü odadaki herkes aynı BIOS dosyalarını kullanmalı. Bu cihazda oynamak yerleşik BIOS ile çalışır.",
+   "bios9.bin must be 4 KiB (this file: 3000 bytes). Put in the right file and press \"Check again\". Until then LAN and online rooms stay closed, because everyone in a room must use the same BIOS files. Playing on this device works with the built-in BIOS."
+  ],
+  "fix": "open_bios_folder",
+  "fix_label": [
+   "Klasörü aç",
+   "Open folder"
+  ],
+  "recheck_label": [
+   "Tekrar kontrol et",
+   "Check again"
+  ],
+  "detail": "~/Oyunlar/bios\nbios7.bin        16384 B  ok  sha1 24f67bdea115a2c847c8813a262502ee1607b7df\nbios9.bin         3000 B  wrong size\nfirmware.bin    262144 B  ok",
+  "detail_always_visible": true
+ }
+}

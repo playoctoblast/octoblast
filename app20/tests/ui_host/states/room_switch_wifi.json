@@ -1,0 +1,6 @@
+{
+ // [3.5 CILA-SWNET L7-6] a Wi-Fi LAN room on a Switch with the local-play selector on Wi-Fi: the tag stays "LAN"
+ "base": "room",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" }
+}

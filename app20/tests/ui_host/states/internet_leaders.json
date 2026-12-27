@@ -1,0 +1,8 @@
+{
+ // [3.7 W-LIDER] Liderlik Tablosu fixture
+ "base": "internet",
+ "state": "internet",
+ "stats": {
+  "available": true
+ }
+}

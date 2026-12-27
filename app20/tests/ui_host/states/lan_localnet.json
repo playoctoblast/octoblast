@@ -1,0 +1,38 @@
+{
+ "base": "lan",
+ "lan": {
+  "rooms": []
+ },
+ "problem": {
+  "code": "local_network",
+  "title": [
+   "Yerel ağa erişim izni yok",
+   "No permission to use the local network"
+  ],
+  "action": [
+   "Odaları görmek için oyuna yerel ağ izni vermelisin. İzni açınca oyunu yeniden başlatman gerekmez; liste kendiliğinden dolar.",
+   "Give the game local network access to see the rooms. No restart is needed once it is on; the list fills by itself."
+  ],
+  "steps": [
+   [
+    "Sistem Ayarları",
+    "System Settings"
+   ],
+   [
+    "Gizlilik ve Güvenlik",
+    "Privacy & Security"
+   ],
+   [
+    "Yerel Ağ",
+    "Local Network"
+   ],
+   "Bomberman Land Touch! 2 TEST"
+  ],
+  "fix": "open_local_network_settings",
+  "fix_label": [
+   "Ayarları Aç",
+   "Open Settings"
+  ],
+  "detail": "connect 192.168.1.20:26790: EHOSTUNREACH (os error 65)"
+ }
+}

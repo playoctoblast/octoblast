@@ -1,0 +1,5 @@
+{
+ // [VERS] CILA2UI-1: Ayarlar > Kontroller on the Switch: the lower-screen note names the cursor and the finger, not the mouse
+ "base": "controls",
+ "platform": { "preset": "switch" }
+}

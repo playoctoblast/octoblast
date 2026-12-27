@@ -1,0 +1,11 @@
+{
+ // [3.6 B-ONAY-278, ruling 278] the owner's room before the first match: the members' round trips want more than any ceiling gives
+ // (live_l 11) while his ceiling stands at 50 ms. The line names the room's own limit (83 ms: the server's bound L 5).
+ "base": "room",
+ "room": {
+  "lcap": {
+   "present": true, "l_max": 3, "bound": 5, "can_edit": true, "live_l": 11, "live_name": "Nurcan",
+   "live_text": ["Ping'e göre: 150 ms bile yetmez (Nurcan)", "By ping: even 150 ms is not enough (Nurcan)"]
+  }
+ }
+}

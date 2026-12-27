@@ -1,0 +1,25 @@
+# ps4/pkg/channels.txt -- the two PS4 package channels (PS4-6). KEY=VALUE, one per line; read by ps4/cmake/ps4_app.cmake
+# (compile definitions of the eboot) and sourced by ps4/tools/make_app_pkg.sh (param.sfo, content id), so the title id,
+# the title and the data folder of a channel are written down in ONE place.
+#
+# How BLT2_CHANNEL is handled elsewhere, and what the PS4 does with the same rule (app20/app/app_api.h kLiveChannel,
+# host/switch/CMakeLists.txt BLT2_CHANNEL): test = the default; own name "Octoblast TEST", own data folder, lobby port 26790
+# (the TEST relay unit); live = "Octoblast", the live data folder, lobby port 26700. A compile definition only (BLT2_CHANNEL_LIVE),
+# so no hashed file differs between the channels. TEST and live are TWO packages with different title ids: they install side by
+# side and never touch each other's saves or server. ROM and BIOS are never packaged (the owner copies them to <data dir> by FTP).
+#
+# Title ids: OCTT000nn = TEST (OCTT00001..22 are the PS4-1..PS4-JIT probes, 00030 is the real app); OCTB0000n = live (reserved
+# since docs/v31/w1_PS4-1.md). Content id = IV0000-<TITLE_ID>_00-<LABEL> with a 16-character label.
+# [VERS-37] 3.7 -> "03.70" (param.sfo APP_VER and VERSION, format NN.NN); TEST builds override with PKG_VER=03.7x
+PKG_VER=03.70
+# the package tool writes today's date into param.sfo (PUBTOOLINFO c_date) and so into the package digests; the script pins the
+# clock to this instant so the same inputs give the same bytes on any day (override: SOURCE_DATE_EPOCH). 2026-11-15 00:00:00 UTC
+PKG_FIXED_EPOCH=1794700800
+TEST_TITLE_ID=OCTT00030
+TEST_LABEL=OCTOBLASTTEST030
+TEST_TITLE=Octoblast TEST
+TEST_DATA_DIR=/data/octoblast_test
+LIVE_TITLE_ID=OCTB00001
+LIVE_LABEL=OCTOBLASTLIVE001
+LIVE_TITLE=Octoblast
+LIVE_DATA_DIR=/data/octoblast

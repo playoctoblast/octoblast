@@ -1,0 +1,35 @@
+{
+ // [ANAHTAR-HUD] the round-end waiting screen: the carrier (Mert, seat 1) also wears the A mark (green check) and the countdown card is up
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 2
+  },
+  "ram": {
+   "decided": true
+  },
+  "ok_wait": {
+   "active": true,
+   "seconds": 1.0,
+   "countdown_s": 12.0,
+   "mark": [
+    "pressed",
+    "pressed",
+    "waiting",
+    "waiting",
+    "none",
+    "none",
+    "none",
+    "none"
+   ]
+  }
+ }
+}

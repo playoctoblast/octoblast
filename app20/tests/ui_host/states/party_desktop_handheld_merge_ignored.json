@@ -1,0 +1,6 @@
+{
+ // [v3.1 SWPARTY] C3b is the Switch's alone: a desktop never shows it (the keyboard hint stays)
+ "base": "party",
+ "input": { "handheld_merge": true },
+ "party": { "count": 1, "slots": [ { "joined": true }, { "joined": false }, { "joined": false } ] }
+}

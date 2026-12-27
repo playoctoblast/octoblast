@@ -1,0 +1,7 @@
+{
+ // [3.6 DURUM-UYGULAMA] the newcomer's progress line on the Switch preset (one line)
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "durum": { "on": true, "stage": 2, "xfer": 2, "pct": 47 }
+}

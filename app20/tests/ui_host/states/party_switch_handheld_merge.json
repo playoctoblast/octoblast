@@ -1,0 +1,8 @@
+{
+ // [v3.1 SWPARTY] C3b (console K0-4): the Joy-Cons on the console and a controller on No1 both drive P1; the board says
+ // so in place of the keyboard hint (text awaiting the owner's approval)
+ "base": "party",
+ "platform": { "preset": "switch", "online_party": true },
+ "input": { "last_device": "pad", "handheld_merge": true },
+ "party": { "count": 1, "slots": [ { "joined": true }, { "joined": false }, { "joined": false } ] }
+}

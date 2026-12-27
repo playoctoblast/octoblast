@@ -1,0 +1,7 @@
+{
+ "base": "advanced",
+ "bios": {
+  "status": "missing",
+  "dir_display": "~/Library/Application Support/Bomberman Land Touch 2 TEST/bios"
+ }
+}

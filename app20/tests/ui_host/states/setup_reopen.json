@@ -1,0 +1,10 @@
+{
+ "base": "setup",
+ "setup": {
+  "first_run": false,
+  "files": [
+   {"state": "ok", "path_display": "~/Oyunlar/DS/blt2_eu.nds"}
+  ],
+  "ready": true
+ }
+}

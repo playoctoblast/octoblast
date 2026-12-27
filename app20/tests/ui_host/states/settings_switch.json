@@ -1,0 +1,6 @@
+{
+ "base": "settings",
+ "platform": {
+  "preset": "switch"
+ }
+}

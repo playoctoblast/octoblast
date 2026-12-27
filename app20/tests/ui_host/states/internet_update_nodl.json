@@ -1,0 +1,5 @@
+{
+ // [3.5 SURUM-BILDIRIM] a newer release without a download line: the card says to get the new version (METIN-35)
+ "base": "internet",
+ "update": { "known": true, "version": "3.6", "build": 99999 }
+}

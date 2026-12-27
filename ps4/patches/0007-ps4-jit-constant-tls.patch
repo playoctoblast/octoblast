@@ -1,0 +1,17 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: suppress the external TLS initializer for the constant-initialized NDS pointer
+
+diff --git a/src/NDS.h b/src/NDS.h
+--- a/src/NDS.h
++++ b/src/NDS.h
+@@ -588,6 +588,10 @@ public:
+     NDS(NDS&&) = delete;
+     NDS& operator=(NDS&&) = delete;
+ 
++#ifdef __ORBIS__
++    // The PS4 SELF packager cannot resolve the optional TLS init symbol.
++    [[clang::require_constant_initialization]]
++#endif
+     static thread_local NDS* Current;
+ protected:
+     explicit NDS(NDSArgs&& args, int type, void* userdata) noexcept;

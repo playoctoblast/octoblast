@@ -1,0 +1,7 @@
+{
+ // [3.5 SEC-8] no text entry (the PS4): six symbol cells the pad edits
+ "base": "lan",
+ "platform": { "text_entry": false },
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "open_serial": 1 }
+}

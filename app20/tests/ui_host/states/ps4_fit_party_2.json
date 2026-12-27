@@ -1,0 +1,61 @@
+{
+ // [3.5 PS4-ARAYUZ] the PS4 copy of fit_party_2 (PlayStation hints)
+ "base": "match",
+ "match": {
+  "kind": "party",
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": true,
+   "n_players": 2,
+   "seat": [
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,2,1,0,0,0,1,0",
+     "self_kills": 0,
+     "deaths": 3
+    },
+    {
+     "present": true,
+     "kills": 5,
+     "kills_on": "1,0,0,3,1,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    }
+   ]
+  },
+  "ram": {
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    }
+   ]
+  },
+  "local_keys": {
+   "n": 1
+  },
+  "paused": true,
+  "replay_recording": true
+ },
+ "toasts": [],
+ "state": "match_menu",
+ "party": {
+  "count": 2,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Oyuncu 2",
+    "device": "pad",
+    "pad_number": 2
+   }
+  ]
+ },
+ "platform": {
+  "preset": "ps4"
+ }
+}

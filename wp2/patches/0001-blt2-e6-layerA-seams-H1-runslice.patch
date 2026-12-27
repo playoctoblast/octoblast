@@ -1,0 +1,210 @@
+diff --git a/src/ARMInterpreter.cpp b/src/ARMInterpreter.cpp
+index a5726e5..0104d8e 100644
+--- a/src/ARMInterpreter.cpp
++++ b/src/ARMInterpreter.cpp
+@@ -34,8 +34,12 @@ namespace melonDS::ARMInterpreter
+     using Platform::LogLevel;
+ 
+ 
++bool (*Blt2UndefHook)(ARM* cpu) = nullptr;
++
+ void A_UNK(ARM* cpu)
+ {
++    if (cpu->Num == 0 && cpu->CurInstr == 0xE7F000F0 && Blt2UndefHook && Blt2UndefHook(cpu))
++        return;
+     Log(LogLevel::Warn, "undefined ARM%d instruction %08X @ %08X\n", cpu->Num?7:9, cpu->CurInstr, cpu->R[15]-8);
+ #ifdef GDBSTUB_ENABLED
+     cpu->GdbStub.Enter(cpu->GdbStub.IsConnected(), Gdb::TgtStatus::FaultInsn, cpu->R[15]-8);
+diff --git a/src/ARMInterpreter.h b/src/ARMInterpreter.h
+index 3394c5b..0e747bb 100644
+--- a/src/ARMInterpreter.h
++++ b/src/ARMInterpreter.h
+@@ -28,6 +28,10 @@ namespace ARMInterpreter
+ {
+ 
+ extern void (*ARMInstrTable[4096])(ARM* cpu);
++
++// blt2 2.0 E6 (H1, MELONDS_CORE_FEASIBILITY.md §3.3): called for the reserved
++// undefined opcode 0xE7F000F0 on the ARM9; true = handled (no exception)
++extern bool (*Blt2UndefHook)(ARM* cpu);
+ extern void (*THUMBInstrTable[1024])(ARM* cpu);
+ 
+ void A_MSR_IMM(ARM* cpu);
+diff --git a/src/NDS.cpp b/src/NDS.cpp
+index c6dc85f..7e31abe 100644
+--- a/src/NDS.cpp
++++ b/src/NDS.cpp
+@@ -1092,6 +1092,117 @@ u32 NDS::RunFrame()
+     }
+ }
+ 
++bool NDS::Blt2Inject7to9(u32 val)
++{
++    // mirrors ARM7IOWrite32 case 0x04000188
++    if (!Blt2Fifo7Ready())
++        return false;
++    bool wasempty = IPCFIFO7.IsEmpty();
++    IPCFIFO7.Write(val);
++    if ((IPCFIFOCnt9 & 0x0400) && wasempty)
++        SetIRQ(0, IRQ_IPCRecv);
++    return true;
++}
++
++template <CPUExecuteMode cpuMode>
++u32 NDS::RunSliceT(u64 stopSys)
++{
++    Current = this;
++    if (!Blt2FramePartial)
++    {
++        if (!Running || (CPUStop & CPUStop_Sleep))
++            return RunFrame<cpuMode>();
++        // RunFrame's prologue
++        FrameStartTimestamp = SysTimestamp;
++        GPU.TotalScanlines = 0;
++        LagFrameFlag = true;
++        if (!(CPUStop & CPUStop_Wakeup))
++        {
++            GPU.StartFrame();
++        }
++        CPUStop &= ~CPUStop_Wakeup;
++        Blt2FramePartial = true;
++    }
++
++    // RunFrame's inner loop, unchanged, plus the stop test between iterations
++    while (Running && GPU.TotalScanlines==0 && SysTimestamp < stopSys)
++    {
++        u64 target = NextTarget();
++        ARM9Target = target << ARM9ClockShift;
++        CurCPU = 0;
++
++        if (CPUStop & CPUStop_GXStall)
++        {
++            s32 cycles = GPU.GPU3D.CyclesToRunFor();
++            ARM9Timestamp = std::min(ARM9Target, ARM9Timestamp+(cycles<<ARM9ClockShift));
++        }
++        else if (CPUStop & CPUStop_DMA9)
++        {
++            DMAs[0].Run();
++            if (!(CPUStop & CPUStop_GXStall)) DMAs[1].Run();
++            if (!(CPUStop & CPUStop_GXStall)) DMAs[2].Run();
++            if (!(CPUStop & CPUStop_GXStall)) DMAs[3].Run();
++        }
++        else
++        {
++            ARM9.Execute<cpuMode>();
++        }
++
++        RunTimers(0);
++        GPU.GPU3D.Run();
++
++        target = ARM9Timestamp >> ARM9ClockShift;
++        CurCPU = 1;
++
++        while (ARM7Timestamp < target)
++        {
++            ARM7Target = target;
++
++            if (CPUStop & CPUStop_DMA7)
++            {
++                DMAs[4].Run();
++                DMAs[5].Run();
++                DMAs[6].Run();
++                DMAs[7].Run();
++            }
++            else
++            {
++                ARM7.Execute<cpuMode>();
++            }
++
++            RunTimers(1);
++        }
++
++        RunSystem(target);
++
++        if (CPUStop & CPUStop_Sleep)
++            break;
++    }
++
++    if (Running && GPU.TotalScanlines == 0 && !(CPUStop & CPUStop_Sleep))
++        return 0;   // stopped between iterations; the frame continues at the next call
++
++    // RunFrame's epilogue
++    Blt2FramePartial = false;
++    SPU.BufferAudio();
++    NumFrames++;
++    if (LagFrameFlag)
++        NumLagFrames++;
++    if (Running)
++        return GPU.TotalScanlines ? GPU.TotalScanlines : 263;
++    return 263;
++}
++
++u32 NDS::RunSlice(u64 stopSys)
++{
++#ifdef JIT_ENABLED
++    if (EnableJIT)
++        return RunSliceT<CPUExecuteMode::JIT>(stopSys);
++    else
++#endif
++        return RunSliceT<CPUExecuteMode::Interpreter>(stopSys);
++}
++
+ void NDS::Reschedule(u64 target)
+ {
+     if (CurCPU == 0)
+@@ -3507,6 +3618,8 @@ void NDS::ARM9IOWrite32(u32 addr, u32 val)
+     case 0x04000188:
+         if (IPCFIFOCnt9 & 0x8000)
+         {
++            if (Blt2Fifo9Hook && Blt2Fifo9Hook(Blt2HookCtx, val))
++                return;
+             if (IPCFIFO9.IsFull())
+                 IPCFIFOCnt9 |= 0x4000;
+             else
+diff --git a/src/NDS.h b/src/NDS.h
+index 729706b..35fede9 100644
+--- a/src/NDS.h
++++ b/src/NDS.h
+@@ -83,6 +83,9 @@ enum
+     Event_DSi_Cart1Power,
+     Event_DSi_Cart2Power,
+ 
++    // blt2 2.0 E6 (layer A seam S3): the virtual ARM7 WM service's deadlines
++    Event_WMHLE,
++
+     Event_MAX
+ };
+ 
+@@ -414,6 +417,23 @@ public: // TODO: Encapsulate the rest of these members
+ 
+     u32 RunFrame();
+ 
++    // blt2 2.0 E6 (bomberman-lt2 docs/switch/MELONDS_CORE_FEASIBILITY.md §3.1/§3.2):
++    // S1: ARM9 -> ARM7 IPC FIFO word hook (called for every word the ARM9
++    //     sends while the FIFO is enabled; true = consumed, not queued)
++    bool (*Blt2Fifo9Hook)(void* ctx, u32 val) = nullptr;
++    void* Blt2HookCtx = nullptr;
++    // S2: push a word into the ARM7 -> ARM9 FIFO as an ARM7 0x04000188 store
++    bool Blt2Fifo7Ready() const { return (IPCFIFOCnt7 & 0x8000) && !IPCFIFO7.IsFull(); }
++    bool Blt2Inject7to9(u32 val);
++    // S5: run whole scheduler iterations until SysTimestamp >= stopSys or the
++    //     frame ends; returns the frame's scanline count when it ended, else 0.
++    //     The iteration sequence is exactly RunFrame's (stops only between
++    //     iterations, no target is clamped), so slicing is state-neutral.
++    u32 RunSlice(u64 stopSys);
++    bool Blt2FramePartial = false;
++    u64 Blt2SysTimestamp() const { return SysTimestamp; }
++    u64 Blt2FrameStart() const { return FrameStartTimestamp; }
++
+     bool IsRunning() const noexcept { return Running; }
+ 
+     void TouchScreen(u16 x, u16 y);
+@@ -556,6 +576,8 @@ protected:
+     void EnterSleepMode();
+     template <CPUExecuteMode cpuMode>
+     u32 RunFrame();
++    template <CPUExecuteMode cpuMode>
++    u32 RunSliceT(u64 stopSys);
+ 
+ public:
+     NDS(NDSArgs&& args, void* userdata = nullptr) noexcept : NDS(std::move(args), 0, userdata) {}

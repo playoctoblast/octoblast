@@ -1,0 +1,6 @@
+{
+ // [v22-party] V22 online party: 3 players on this computer, the "Odaya katıl / Oda kur" button in the bottom bar
+ "base": "party",
+ "party": { "count": 3, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 },
+                                    { "joined": true, "name": "Oyuncu 3", "device": "pad", "pad_number": 3 } ] }
+}

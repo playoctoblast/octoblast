@@ -1,0 +1,11 @@
+{
+ // [3.7 X-MASTER] Sunucular: loading
+ "base": "internet",
+ "state": "servers",
+ "servers": {
+  "available": true,
+  "state": "loading",
+  "master": "198.51.100.20:26701",
+  "busy": true
+ }
+}

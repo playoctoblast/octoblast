@@ -1,0 +1,12 @@
+{
+ // [GEC-1] the players' room screen during a match: one newcomer joined empty seat 3, another took computer seat 5 (BOT-1)
+ "base": "room",
+ "settings": { "language": "en" },
+ "room": {
+  "phase": "in_match",
+  "take_lines": [
+   ["Ali, 3. bombacı olarak oyuna katıldı.", "Ali joined the game as bomber 3."],
+   ["Ece, 5. bombacıda bilgisayar oyuncusunun yerine geçti.", "Ece took the computer player's seat of bomber 5."]
+  ]
+ }
+}

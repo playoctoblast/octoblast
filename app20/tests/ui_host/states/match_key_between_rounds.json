@@ -1,0 +1,17 @@
+{
+ // [ANAHTAR-HUD] a key game between two rounds (round_open off): the mask is ignored
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": false,
+   "key_mode": true,
+   "key_holders": 8
+  }
+ }
+}

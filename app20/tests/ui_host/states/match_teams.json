@@ -1,0 +1,8 @@
+{
+ // [v22-s1] V22-TEAMS: a team battle of 8 (U3_RAM_V22 5.1 sp1: teams 3,1,4,2,3,1,4,2 -> bytes 2,0,3,1,2,0,3,1): one list
+ // grouped under "Takım 1".."Takım 4", colours by slot as before
+ "base": "match",
+ "match": {
+  "ram": { "teams": { "on": true, "team": [ 2, 0, 3, 1, 2, 0, 3, 1 ] } }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ // [3.6 DURUM-UYGULAMA] the question card on the Switch preset (handheld 1280x720: one line)
+ "base": "match",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" },
+ "durum": { "on": true, "host": true, "asks": [ "Bomber5" ] }
+}

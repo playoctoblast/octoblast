@@ -1,0 +1,6 @@
+{
+ // [3.7 X-ODA H-121] a host value above the DS rate: the badge guard draws 59.8
+ "base": "match",
+ "settings": { "fps_counter_on": true },
+ "match": { "fps": 72 }
+}

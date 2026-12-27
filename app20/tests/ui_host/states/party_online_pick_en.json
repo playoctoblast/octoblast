@@ -1,0 +1,7 @@
+{
+ // [v22-party] the choice in English
+ "base": "party",
+ "settings": { "language": "en" },
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 } ] },
+ "debug_cmds": [ { "verb": "ui_party_pick", "arg": "on", "serial": 1 } ]
+}

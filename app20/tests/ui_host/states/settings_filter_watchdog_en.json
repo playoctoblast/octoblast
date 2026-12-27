@@ -1,0 +1,8 @@
+{
+ // [v3-upscale] the watchdog turned the filter off during play (English)
+ "base": "settings",
+ "settings": { "language": "en" },
+ "display": { "note": ["Görüntü filtresi kapatıldı: oyun 10 sn boyunca 59,5 FPS'in altında kaldı.",
+                       "The display filter was turned off: the game stayed under 59.5 FPS for 10 s."],
+              "note_warn": true }
+}

@@ -1,0 +1,10 @@
+{
+ // [3.6 D-SAHIP-CEVAP DAR-2] the Son An board's hide key is off on this device (the player bound the key and the button to something else on Kontroller): the board shows no key chip.
+ "base": "match",
+ "input": { "sonan_hide_key": "", "sonan_hide_pad": "" },
+ "sonan_sim": { "frames": 600, "survivors": 2, "players": 8, "winners": 4, "decided": true, "killers": 1 },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

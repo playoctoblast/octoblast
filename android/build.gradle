@@ -1,0 +1,11 @@
+// The plugin is pulled by its classic coordinates: the offline cache of this Mac holds com.android.tools.build:gradle:9.2.1
+// (and not the plugin-marker artifact the plugins { id ... } block would look for).
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.2.1'
+    }
+}

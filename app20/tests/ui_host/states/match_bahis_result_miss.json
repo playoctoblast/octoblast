@@ -1,0 +1,12 @@
+{
+ // [v3.1 BAHIS3] round end: the own pick (Turkuaz CPU, seat 7, 5 points) lost, Pembe CPU (seat 6) won: "Tahminin tutmadı" and who won
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 7, "pts": 5, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": false, "round_key": 256, "results_total": 1,
+             "results": [ { "key": 256, "winner_mask": 64, "valid": true } ] },
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": false, "dying": true }, null, { "alive": false, "dying": true } ] }
+ },
+ "toasts": []
+}

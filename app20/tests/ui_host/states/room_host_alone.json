@@ -1,0 +1,33 @@
+{
+ "base": "room",
+ "room": {
+  "start_enabled": false,
+  "members": [
+   null,
+   {
+    "present": false
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   },
+   {
+    "present": false
+   }
+  ],
+  "chat": [
+   {
+    "system": true,
+    "text": [
+     "Oda kuruldu. Arkadaşların odanı listede görecek.",
+     "Room created. Your friends will see it in the list."
+    ]
+   }
+  ]
+ }
+}

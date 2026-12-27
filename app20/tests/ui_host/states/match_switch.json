@@ -1,0 +1,10 @@
+{
+ "base": "match",
+ "platform": {
+  "preset": "switch"
+ },
+ "input": {
+  "last_device": "pad"
+ },
+ "toasts": []
+}

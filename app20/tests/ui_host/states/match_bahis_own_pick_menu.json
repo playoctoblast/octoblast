@@ -1,0 +1,10 @@
+{
+ // [v3.1 B13] the pick page with the own pick (Şule) marked; A on it withdraws
+ "base": "match_menu",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 6, "rnd": 256 }, { "slot": 3, "pick": 2, "pts": 6, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ }
+}

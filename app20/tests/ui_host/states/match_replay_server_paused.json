@@ -1,0 +1,9 @@
+{
+ // [B5-FMT2] a stored server replay, paused ("Devam") at 4x
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "23 Kas 20:12", "paused": true, "speed": 4, "round": 1, "rounds": 0,
+              "t_ms": 61000, "total_ms": 512000, "can_next_round": true }
+ }
+}

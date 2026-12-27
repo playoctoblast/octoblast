@@ -1,0 +1,6 @@
+{
+ // [W5-CILAUI] SWP-4: Parti Modu on the Switch (no keyboard): the hint and P1's card name the 1st pad only
+ "base": "party",
+ "platform": { "preset": "switch" },
+ "input": { "last_device": "pad" }
+}

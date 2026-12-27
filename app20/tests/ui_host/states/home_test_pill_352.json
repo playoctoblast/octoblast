@@ -1,0 +1,11 @@
+{
+ // [CILA-UI, VERS-R1] the same with a three-part version: the patch part is dropped ("TEST 3.5")
+ "base": "home",
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": true,
+  "public_brand": true,
+  "version": "3.5.2",
+  "short_id": "3ea7b0b8"
+ }
+}

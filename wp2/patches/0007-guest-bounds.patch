@@ -1,0 +1,787 @@
+diff --git a/src/ARM.cpp b/src/ARM.cpp
+index 3937a99..c160157 100644
+--- a/src/ARM.cpp
++++ b/src/ARM.cpp
+@@ -619,7 +619,8 @@ void ARMv5::Execute()
+ #ifdef JIT_ENABLED
+         if constexpr (mode == CPUExecuteMode::JIT)
+         {
+-            u32 instrAddr = R[15] - ((CPSR&0x20)?2:4);
++            // [BLT2 0007] an odd PC (SWP, LDRH .. into R15) would match a block of the other processor
++            u32 instrAddr = (R[15] - ((CPSR&0x20)?2:4)) & ~0x1;
+ 
+             if ((instrAddr < FastBlockLookupStart || instrAddr >= (FastBlockLookupStart + FastBlockLookupSize))
+                 && !NDS.JIT.SetupExecutableRegion(0, instrAddr, FastBlockLookup, FastBlockLookupStart, FastBlockLookupSize))
+@@ -759,7 +760,8 @@ void ARMv4::Execute()
+ #ifdef JIT_ENABLED
+         if constexpr (mode == CPUExecuteMode::JIT)
+         {
+-            u32 instrAddr = R[15] - ((CPSR&0x20)?2:4);
++            // [BLT2 0007] an odd PC (SWP, LDRH .. into R15) would match a block of the other processor
++            u32 instrAddr = (R[15] - ((CPSR&0x20)?2:4)) & ~0x1;
+ 
+             if ((instrAddr < FastBlockLookupStart || instrAddr >= (FastBlockLookupStart + FastBlockLookupSize))
+                 && !NDS.JIT.SetupExecutableRegion(1, instrAddr, FastBlockLookup, FastBlockLookupStart, FastBlockLookupSize))
+diff --git a/src/ARMInterpreter_LoadStore.cpp b/src/ARMInterpreter_LoadStore.cpp
+index e36c547..c1bb9f6 100644
+--- a/src/ARMInterpreter_LoadStore.cpp
++++ b/src/ARMInterpreter_LoadStore.cpp
+@@ -92,9 +92,10 @@ namespace melonDS::ARMInterpreter
+     cpu->R[(cpu->CurInstr>>16) & 0xF] += offset; \
+     cpu->AddCycles_CD();
+ 
++// [BLT2 0007] the loads below start from 0: a read that aborts (DataAbort) writes nothing
+ #define A_LDR \
+     offset += cpu->R[(cpu->CurInstr>>16) & 0xF]; \
+-    u32 val; cpu->DataRead32(offset, &val); \
++    u32 val = 0; cpu->DataRead32(offset, &val); \
+     val = ROR(val, ((offset&0x3)<<3)); \
+     if (cpu->CurInstr & (1<<21)) cpu->R[(cpu->CurInstr>>16) & 0xF] = offset; \
+     cpu->AddCycles_CDI(); \
+@@ -111,7 +112,7 @@ namespace melonDS::ARMInterpreter
+ // TODO: user mode
+ #define A_LDR_POST \
+     u32 addr = cpu->R[(cpu->CurInstr>>16) & 0xF]; \
+-    u32 val; cpu->DataRead32(addr, &val); \
++    u32 val = 0; cpu->DataRead32(addr, &val); \
+     val = ROR(val, ((addr&0x3)<<3)); \
+     cpu->R[(cpu->CurInstr>>16) & 0xF] += offset; \
+     cpu->AddCycles_CDI(); \
+@@ -127,7 +128,7 @@ namespace melonDS::ARMInterpreter
+ 
+ #define A_LDRB \
+     offset += cpu->R[(cpu->CurInstr>>16) & 0xF]; \
+-    u32 val; cpu->DataRead8(offset, &val); \
++    u32 val = 0; cpu->DataRead8(offset, &val); \
+     if (cpu->CurInstr & (1<<21)) cpu->R[(cpu->CurInstr>>16) & 0xF] = offset; \
+     cpu->AddCycles_CDI(); \
+     cpu->R[(cpu->CurInstr>>12) & 0xF] = val; \
+@@ -136,7 +137,7 @@ namespace melonDS::ARMInterpreter
+ // TODO: user mode
+ #define A_LDRB_POST \
+     u32 addr = cpu->R[(cpu->CurInstr>>16) & 0xF]; \
+-    u32 val; cpu->DataRead8(addr, &val); \
++    u32 val = 0; cpu->DataRead8(addr, &val); \
+     cpu->R[(cpu->CurInstr>>16) & 0xF] += offset; \
+     cpu->AddCycles_CDI(); \
+     cpu->R[(cpu->CurInstr>>12) & 0xF] = val; \
+@@ -363,7 +364,7 @@ void A_SWP(ARM* cpu)
+     u32 base = cpu->R[(cpu->CurInstr >> 16) & 0xF];
+     u32 rm = cpu->R[cpu->CurInstr & 0xF];
+ 
+-    u32 val;
++    u32 val = 0;
+     cpu->DataRead32(base, &val);
+     cpu->R[(cpu->CurInstr >> 12) & 0xF] = ROR(val, 8*(base&0x3));
+ 
+@@ -563,7 +564,7 @@ void T_LDR_REG(ARM* cpu)
+ {
+     u32 addr = cpu->R[(cpu->CurInstr >> 3) & 0x7] + cpu->R[(cpu->CurInstr >> 6) & 0x7];
+ 
+-    u32 val;
++    u32 val = 0;
+     cpu->DataRead32(addr, &val);
+     cpu->R[cpu->CurInstr & 0x7] = ROR(val, 8*(addr&0x3));
+ 
+@@ -628,7 +629,7 @@ void T_LDR_IMM(ARM* cpu)
+     u32 offset = (cpu->CurInstr >> 4) & 0x7C;
+     offset += cpu->R[(cpu->CurInstr >> 3) & 0x7];
+ 
+-    u32 val;
++    u32 val = 0;
+     cpu->DataRead32(offset, &val);
+     cpu->R[cpu->CurInstr & 0x7] = ROR(val, 8*(offset&0x3));
+     cpu->AddCycles_CDI();
+@@ -738,7 +739,7 @@ void T_POP(ARM* cpu)
+ 
+     if (cpu->CurInstr & (1<<8))
+     {
+-        u32 pc;
++        u32 pc = 0;
+         if (first) cpu->DataRead32 (base, &pc);
+         else       cpu->DataRead32S(base, &pc);
+         if (cpu->Num==1) pc |= 0x1;
+diff --git a/src/ARMJIT.cpp b/src/ARMJIT.cpp
+index 4c46eea..b120e28 100644
+--- a/src/ARMJIT.cpp
++++ b/src/ARMJIT.cpp
+@@ -533,12 +533,18 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+ {
+     bool thumb = cpu->CPSR & 0x20;
+ 
++    // [BLT2 0007] the look-up missed: the window can be older than a remap, the next look-up sets it up again
++    cpu->FastBlockLookupSize = 0;
++    // [BLT2 0007] some instructions write R15 as it is, and a THUMB block found in ARM state can leave it inside a word
++    cpu->R[15] &= thumb ? ~0x1 : ~0x3;
++
+     u32 blockAddr = cpu->R[15] - (thumb ? 2 : 4);
+ 
+     u32 localAddr = LocaliseCodeAddress(cpu->Num, blockAddr);
+     if (!localAddr)
+     {
+         Log(LogLevel::Warn, "trying to compile non executable code? %x\n", blockAddr);
++        return; // [BLT2 0007] ARMv5/ARMv4::Execute stops there ("PC in non executable region")
+     }
+ 
+     auto& map = cpu->Num == 0 ? JitBlocks9 : JitBlocks7;
+@@ -561,7 +567,22 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+         }
+ 
+         // some memory has been remapped
+-        RetireJitBlock(existingBlockIt->second);
++        // [BLT2 0007] a retired block can be deleted at any time: it leaves its ranges and the look-up table first
++        JitBlock* oldBlock = existingBlockIt->second;
++        for (int j = 0; j < oldBlock->NumAddresses; j++)
++        {
++            u32 addr = oldBlock->AddressRanges()[j];
++            AddressRange* region = CodeMemRegions[addr >> 27];
++            AddressRange* range = &region[(addr & 0x7FFFFFF) / 512];
++            if (range->Blocks.RemoveByValue(oldBlock) && range->Blocks.Length == 0)
++            {
++                if (!PageContainsCode(&region[(addr & 0x7FFF000 & ~(Memory.PageSize - 1)) / 512], Memory.PageSize))
++                    Memory.SetCodeProtection(addr >> 27, addr & 0x7FFFFFF, false);
++                range->Code = 0;
++            }
++        }
++        FastBlockLookupRegions[otherLocalAddr >> 27][(otherLocalAddr & 0x7FFFFFF) / 2] = (u64)UINT32_MAX << 32;
++        RetireJitBlock(oldBlock);
+         map.erase(existingBlockIt);
+     }
+ 
+@@ -569,9 +590,10 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+     int i = 0;
+     u32 r15 = cpu->R[15];
+ 
+-    u32 addressRanges[MaxBlockSize];
+-    u32 addressMasks[MaxBlockSize];
+-    memset(addressMasks, 0, MaxBlockSize * sizeof(u32));
++    // [BLT2 0007] every instruction can bring two new ranges, its own and its literal's
++    u32 addressRanges[MaxBlockSize * 2];
++    u32 addressMasks[MaxBlockSize * 2];
++    memset(addressMasks, 0, MaxBlockSize * 2 * sizeof(u32));
+     u32 numAddressRanges = 0;
+ 
+     u32 numLiterals = 0;
+@@ -710,7 +732,8 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+             {
+                 Log(LogLevel::Warn,"literal in non executable memory?\n");
+             }
+-            if (InvalidLiterals.Find(translatedAddr) == -1)
++            // [BLT2 0007] a literal outside code memory is loaded like any other data (Comp_MemLoadLiteral)
++            if (translatedAddr && InvalidLiterals.Find(translatedAddr) == -1)
+             {
+                 u32 translatedAddrRounded = translatedAddr & ~0x1FF;
+ 
+@@ -722,6 +745,7 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+                     addressRanges[numAddressRanges++] = translatedAddrRounded;
+                 addressMasks[j] |= 1 << ((translatedAddr & 0x1FF) / 16);
+                 JIT_DEBUGPRINT("literal loading %08x %08x %08x %08x\n", literalAddr, translatedAddr, addressMasks[j], addressRanges[j]);
++                literalValues[numLiterals] = 0; // [BLT2 0007] a read that aborts writes nothing
+                 cpu->DataRead32(literalAddr, &literalValues[numLiterals]);
+                 literalLoadAddrs[numLiterals++] = translatedAddr;
+             }
+@@ -777,7 +801,8 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+                         JIT_DEBUGPRINT("found %s idle loop %d in block %08x\n", thumb ? "thumb" : "arm", cpu->Num, blockAddr);
+                     }
+                 }
+-                else if (hasBranched && !isBackJump && i + 1 < MaxBlockSize)
++                else if (hasBranched && !isBackJump && i + 1 < MaxBlockSize
++                    && LocaliseCodeAddress(cpu->Num, target)) // [BLT2 0007]
+                 {
+                     if (link)
+                     {
+@@ -805,7 +830,8 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+                 }
+             }
+ 
+-            if (!hasBranched && cond < 0xE && i + 1 < MaxBlockSize)
++            if (!hasBranched && cond < 0xE && i + 1 < MaxBlockSize
++                && LocaliseCodeAddress(cpu->Num, nextInstrAddr[0])) // [BLT2 0007]
+             {
+                 JIT_DEBUGPRINT("block lengthened by untaken branch\n");
+                 instrs[i].Info.EndBlock = false;
+@@ -819,7 +845,8 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+         bool secondaryFlagReadCond = !canCompile || (instrs[i - 1].BranchFlags & (branch_FollowCondTaken | branch_FollowCondNotTaken));
+         if (instrs[i - 1].Info.ReadFlags != 0 || secondaryFlagReadCond)
+             FloodFillSetFlags(instrs, i - 2, !secondaryFlagReadCond ? instrs[i - 1].Info.ReadFlags : 0xF);
+-    } while(!instrs[i - 1].Info.EndBlock && i < MaxBlockSize && !cpu->Halted && (!cpu->IRQ || (cpu->CPSR & 0x80)));
++    } while(!instrs[i - 1].Info.EndBlock && i < MaxBlockSize && !cpu->Halted && (!cpu->IRQ || (cpu->CPSR & 0x80))
++        && LocaliseCodeAddress(cpu->Num, nextInstrAddr[0])); // [BLT2 0007] the block ends where code memory ends
+ 
+     if (numLiterals)
+     {
+@@ -841,6 +868,18 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+         }
+     }
+ 
++    // [BLT2 0007] a range's block list holds at most 65535 blocks: start over before one is full
++    for (u32 j = 0; j < numAddressRanges; j++)
++    {
++        if (CodeMemRegions[addressRanges[j] >> 27][(addressRanges[j] & 0x7FFFFFF) / 512].Blocks.Length == UINT16_MAX)
++        {
++            JitEnableWrite();
++            ResetBlockCache();
++            JitEnableExecute();
++            break;
++        }
++    }
++
+     u32 literalHash = (u32)XXH3_64bits(literalValues, numLiterals * 4);
+     u32 instrHash = (u32)XXH3_64bits(instrValues, numInstrs * 4);
+ 
+@@ -852,7 +891,9 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+         prevBlock = prevBlockIt->second;
+         RestoreCandidates.erase(prevBlockIt);
+ 
+-        mayRestore = prevBlock->StartAddr == blockAddr && prevBlock->LiteralHash == literalHash;
++        // [BLT2 0007] only for the processor and the state it was compiled for
++        mayRestore = prevBlock->StartAddr == blockAddr && prevBlock->LiteralHash == literalHash
++            && prevBlock->Num == cpu->Num && prevBlock->Thumb == thumb && prevBlock->StartAddrLocal == localAddr;
+ 
+         if (mayRestore && prevBlock->NumAddresses == numAddressRanges)
+         {
+@@ -881,6 +922,7 @@ void ARMJIT::CompileBlock(ARM* cpu) noexcept
+             delete prevBlock;
+ 
+         block = new JitBlock(cpu->Num, i, numAddressRanges, numLiterals);
++        block->Thumb = thumb; // [BLT2 0007]
+         block->LiteralHash = literalHash;
+         block->InstrHash = instrHash;
+         for (u32 j = 0; j < numAddressRanges; j++)
+diff --git a/src/ARMJIT_A64/ARMJIT_LoadStore.cpp b/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
+index ecf767b..65c064d 100644
+--- a/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
++++ b/src/ARMJIT_A64/ARMJIT_LoadStore.cpp
+@@ -64,6 +64,8 @@ u8* Compiler::RewriteMemAccess(u8* pc)
+ bool Compiler::Comp_MemLoadLiteral(int size, bool signExtend, int rd, u32 addr)
+ {
+     u32 localAddr = NDS.JIT.LocaliseCodeAddress(Num, addr);
++    if (!localAddr) // [BLT2 0007] not in code memory: its changes are not tracked
++        return false;
+ 
+     int invalidLiteralIdx = NDS.JIT.InvalidLiterals.Find(localAddr);
+     if (invalidLiteralIdx != -1)
+@@ -73,7 +75,7 @@ bool Compiler::Comp_MemLoadLiteral(int size, bool signExtend, int rd, u32 addr)
+ 
+     Comp_AddCycles_CDI();
+ 
+-    u32 val;
++    u32 val = 0; // [BLT2 0007] a read that aborts writes nothing
+     // make sure arm7 bios is accessible
+     u32 tmpR15 = CurCPU->R[15];
+     CurCPU->R[15] = R15;
+@@ -232,6 +234,9 @@ void Compiler::Comp_MemAccess(int rd, int rn, Op2 offset, int size, int flags)
+ 
+         if (func)
+         {
++            // [BLT2 0007] as the x64 recompiler and the slow path: the functions take an aligned address
++            if (staticAddress & ~addressMask)
++                ANDI2R(W0, W0, addressMask);
+             if (flags & memop_Store)
+                 MOV(W1, rdMapped);
+             QuickCallFunction(X2, (void (*)())func);
+diff --git a/src/ARMJIT_x64/ARMJIT_LoadStore.cpp b/src/ARMJIT_x64/ARMJIT_LoadStore.cpp
+index 44770d7..da3d372 100644
+--- a/src/ARMJIT_x64/ARMJIT_LoadStore.cpp
++++ b/src/ARMJIT_x64/ARMJIT_LoadStore.cpp
+@@ -70,6 +70,8 @@ u8* Compiler::RewriteMemAccess(u8* pc)
+ bool Compiler::Comp_MemLoadLiteral(int size, bool signExtend, int rd, u32 addr)
+ {
+     u32 localAddr = NDS.JIT.LocaliseCodeAddress(Num, addr);
++    if (!localAddr) // [BLT2 0007] not in code memory: its changes are not tracked
++        return false;
+ 
+     int invalidLiteralIdx = NDS.JIT.InvalidLiterals.Find(localAddr);
+     if (invalidLiteralIdx != -1)
+@@ -79,7 +81,7 @@ bool Compiler::Comp_MemLoadLiteral(int size, bool signExtend, int rd, u32 addr)
+ 
+     Comp_AddCycles_CDI();
+ 
+-    u32 val;
++    u32 val = 0; // [BLT2 0007] a read that aborts writes nothing
+     // make sure arm7 bios is accessible
+     u32 tmpR15 = CurCPU->R[15];
+     CurCPU->R[15] = R15;
+diff --git a/src/CP15.cpp b/src/CP15.cpp
+index 9fa0281..c76d6a2 100644
+--- a/src/CP15.cpp
++++ b/src/CP15.cpp
+@@ -136,14 +136,14 @@ void ARMv5::UpdateITCMSetting()
+     if (CP15Control & (1<<18))
+     {
+         ITCMSize = 0x200 << ((ITCMSetting >> 1) & 0x1F);
+-#ifdef JIT_ENABLED
+-        FastBlockLookupSize = 0;
+-#endif
+     }
+     else
+     {
+         ITCMSize = 0;
+     }
++#ifdef JIT_ENABLED
++    FastBlockLookupSize = 0; // [BLT2 0007] also when it is switched off
++#endif
+ }
+ 
+ 
+@@ -795,7 +795,7 @@ u32 ARMv5::CodeRead32(u32 addr, bool branch)
+     if (addr < ITCMSize)
+     {
+         CodeCycles = 1;
+-        return *(u32*)&ITCM[addr & (ITCMPhysicalSize - 1)];
++        return *(u32*)&ITCM[addr & (ITCMPhysicalSize - 1) & ~0x3]; // [BLT2 0007] a whole word
+     }
+ 
+     CodeCycles = RegionCodeCycles;
+@@ -809,7 +809,7 @@ u32 ARMv5::CodeRead32(u32 addr, bool branch)
+         //return *(u32*)&CurICacheLine[addr & 0x1C];
+     }
+ 
+-    if (CodeMem.Mem) return *(u32*)&CodeMem.Mem[addr & CodeMem.Mask];
++    if (CodeMem.Mem) return *(u32*)&CodeMem.Mem[addr & CodeMem.Mask & ~0x3]; // [BLT2 0007]
+ 
+     return BusRead32(addr);
+ }
+diff --git a/src/GPU.cpp b/src/GPU.cpp
+index 2c9f981..ca52aeb 100644
+--- a/src/GPU.cpp
++++ b/src/GPU.cpp
+@@ -1176,7 +1176,8 @@ void GPU::StartHBlank(u32 line) noexcept
+     if (DispStat[0] & (1<<4)) NDS.SetIRQ(0, IRQ_HBlank);
+     if (DispStat[1] & (1<<4)) NDS.SetIRQ(1, IRQ_HBlank);
+ 
+-    if ((VCount == 262) || (VCount == 511))
++    // [BLT2 0007] a program that keeps writing VCount: the frame ends all the same (one jump makes at most 773 lines)
++    if ((VCount == 262) || (VCount == 511) || (line >= 1023))
+         NDS.ScheduleEvent(Event_LCD, true, (LINE_CYCLES - HBLANK_CYCLES), LCD_FinishFrame, line+1);
+     else
+         NDS.ScheduleEvent(Event_LCD, true, (LINE_CYCLES - HBLANK_CYCLES), LCD_StartScanline, line+1);
+diff --git a/src/GPU3D.cpp b/src/GPU3D.cpp
+index 3272a34..b01a474 100644
+--- a/src/GPU3D.cpp
++++ b/src/GPU3D.cpp
+@@ -794,6 +794,7 @@ void ClipSegment(Vertex* outbuf, Vertex* vin, Vertex* vout)
+ {
+     s64 factor_num = vin->Position[3] - (plane*vin->Position[comp]);
+     s32 factor_den = factor_num - (vout->Position[3] - (plane*vout->Position[comp]));
++    if (factor_den == 0) { factor_num = 0; factor_den = 1; } // [BLT2 0007] only after an overflow: the first vertex
+ 
+ #define INTERPOLATE(var)  { outbuf->var = (vin->var + ((vout->var - vin->var) * factor_num) / factor_den); }
+ 
+@@ -825,6 +826,9 @@ int ClipAgainstPlane(const GPU3D& gpu, Vertex* vertices, int nverts, int clipsta
+     int prev, next;
+     int c = clipstart;
+ 
++    // [BLT2 0007] a polygon that is not convex can get more than 10 vertices, which no polygon here can hold: drop it
++    constexpr int maxverts = 10;
++
+     if (clipstart == 2)
+     {
+         temp[0] = vertices[0];
+@@ -844,6 +848,7 @@ int ClipAgainstPlane(const GPU3D& gpu, Vertex* vertices, int nverts, int clipsta
+             Vertex* vprev = &vertices[prev];
+             if (vprev->Position[comp] <= vprev->Position[3])
+             {
++                if (c >= maxverts) return 0;
+                 ClipSegment<comp, 1, attribs>(&temp[c], &vtx, vprev);
+                 c++;
+             }
+@@ -851,12 +856,16 @@ int ClipAgainstPlane(const GPU3D& gpu, Vertex* vertices, int nverts, int clipsta
+             Vertex* vnext = &vertices[next];
+             if (vnext->Position[comp] <= vnext->Position[3])
+             {
++                if (c >= maxverts) return 0;
+                 ClipSegment<comp, 1, attribs>(&temp[c], &vtx, vnext);
+                 c++;
+             }
+         }
+         else
++        {
++            if (c >= maxverts) return 0;
+             temp[c++] = vtx;
++        }
+     }
+ 
+     nverts = c; c = clipstart;
+@@ -871,6 +880,7 @@ int ClipAgainstPlane(const GPU3D& gpu, Vertex* vertices, int nverts, int clipsta
+             Vertex* vprev = &temp[prev];
+             if (vprev->Position[comp] >= -vprev->Position[3])
+             {
++                if (c >= maxverts) return 0;
+                 ClipSegment<comp, -1, attribs>(&vertices[c], &vtx, vprev);
+                 c++;
+             }
+@@ -878,12 +888,16 @@ int ClipAgainstPlane(const GPU3D& gpu, Vertex* vertices, int nverts, int clipsta
+             Vertex* vnext = &temp[next];
+             if (vnext->Position[comp] >= -vnext->Position[3])
+             {
++                if (c >= maxverts) return 0;
+                 ClipSegment<comp, -1, attribs>(&vertices[c], &vtx, vnext);
+                 c++;
+             }
+         }
+         else
++        {
++            if (c >= maxverts) return 0;
+             vertices[c++] = vtx;
++        }
+     }
+ 
+     // checkme
+diff --git a/src/GPU3D_Soft.cpp b/src/GPU3D_Soft.cpp
+index e620270..2e0e48c 100644
+--- a/src/GPU3D_Soft.cpp
++++ b/src/GPU3D_Soft.cpp
+@@ -478,7 +478,7 @@ u32 SoftRenderer3D::RenderPixel(const Polygon* polygon, u8 vr, u8 vg, u8 vb, s16
+         {
+             // toon mode: vertex color is replaced by toon color
+ 
+-            u16 tooncolor = GPU3D.RenderToonTable[vr >> 1];
++            u16 tooncolor = GPU3D.RenderToonTable[(vr >> 1) & 0x1F];
+ 
+             vr = (tooncolor << 1) & 0x3E; if (vr) vr++;
+             vg = (tooncolor >> 4) & 0x3E; if (vg) vg++;
+@@ -541,7 +541,7 @@ u32 SoftRenderer3D::RenderPixel(const Polygon* polygon, u8 vr, u8 vg, u8 vb, s16
+ 
+     if ((blendmode == 2) && (GPU3D.RenderDispCnt & (1<<1)))
+     {
+-        u16 tooncolor = GPU3D.RenderToonTable[vr >> 1];
++        u16 tooncolor = GPU3D.RenderToonTable[(vr >> 1) & 0x1F];
+ 
+         vr = (tooncolor << 1) & 0x3E; if (vr) vr++;
+         vg = (tooncolor >> 4) & 0x3E; if (vg) vg++;
+diff --git a/src/GPU_Soft.cpp b/src/GPU_Soft.cpp
+index 7efd1f2..41a9907 100644
+--- a/src/GPU_Soft.cpp
++++ b/src/GPU_Soft.cpp
+@@ -303,7 +303,7 @@ void SoftRenderer::DoCapture(u32 line)
+     }
+ 
+     static_assert(VRAMDirtyGranularity == 512);
+-    GPU.VRAMDirty[dstvram][(dstaddr * 2) / VRAMDirtyGranularity] = true;
++    GPU.VRAMDirty[dstvram][((dstaddr & 0xFFFF) * 2) / VRAMDirtyGranularity] = true;
+ 
+     switch ((captureCnt >> 29) & 0x3)
+     {
+diff --git a/src/JitBlock.h b/src/JitBlock.h
+index 6dbf8da..1dfd117 100644
+--- a/src/JitBlock.h
++++ b/src/JitBlock.h
+@@ -41,6 +41,7 @@ public:
+     u32 StartAddrLocal;
+     u32 InstrHash, LiteralHash;
+     u8 Num;
++    bool Thumb; // [BLT2 0007]
+     u16 NumAddresses;
+     u16 NumLiterals;
+ 
+diff --git a/src/NDS.cpp b/src/NDS.cpp
+index 7e31abe..b9de14c 100644
+--- a/src/NDS.cpp
++++ b/src/NDS.cpp
+@@ -1408,6 +1408,9 @@ void NDS::MapSharedWRAM(u8 val)
+         return;
+ 
+     JIT.Memory.RemapSWRAM();
++#ifdef JIT_ENABLED
++    ARM9.FastBlockLookupSize = ARM7.FastBlockLookupSize = 0; // [BLT2 0007] the windows are older than this
++#endif
+ 
+     WRAMCnt = val;
+ 
+diff --git a/src/SPU.cpp b/src/SPU.cpp
+index 677076e..7781028 100644
+--- a/src/SPU.cpp
++++ b/src/SPU.cpp
+@@ -429,6 +429,7 @@ void SPUChannel::FIFO_BufferData()
+     u32 burstlen = 16;
+     if ((FIFOReadOffset + 16) > totallen)
+         burstlen = totallen - FIFOReadOffset;
++    if (burstlen > 16) return; // [BLT2 0007] the length was made shorter than what was read
+ 
+     // sound DMA can't read from the ARM7 BIOS
+     if ((SrcAddr + FIFOReadOffset) >= 0x00004000)
+@@ -458,7 +459,11 @@ void SPUChannel::FIFO_BufferData()
+ template<typename T>
+ T SPUChannel::FIFO_ReadData()
+ {
+-    T ret = *(T*)&((u8*)FIFO)[FIFOReadPos];
++    T ret;
++    if (FIFOReadPos <= sizeof(FIFO)-sizeof(T))
++        ret = *(T*)&((u8*)FIFO)[FIFOReadPos];
++    else // [BLT2 0007] the sample format was changed at an odd position: the FIFO wraps around
++        for (u32 i = 0; i < sizeof(T); i++) ((u8*)&ret)[i] = ((u8*)FIFO)[(FIFOReadPos+i) & 0x1F];
+ 
+     FIFOReadPos += sizeof(T);
+     FIFOReadPos &= 0x1F;
+@@ -799,7 +804,10 @@ void SPUCaptureUnit::FIFO_FlushData()
+ template<typename T>
+ void SPUCaptureUnit::FIFO_WriteData(T val)
+ {
+-    *(T*)&((u8*)FIFO)[FIFOWritePos] = val;
++    if (FIFOWritePos <= sizeof(FIFO)-sizeof(T))
++        *(T*)&((u8*)FIFO)[FIFOWritePos] = val;
++    else // [BLT2 0007] as SPUChannel::FIFO_ReadData
++        for (u32 i = 0; i < sizeof(T); i++) ((u8*)FIFO)[(FIFOWritePos+i) & 0xF] = ((u8*)&val)[i];
+ 
+     FIFOWritePos += sizeof(T);
+     FIFOWritePos &= 0xF;
+@@ -1337,6 +1345,7 @@ void SPU::BufferAudio()
+     BlipTimer = 0;
+ 
+     int avail = blip_samples_avail(BlipLeft);
++    if (avail <= 0) return; // [BLT2 0007] a frame that ends at once has no sample
+     s16 temp[avail * 2];
+     blip_read_samples(BlipLeft, temp, avail, true);
+     blip_read_samples(BlipRight, temp + 1, avail, true);
+diff --git a/src/TinyVector.h b/src/TinyVector.h
+index 89dff47..8bd021f 100644
+--- a/src/TinyVector.h
++++ b/src/TinyVector.h
+@@ -79,9 +79,14 @@ struct __attribute__((packed)) TinyVector
+ 
+     void Add(T element)
+     {
+-        assert(Length + 1 <= UINT16_MAX);
++        // [BLT2 0007] full: the element is not added (ARMJIT::CompileBlock empties the block lists before that)
++        if (Length == UINT16_MAX)
++            return;
+         if (Length + 1 > Capacity)
+-            MakeCapacity(((Capacity + 4) * 3) / 2);
++        {
++            u32 capacity = ((Capacity + 4) * 3) / 2;
++            MakeCapacity(capacity < UINT16_MAX ? capacity : UINT16_MAX);
++        }
+ 
+         Data[Length++] = element;
+     }
+diff --git a/src/Wifi.cpp b/src/Wifi.cpp
+index 89bdb02..d953c83 100644
+--- a/src/Wifi.cpp
++++ b/src/Wifi.cpp
+@@ -38,6 +38,10 @@ using Platform::LogLevel;
+ #define IOPORT(x) IO[(x)>>1]
+ #define IOPORT8(x) ((u8*)IO)[x]
+ 
++// [BLT2 0007] wifi RAM wraps around at 0x2000. The address ports mask their value on a write, but the ports are mirrored
++// (0x1000, 0x6000, 0x7000) without that, and a frame's header may cross the end: every address is wrapped where it is used.
++#define RAMAddr(x) ((x) & 0x1FFE)
++
+ // destination MACs for MP frames
+ const u8 Wifi::MPCmdMAC[6]   = {0x03, 0x09, 0xBF, 0x00, 0x00, 0x00};
+ const u8 Wifi::MPReplyMAC[6] = {0x03, 0x09, 0xBF, 0x00, 0x00, 0x10};
+@@ -156,8 +160,8 @@ void Wifi::Reset()
+ 
+     if (RFVersion == 3)
+     {
+-        RFChannelIndex[0] = fwheader.Type3Config.RFIndex1;
+-        RFChannelIndex[1] = fwheader.Type3Config.RFIndex2;
++        RFChannelIndex[0] = fwheader.Type3Config.RFIndex1 & 0x3F;
++        RFChannelIndex[1] = fwheader.Type3Config.RFIndex2 & 0x3F;
+ 
+         for (int i = 0; i < 14; i++)
+         {
+@@ -586,9 +590,9 @@ u32 Wifi::NumClients(u16 bitmask) const
+ 
+ void Wifi::IncrementTXCount(const TXSlot* slot)
+ {
+-    u8 cnt = RAM[slot->Addr + 0x4];
++    u8 cnt = RAM[RAMAddr(slot->Addr + 0x4)];
+     if (cnt < 0xFF) cnt++;
+-    *(u16*)&RAM[slot->Addr + 0x4] = cnt;
++    *(u16*)&RAM[RAMAddr(slot->Addr + 0x4)] = cnt;
+ }
+ 
+ void Wifi::ReportMPReplyErrors(u16 clientfail)
+@@ -608,7 +612,7 @@ void Wifi::TXSendFrame(const TXSlot* slot, int num)
+ {
+     u32 noseqno = 0;
+ 
+-    if (RAM[slot->Addr + 0x4])
++    if (RAM[RAMAddr(slot->Addr + 0x4)])
+     {
+         noseqno = 2;
+     }
+@@ -620,11 +624,11 @@ void Wifi::TXSendFrame(const TXSlot* slot, int num)
+     if (!noseqno)
+     {
+         if (!(IOPORT(W_TXHeaderCnt) & (1<<2)))
+-            *(u16*)&RAM[slot->Addr + 0xC + 22] = IOPORT(W_TXSeqNo) << 4;
++            *(u16*)&RAM[RAMAddr(slot->Addr + 0xC + 22)] = IOPORT(W_TXSeqNo) << 4;
+         IOPORT(W_TXSeqNo) = (IOPORT(W_TXSeqNo) + 1) & 0x0FFF;
+     }
+ 
+-    u16 framectl = *(u16*)&RAM[slot->Addr + 0xC];
++    u16 framectl = *(u16*)&RAM[RAMAddr(slot->Addr + 0xC)];
+     if (framectl & (1<<14))
+     {
+         // WEP frame
+@@ -635,7 +639,8 @@ void Wifi::TXSendFrame(const TXSlot* slot, int num)
+         if (IOPORT(W_WEPCnt) & (1<<15))
+         {
+             u32 wep_fcs = (slot->Addr + 0xC + slot->Length - 7) & ~0x1;
+-            *(u32*)&RAM[wep_fcs] = 0x22334466;
++            if (wep_fcs <= 0x1FFC) // [BLT2 0007] a length past the end of wifi RAM
++                *(u32*)&RAM[wep_fcs] = 0x22334466;
+         }
+     }
+ 
+@@ -687,9 +692,9 @@ void Wifi::StartTX_LocN(int nslot, int loc)
+     slot->Valid = true;
+ 
+     slot->Addr = (IOPORT(W_TXSlotLoc1 + (loc*4)) & 0x0FFF) << 1;
+-    slot->Length = *(u16*)&RAM[slot->Addr + 0xA] & 0x3FFF;
++    slot->Length = *(u16*)&RAM[RAMAddr(slot->Addr + 0xA)] & 0x3FFF;
+ 
+-    u8 rate = RAM[slot->Addr + 0x8];
++    u8 rate = RAM[RAMAddr(slot->Addr + 0x8)];
+     if (rate == 0x14) slot->Rate = 2;
+     else              slot->Rate = 1;
+ 
+@@ -707,13 +712,13 @@ void Wifi::StartTX_Cmd()
+     slot->Valid = true;
+ 
+     slot->Addr = (IOPORT(W_TXSlotCmd) & 0x0FFF) << 1;
+-    slot->Length = *(u16*)&RAM[slot->Addr + 0xA] & 0x3FFF;
++    slot->Length = *(u16*)&RAM[RAMAddr(slot->Addr + 0xA)] & 0x3FFF;
+ 
+-    u8 rate = RAM[slot->Addr + 0x8];
++    u8 rate = RAM[RAMAddr(slot->Addr + 0x8)];
+     if (rate == 0x14) slot->Rate = 2;
+     else              slot->Rate = 1;
+ 
+-    MPClientMask = *(u16*)&RAM[slot->Addr + 12 + 24 + 2] & MPClientFail;
++    MPClientMask = *(u16*)&RAM[RAMAddr(slot->Addr + 12 + 24 + 2)] & MPClientFail;
+     MPClientFail &= MPClientMask;
+ 
+     u32 duration = PreambleLen(slot->Rate) + (slot->Length * (slot->Rate==2 ? 4:8));
+@@ -742,9 +747,9 @@ void Wifi::StartTX_Beacon()
+     slot->Valid = true;
+ 
+     slot->Addr = (IOPORT(W_TXSlotBeacon) & 0x0FFF) << 1;
+-    slot->Length = *(u16*)&RAM[slot->Addr + 0xA] & 0x3FFF;
++    slot->Length = *(u16*)&RAM[RAMAddr(slot->Addr + 0xA)] & 0x3FFF;
+ 
+-    u8 rate = RAM[slot->Addr + 0x8];
++    u8 rate = RAM[RAMAddr(slot->Addr + 0x8)];
+     if (rate == 0x14) slot->Rate = 2;
+     else              slot->Rate = 1;
+ 
+@@ -858,7 +863,7 @@ void Wifi::SendMPReply(u16 clienttime, u16 clientmask)
+         slot->Valid = true;
+ 
+         slot->Addr = (IOPORT(W_TXSlotReply2) & 0x0FFF) << 1;
+-        slot->Length = *(u16*)&RAM[slot->Addr + 0xA] & 0x3FFF;
++        slot->Length = *(u16*)&RAM[RAMAddr(slot->Addr + 0xA)] & 0x3FFF;
+ 
+         // the packet is entirely ignored if it lasts longer than the maximum reply time
+         u32 duration = PreambleLen(slot->Rate) + (slot->Length * (slot->Rate==2 ? 4:8));
+@@ -1011,10 +1016,10 @@ bool Wifi::ProcessTX(TXSlot* slot, int num)
+             // any packet sent via CMD/REPLY/BEACON isn't going to have much use outside of local MP
+             if (num == 0 || num == 2 || num == 3)
+             {
+-                u16 framectl = *(u16*)&RAM[slot->Addr + 0xC];
++                u16 framectl = *(u16*)&RAM[RAMAddr(slot->Addr + 0xC)];
+                 if ((framectl & 0x00FF) == 0x0010)
+                 {
+-                    u16 aid = *(u16*)&RAM[slot->Addr + 0xC + 24 + 4];
++                    u16 aid = *(u16*)&RAM[RAMAddr(slot->Addr + 0xC + 24 + 4)];
+                     if (aid) Log(LogLevel::Debug, "[HOST] syncing client %04X, sync=%016llX\n", aid, USTimestamp);
+                 }
+                 else if ((framectl & 0x00FF) == 0x00C0)
+@@ -1046,7 +1051,7 @@ bool Wifi::ProcessTX(TXSlot* slot, int num)
+             // for the MP CMD and reply slots, this is set later
+             if (num != 1 && num != 5)
+                 *(u16*)&RAM[slot->Addr] = 0x0001;
+-            RAM[slot->Addr + 5] = 0;
++            RAM[RAMAddr(slot->Addr + 4) + 1] = 0;
+ 
+             if (num == 1)
+             {
+@@ -1150,7 +1155,7 @@ bool Wifi::ProcessTX(TXSlot* slot, int num)
+                 *(u16*)&RAM[slot->Addr] = 0x0005;
+ 
+             // this is set to indicate which clients failed to reply
+-            *(u16*)&RAM[slot->Addr + 0x2] = MPClientFail;
++            *(u16*)&RAM[RAMAddr(slot->Addr + 0x2)] = MPClientFail;
+             if (!MPClientFail)
+                 IncrementTXCount(slot);
+ 
+@@ -1464,7 +1469,7 @@ void Wifi::FinishRX()
+     {
+         // build the RX header
+ 
+-        u16 headeraddr = IOPORT(W_RXBufWriteCursor) << 1;
++        u16 headeraddr = RAMAddr(IOPORT(W_RXBufWriteCursor) << 1);
+         *(u16*)&RAM[headeraddr] = rxflags;
+         IncrementRXAddr(headeraddr);
+         *(u16*)&RAM[headeraddr] = 0x0040; // ???
+@@ -1536,6 +1541,7 @@ void Wifi::MPClientReplyRX(int client)
+ 
+     u8* reply = &MPClientReplies[(client-1)*1024];
+     framelen = *(u16*)&reply[10];
++    if (framelen > 1024-12) framelen = 1024-12; // [BLT2 0007] one reply's slot
+ 
+     txrate = reply[8];
+ 
+@@ -1630,6 +1636,7 @@ bool Wifi::CheckRX(int type) // 0=regular 1=MP replies 2=MP host frames
+ 
+         framectl = *(u16*)&RXBuffer[12+0];
+         txrate = RXBuffer[8];
++        if (framelen > (int)sizeof(RXBuffer)-40) framelen = sizeof(RXBuffer)-40; // [BLT2 0007] the move below reads from +40
+ 
+         // TODO: what are the maximum crop values?
+         if (framectl & (1<<14))
+@@ -1863,6 +1870,12 @@ void Wifi::USTimer(u32 param)
+         }
+     }
+ 
++    if ((ComStatus & 0x2) && (TXCurSlot >= 6))
++    {
++        // [BLT2 0007] W_TXBusy had none of the known slots set: nothing to send
++        TXCurSlot = -1;
++        ComStatus &= ~0x2;
++    }
+     if (ComStatus & 0x2)
+     {
+         bool finished = ProcessTX(&TXSlots[TXCurSlot], TXCurSlot);
+@@ -1899,7 +1912,7 @@ void Wifi::USTimer(u32 param)
+         if (!(RXTime & RXHalfwordTimeMask))
+         {
+             u16 addr = IOPORT(W_RXTXAddr) << 1;
+-            if (addr < 0x1FFF) *(u16*)&RAM[addr] = *(u16*)&RXBuffer[RXBufferPtr];
++            if ((addr < 0x1FFF) && (RXBufferPtr <= sizeof(RXBuffer)-2)) *(u16*)&RAM[addr] = *(u16*)&RXBuffer[RXBufferPtr];
+ 
+             IncrementRXAddr(addr);
+             IOPORT(W_RXTXAddr) = addr >> 1;
+@@ -2057,7 +2070,7 @@ u16 Wifi::Read(u32 addr)
+     case W_RXBufDataRead:
+         if (activeread)
+         {
+-            u32 rdaddr = IOPORT(W_RXBufReadAddr);
++            u32 rdaddr = RAMAddr(IOPORT(W_RXBufReadAddr));
+             u16 ret = *(u16*)&RAM[rdaddr];
+ 
+             rdaddr += 2;
+@@ -2388,7 +2401,7 @@ void Wifi::Write(u32 addr, u16 val)
+ 
+     case W_TXBufDataWrite:
+         {
+-            u32 wraddr = IOPORT(W_TXBufWriteAddr);
++            u32 wraddr = RAMAddr(IOPORT(W_TXBufWriteAddr));
+             *(u16*)&RAM[wraddr] = val;
+ 
+             wraddr += 2;
+diff --git a/src/WifiAP.cpp b/src/WifiAP.cpp
+index ccb50e4..28be168 100644
+--- a/src/WifiAP.cpp
++++ b/src/WifiAP.cpp
+@@ -295,6 +295,8 @@ int WifiAP::SendPacket(const u8* data, int len)
+                 }
+ 
+                 int lan_len = (len - 30 - 4) + 14;
++                if (lan_len < 14 || lan_len > (int)sizeof(LANBuffer)) // [BLT2 0007] the frame's length is the sender's
++                    return 0;
+ 
+                 memcpy(&LANBuffer[0], &data[16], 6); // destination MAC
+                 memcpy(&LANBuffer[6], &data[10], 6); // source MAC

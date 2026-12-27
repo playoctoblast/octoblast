@@ -1,0 +1,37 @@
+{
+ // [ANAHTAR-HUD] a bet is open: two picks on the carrier (İlker, seat 4 is dead; Gökçe, seat 3 carries): the violet pick count, the key and the gold row together
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "room": {
+  "bets": {
+   "supported": true,
+   "list": [
+    {
+     "slot": 4,
+     "pick": 3,
+     "pts": 7,
+     "rnd": 256
+    },
+    {
+     "slot": 5,
+     "pick": 3,
+     "pts": 6,
+     "rnd": 256
+    }
+   ]
+  }
+ },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 8,
+   "round_key": 256
+  }
+ }
+}

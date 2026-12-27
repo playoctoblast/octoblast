@@ -1,0 +1,6 @@
+{
+ "base": "controls",
+ "controls": {
+  "player": 0
+ }
+}

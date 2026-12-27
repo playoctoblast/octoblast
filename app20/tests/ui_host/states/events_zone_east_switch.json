@@ -1,0 +1,54 @@
+{
+ "base": "home",
+ "state": "events",
+ "platform": {
+  "preset": "switch"
+ },
+ "events": {
+  "available": true,
+  "state": "ready",
+  "can_calendar": false,
+  "rows": [
+   {
+    "id": "a1b2c3d4e5f60718",
+    "title": "Cuma oyun gecesi",
+    "creator": "Ayşe",
+    "when": "Cuma 27 Kas 23:00",
+    "until": "2 gün 3 saat sonra",
+    "my_answer": 1,
+    "text": "Aynı an, her cihazda kendi saatiyle.",
+    "coming": [
+     "Ayşe",
+     "*Çağrı"
+    ],
+    "not_coming": [
+     "Can"
+    ],
+    "mine": true
+   },
+   {
+    "id": "0f1e2d3c4b5a6978",
+    "title": "Gece yarısı turnuvası",
+    "creator": "Mert",
+    "when": "Cumartesi 28 Kas 01:30",
+    "until": "2 gün 6 saat sonra",
+    "text": "Aynı an, her cihazda kendi saatiyle.",
+    "coming": [
+     "Mert"
+    ],
+    "not_coming": []
+   }
+  ],
+  "home_have": true,
+  "home_title": "Cuma oyun gecesi",
+  "home_when": "Cuma 27 Kas 23:00",
+  "home_until": "2 gün 3 saat sonra",
+  "days": [
+   "Cuma 27 Kas",
+   "Cumartesi 28 Kas",
+   "Pazar 29 Kas"
+  ],
+  "default_day": 1,
+  "default_minutes": 1260
+ }
+}

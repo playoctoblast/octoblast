@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] the newcomer's progress line: receiving the host's state, 47 %
+ "base": "match",
+ "durum": { "on": true, "stage": 2, "xfer": 2, "pct": 47 }
+}

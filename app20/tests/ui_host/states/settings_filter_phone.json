@@ -1,0 +1,5 @@
+{
+ // [AND-15] a phone with the OpenGL ES 3.0 filter mode: Standart, xBRZ, CRT, HQx all selectable (the default fixture's row)
+ "base": "settings",
+ "display": { "chosen": "standard", "available": true }
+}

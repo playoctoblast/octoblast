@@ -1,0 +1,83 @@
+{
+ // [3.5 UI-KUCUK] REV-OLM-A: the same break with the round-end OK wait on (run it with --sonan-sim 600 --frames 700: Son An's board is up
+ // and has taken the room panel; the chip must still be offered)
+
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] },
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": false,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,2,1,0,0,0,1,0",
+     "self_kills": 0,
+     "deaths": 3
+    },
+    {
+     "present": true,
+     "kills": 5,
+     "kills_on": "1,0,0,3,1,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,1,0,0,0",
+     "self_kills": 2,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "1,1,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,0,0,0,1",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "0,0,1,0,0,1,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "1,0,0,0,0,0,0,0",
+     "self_kills": 1,
+     "deaths": 2
+    }
+   ]
+  },
+  "ram": {
+   "valid": false
+  },
+  "local_keys": {
+   "n": 1
+  }
+ },
+ "toasts": []
+}

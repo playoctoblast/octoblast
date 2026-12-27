@@ -1,0 +1,13 @@
+{
+ // [3.5 SEC-8] a guest of a private room: the one-line note, no code, no "At"
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 2,
+  "is_private": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true },
+   { "present": true, "slot": 2, "name": "Mert", "is_me": true }
+  ]
+ }
+}

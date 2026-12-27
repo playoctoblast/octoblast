@@ -1,0 +1,5 @@
+{
+ // [3.5 PS4-12] the PS4 copy of advanced
+ "platform": { "preset": "ps4" },
+ "base": "advanced"
+}

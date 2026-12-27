@@ -1,0 +1,14 @@
+{
+ "base": "lan",
+ "bios": {
+  "status": "missing",
+  "dir_display": "~/Library/Application Support/Bomberman Land Touch 2 TEST/bios"
+ },
+ "lan": {
+  "create_blocked_reason": [
+   "Önce BIOS dosyalarını koy",
+   "Add the BIOS files first"
+  ]
+ },
+ "problem": null
+}

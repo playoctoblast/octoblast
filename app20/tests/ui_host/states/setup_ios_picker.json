@@ -1,0 +1,10 @@
+{
+ // [3.5 PS4-KURULUMYOL] the phones' Kurulum (picker, no fixed paths): drawn before and after the PS4 change to show it is untouched
+ "base": "setup",
+ "platform": {"preset": "ios"},
+ "setup": {
+  "files": [
+   {"state": "ok", "path_display": "blt2_eu.nds"}
+  ]
+ }
+}

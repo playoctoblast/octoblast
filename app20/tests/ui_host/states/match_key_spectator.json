@@ -1,0 +1,18 @@
+{
+ // [ANAHTAR-HUD] a spectator of a key-rule round (the room list, the "İzliyorsun" notice): the carrier is shown
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "spect": {"active": true, "spectators": 2, "room_name": "Ayşe'nin odası"},
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 8
+  }
+ }
+}

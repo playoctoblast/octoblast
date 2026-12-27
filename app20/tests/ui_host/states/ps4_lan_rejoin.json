@@ -1,0 +1,7 @@
+{
+ // [3.7 Y-PS4IZLE] the PS4 copy of lan_rejoin.json: the red "Oyuna dön" on the LAN list after a drop
+ "platform": { "preset": "ps4", "can_spectate": true },
+ "input": { "last_device": "pad" },
+ "base": "lan",
+ "rejoin": { "offer": true }
+}

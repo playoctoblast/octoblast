@@ -1,0 +1,8 @@
+{
+ // [3.5 LDN-KART] the card "lost:host_closed" waiting on Ana ekran after a local-play room ended (the Switch host keeps it until it is closed)
+ "base": "home",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "ldn_card": "lost:host_closed",
+ "problem": { "detail": "the network was lost: DestroyedByUser" }
+}

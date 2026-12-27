@@ -1,0 +1,112 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: sample the five phases of the rec8 emulation loop
+
+diff --git a/src/NDS.cpp b/src/NDS.cpp
+--- a/src/NDS.cpp
++++ b/src/NDS.cpp
+@@ -48,6 +48,10 @@
+ namespace melonDS
+ {
+ using namespace Platform;
++
++#ifdef BLT2_PS4_REC8_PROFILE
++Ps4Rec8SliceProfile Ps4ProfileSlice{};
++#endif
+ 
+ const s32 kMaxIterationCycles = 64;
+ const s32 kIterationCycleMargin = 8;
+@@ -1124,13 +1128,26 @@
+         Blt2FramePartial = true;
+     }
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++    // Sample one scheduler iteration in eight; rotate the sample phase each frame.
++    auto& profile = Ps4ProfileSlice;
++    const u32 samplePhase = NumFrames & 7u;
++#endif
++
+     // RunFrame's inner loop, unchanged, plus the stop test between iterations
+     while (Running && GPU.TotalScanlines==0 && SysTimestamp < stopSys)
+     {
++#ifdef BLT2_PS4_REC8_PROFILE
++        const bool sampled = ((profile.Iterations++ & 7u) == samplePhase);
++        const u64 schedStart = sampled ? __builtin_readcyclecounter() : 0;
++#endif
+         u64 target = NextTarget();
+         ARM9Target = target << ARM9ClockShift;
+         CurCPU = 0;
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 arm9Start = sampled ? __builtin_readcyclecounter() : 0;
++#endif
+         if (CPUStop & CPUStop_GXStall)
+         {
+             s32 cycles = GPU.GPU3D.CyclesToRunFor();
+@@ -1148,12 +1165,18 @@
+             ARM9.Execute<cpuMode>();
+         }
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 timer3dStart = sampled ? __builtin_readcyclecounter() : 0;
++#endif
+         RunTimers(0);
+         GPU.GPU3D.Run();
+ 
+         target = ARM9Timestamp >> ARM9ClockShift;
+         CurCPU = 1;
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 arm7Start = sampled ? __builtin_readcyclecounter() : 0;
++#endif
+         while (ARM7Timestamp < target)
+         {
+             ARM7Target = target;
+@@ -1173,7 +1196,22 @@
+             RunTimers(1);
+         }
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 eventStart = sampled ? __builtin_readcyclecounter() : 0;
++#endif
+         RunSystem(target);
++#ifdef BLT2_PS4_REC8_PROFILE
++        if (sampled)
++        {
++            const u64 eventEnd = __builtin_readcyclecounter();
++            ++profile.Samples;
++            profile.ScheduleTicks += arm9Start - schedStart;
++            profile.Arm9Ticks += timer3dStart - arm9Start;
++            profile.Timer3DTicks += arm7Start - timer3dStart;
++            profile.Arm7Ticks += eventStart - arm7Start;
++            profile.EventTicks += eventEnd - eventStart;
++        }
++#endif
+ 
+         if (CPUStop & CPUStop_Sleep)
+             break;
+diff --git a/src/NDS.h b/src/NDS.h
+--- a/src/NDS.h
++++ b/src/NDS.h
+@@ -50,6 +50,22 @@
+ 
+ namespace melonDS
+ {
++#ifdef BLT2_PS4_REC8_PROFILE
++struct Ps4Rec8SliceProfile
++{
++    u64 ScheduleTicks = 0;
++    u64 Arm9Ticks = 0;
++    u64 Timer3DTicks = 0;
++    u64 Arm7Ticks = 0;
++    u64 EventTicks = 0;
++    u32 Iterations = 0;
++    u32 Samples = 0;
++};
++
++// The PS4 benchmark resets and reads this on the emulation thread once per frame.
++extern Ps4Rec8SliceProfile Ps4ProfileSlice;
++#endif
++
+ struct NDSArgs;
+ class Firmware;
+ enum

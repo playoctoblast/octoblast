@@ -1,0 +1,10 @@
+{
+ // [v3.1 B13] the round is decided (the winner is known): no pick any more (no note, no row to tap), the counts stay
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [ { "slot": 3, "pick": 2, "pts": 6, "rnd": 256 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "decided": true, "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

@@ -1,0 +1,14 @@
+{
+ // [3.7 P-CILA H-412] the owner of a Switch local-play (LDN) room whose app would offer the internet cast: the board draws neither the switch
+ // "İnternetten izlenebilsin" nor the badge (no internet in an LDN room; the Switch host also clears these flags, host/switch/ldn/ldn_ui.cpp)
+ "base": "room",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": { "wireless": true },
+ "room": {
+  "cast_can": true,
+  "cast_badge": true,
+  "cast_on": true,
+  "cast_watchers": 2
+ }
+}

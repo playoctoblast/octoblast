@@ -1,0 +1,5 @@
+{
+ // task E: Ana ekran on the Switch: no "Çıkış" pill
+ "base": "home",
+ "platform": { "preset": "switch" }
+}

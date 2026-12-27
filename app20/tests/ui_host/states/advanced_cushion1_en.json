@@ -1,0 +1,5 @@
+{
+ // [3.5 KUCUK-3] the same in English
+ "base": "advanced",
+ "settings": { "language": "en", "late_cushion_max": 1 }
+}

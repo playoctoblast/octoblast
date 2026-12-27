@@ -1,0 +1,12 @@
+{
+ // [v3.1 BAHIS3] the own seat (slot 0) is dead in round 258; it won 7 points in round 256 (seat 2 won) and 5 in 257 (seat 3 won): "Kâhin puanın: 12"
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 7, "rnd": 256 }, { "slot": 0, "pick": 3, "pts": 5, "rnd": 257 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 258, "results_total": 2,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true }, { "key": 257, "winner_mask": 8, "valid": true } ] },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

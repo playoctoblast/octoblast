@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8] the server said the code is wrong: the card stays and says so
+ "base": "lan",
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "error": 1, "open_serial": 1 }
+}

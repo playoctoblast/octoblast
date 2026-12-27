@@ -1,0 +1,6 @@
+{
+ // [3.5 PS4-12] the PS4 copy of controls_switch (PlayStation hints)
+ // [VERS] CILA2UI-1: Ayarlar > Kontroller on the Switch: the lower-screen note names the cursor and the finger, not the mouse
+ "base": "controls",
+ "platform": { "preset": "ps4" }
+}

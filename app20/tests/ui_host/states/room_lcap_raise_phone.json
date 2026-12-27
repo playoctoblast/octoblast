@@ -1,0 +1,12 @@
+{
+ // [3.6 C-ISTEK, H-141] (phone: draw_room_mobile) the owner's room before the first match: the members' round trips want 117 ms, the ceiling stands at 50 ms.
+ // The room screen composes the owner's line (ui/lcap_hint.h) and draws it bright (texts approved, ruling 278)
+ "base": "room",
+ "platform": { "preset": "android" },
+ "room": {
+  "lcap": {
+   "present": true, "l_max": 3, "bound": 9, "can_edit": true, "live_l": 7, "live_name": "Veli",
+   "live_text": ["Ping'e göre: 117 ms", "By ping: 117 ms"]
+  }
+ }
+}

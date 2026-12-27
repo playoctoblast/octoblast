@@ -1,0 +1,22 @@
+{
+ // [3.7 X-GIRIS H-125] ... the start was pressed: it waits for them, at most this long
+ "base": "match",
+ "settings": {
+  "language": "en"
+ },
+ "match": {
+  "start_wait": {
+   "waiting": true,
+   "pressed": true,
+   "left_s": 7.3,
+   "names": [
+    "Telefon",
+    "Mert",
+    "Can"
+   ]
+  },
+  "ram": {
+   "valid": false
+  }
+ }
+}

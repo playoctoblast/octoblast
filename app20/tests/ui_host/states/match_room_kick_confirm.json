@@ -1,0 +1,6 @@
+{
+ // [3.5 SEC-8B] ... the chip opened the Tab menu and asks "Mert odadan atılsın mı?" (the room screen's card; Vazgeç has the focus)
+ "base": "match_menu",
+ "room": { "can_kick": true },
+ "debug_cmds": [{"verb": "ui_kick", "arg": "1", "serial": 1}]
+}

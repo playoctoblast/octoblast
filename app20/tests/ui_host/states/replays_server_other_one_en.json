@@ -1,0 +1,5 @@
+{
+ // [3.7 P-CILA2 H-428] the Sunucu tab: one match on the server, of another version (the English singular text with --lang en)
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "ready", "hidden": 1 } } }
+}

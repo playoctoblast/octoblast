@@ -1,0 +1,11 @@
+{
+ // [3.7 X-MASTER] İnternetten Oyna with the Sunucular entry
+ "base": "internet",
+ "state": "internet",
+ "servers": {
+  "available": true
+ },
+ "stats": {
+  "available": true
+ }
+}

@@ -1,0 +1,14 @@
+{
+ // [v22-party] the joiner's view: its own local player says "Bu cihazdan", the host's "Ayşe ile aynı cihazda"
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 2,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": false },
+   { "present": true, "slot": 1, "name": "Oyuncu 2", "owner_slot": 0 },
+   { "present": true, "slot": 2, "name": "Mert", "is_me": true, "ready": false },
+   { "present": true, "slot": 3, "name": "Oyuncu 2", "owner_slot": 2 }
+  ]
+ }
+}

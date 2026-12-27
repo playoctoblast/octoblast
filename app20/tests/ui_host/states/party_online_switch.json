@@ -1,0 +1,7 @@
+{
+ // [v22-party] the Switch with its online-party knob OFF (the build default until console session G, V3_SWPARTY_PLAN C5):
+ // no "Odaya katıl / Oda kur" ([v3.1 SWPARTY] C2: the button follows UiPlatform::online_party)
+ "base": "party",
+ "platform": { "preset": "switch" },
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 } ] }
+}

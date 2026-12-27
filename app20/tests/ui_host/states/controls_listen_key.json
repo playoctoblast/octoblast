@@ -1,0 +1,11 @@
+{
+ "base": "controls",
+ "controls": {
+  "player": 0,
+  "listening": {
+   "active": true,
+   "is_pad": false,
+   "target": "LEFT"
+  }
+ }
+}

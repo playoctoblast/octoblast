@@ -1,0 +1,57 @@
+{
+ // [3.7 X-MASTER] Sunucular fixture
+ "base": "internet",
+ "state": "servers",
+ "servers": {
+  "available": true,
+  "state": "ready",
+  "master": "198.51.100.20:26701",
+  "rows": [
+   {
+    "addr": "198.51.100.20:26700",
+    "name": "Sunucu A",
+    "version": "3.7.0",
+    "players": 5,
+    "rooms": 2,
+    "ping_ms": 24,
+    "current": true
+   },
+   {
+    "addr": "198.51.100.31:26700",
+    "name": "Kilitli Sunucu",
+    "version": "3.7.0",
+    "players": 0,
+    "rooms": 0,
+    "ping_ms": 61,
+    "password": true
+   },
+   {
+    "addr": "203.0.113.9:26700",
+    "name": "Hatırlanan Şifreli",
+    "version": "3.7.0",
+    "players": 8,
+    "rooms": 1,
+    "ping_ms": 118,
+    "password": true,
+    "remembered": true
+   },
+   {
+    "addr": "203.0.113.44:27000",
+    "name": "Eski Sürüm Sunucusu",
+    "version": "3.6.0",
+    "players": 2,
+    "rooms": 1,
+    "ping_ms": 40,
+    "compatible": false
+   },
+   {
+    "addr": "192.0.2.7:26700",
+    "name": "Uzak Sunucu",
+    "version": "3.7.0",
+    "players": 1,
+    "rooms": 1,
+    "ping_ms": -1
+   }
+  ]
+ }
+}

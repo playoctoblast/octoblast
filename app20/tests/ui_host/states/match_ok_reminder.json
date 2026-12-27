@@ -1,0 +1,8 @@
+{
+ // task E: the own seat (Ayşe, slot 0) has waited 6 s: "Devam etmek için A'ya bas" (a pad in the hand: its own right button's name, check_q_kol.sh)
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 6.0,
+               "mark": [ "waiting", "pressed", "waiting", "pressed", "waiting", "none", "none", "none" ] }
+ }
+}

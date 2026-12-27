@@ -1,0 +1,7 @@
+{
+ // [3.7 Y-PS4FILTRE2] the PS4: xBRZ picked, its 3 s check runs (1.4 s left)
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "display": { "offered": 7, "available": true, "checking": true, "checking_filter": "xbrz", "check_left_s": 1.4, "active": "xbrz" }
+}

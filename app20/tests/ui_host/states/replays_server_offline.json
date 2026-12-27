@@ -1,0 +1,5 @@
+{
+ // [B5-2] the Sunucu tab: the server did not answer (Yenile)
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "failed", "problem": "net" } } }
+}

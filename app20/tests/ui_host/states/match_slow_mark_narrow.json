@@ -1,0 +1,13 @@
+{
+ // [B9] the own seat is marked (level 2) in the narrow layout: the badge on the strip dot and the notice in the free band
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "roster": [
+   { "slow": 2 },
+   null,
+   { "slow": 1 }
+  ]
+ },
+ "toasts": []
+}

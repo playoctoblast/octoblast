@@ -1,0 +1,6 @@
+{
+ // [3.7 Y-OYUNFILTRE] a device on which xBRZ never fits: that choice is greyed, the others are not
+ "base": "match_menu",
+ "display": { "chosen": "xbrz", "unfit": 2 },
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

@@ -1,0 +1,11 @@
+{
+ // [v3 T1] F1: a waiting client (Mert, own seat) 11 s in, English: the countdown "Next round in 3 s" (2.2 s left)
+ // replaces "Press A to continue" (one card, not two); the drop toast stays under it
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": {
+  "roster": [ { "is_me": false }, { "is_me": true } ],
+  "ok_wait": { "active": true, "seconds": 11.0, "countdown_s": 2.2,
+               "mark": [ "pressed", "waiting", "pressed", "pressed", "waiting", "waiting", "none", "none" ] }
+ }
+}

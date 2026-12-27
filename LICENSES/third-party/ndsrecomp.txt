@@ -1,0 +1,18 @@
+Octoblast grew out of a build on ndsrecomp by Matthew Stanley. Parts of these files still come from it, changed for
+Octoblast between October and December 2026:
+
+From ndsrecomp's MIT-licensed folders (recompiler/support, recompiler/armv4t, runner/src, oracle/shim):
+  wp2/net_src/sha1.cpp, sha1.h                    recompiler/support/sha1.*
+  app20/session/save_file.cpp                     runner/src/battery_save.cpp
+  app20/session/switch/save_file_switch.cpp       runner/src/battery_save.cpp
+  app20/session/adapter.cpp                       runner/src/bus.cpp; runner/src/hle_vector_math.h (the return from a
+                                                  replaced routine, e6_h1_finish)
+  app20/session/emu_session.cpp                   runner/src/main.cpp (the check of a MAC address, parse_mac)
+  app20/session/platform_runner.cpp               oracle/shim/platform_oracle.cpp
+  wp2/shim/io.h, state.h, savestate.h             runner/src/ (the same names)
+  wp2/shim/runtime_arm.h                          recompiler/armv4t/runtime_arm.h
+
+From ndsrecomp's runner/src/frontend.cpp, which is GPL-3.0-or-later (a work based on melonDS):
+  app20/session/sdl_io.cpp, sdl_io.h, app20/session/switch/sdl_io_switch.cpp and other parts of app20/session/emu_session.cpp
+
+No file of ndsrecomp's other folders (PolyForm Noncommercial licence) is used.

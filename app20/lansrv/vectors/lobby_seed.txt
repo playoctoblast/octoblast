@@ -1,0 +1,13 @@
+REQ {"SeedHost":{"room_id":"ODA-007","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9","watch":"b12ecbfed8451c649b745864459e4404a222462011985154dba2778aad56e0b1"}}
+REQ {"SeedPoll":{"room_id":"ODA-007","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9"}}
+REQ {"JoinAnswer":{"room_id":"ODA-007","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9","spect":3,"accept":true}}
+REQ {"JoinAnswer":{"room_id":"ODA-007","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9","spect":4,"accept":false}}
+REQ {"SpectateRoom":{"room_id":"ODA-007","player_name":"Yeni","client_build":"u3-app-3.6","net_proto":2,"watch":"b12ecbfed8451c649b745864459e4404a222462011985154dba2778aad56e0b1","mode":"take","seed":true}}
+REQ {"SpectateRoom":{"room_id":"ODA-007","player_name":"Yeni","watch":"b12ecbfed8451c649b745864459e4404a222462011985154dba2778aad56e0b1","mode":"take","code":"K7M2PQ","seed":true}}
+REQ {"RejoinRoom":{"room_id":"ODA-007","slot":2,"rejoin_key":"00112233445566778899aabbccddeeff","watch":"b12ecbfed8451c649b745864459e4404a222462011985154dba2778aad56e0b1","net_proto":2,"seed":true}}
+RESP {"SeedState":{"room_id":"ODA-007","joins":[{"spect":3,"name":"Yeni","state":"asked"},{"spect":4,"name":"Bomber5","state":"sent"},{"spect":5,"name":"Oyuncu3","state":"granted","ret":true}]}}
+RESP {"SeedState":{"room_id":"ODA-007","joins":[]}}
+RESP {"Error":{"message":"Bu sunucuda durum aktarimi yok.","code":"SEED_OFF"}}
+RESP {"Error":{"message":"Durum aktarimini yalniz macin kurucusu yapar.","code":"SEED_NOT_PARENT"}}
+RESP {"Error":{"message":"Bu macta durum aktarilmiyor.","code":"SEED_NO_HOST"}}
+RESP {"Error":{"message":"Cevap bekleyen oyuncu yok.","code":"SEED_NOT_ASKED"}}

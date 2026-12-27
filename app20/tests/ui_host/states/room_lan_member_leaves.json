@@ -1,0 +1,15 @@
+{
+ // [3.5 UI-KUCUK] a member of a LAN room served by another device: leaving closes nothing, so no question
+ "base": "room",
+ "room": {
+  "mode": "lan",
+  "i_am_host": false,
+  "my_slot": 1,
+  "leave_closes": false,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true },
+   { "present": true, "slot": 1, "name": "Çağlar", "is_me": true, "ready": false },
+   { "present": true, "slot": 2, "name": "Mert", "ready": true }
+  ]
+ }
+}

@@ -1,0 +1,1446 @@
+diff --git a/src/GPU.cpp b/src/GPU.cpp
+index b695ee9..2c9f981 100644
+--- a/src/GPU.cpp
++++ b/src/GPU.cpp
+@@ -333,7 +333,7 @@ void GPU::SetRenderer(std::unique_ptr<Renderer>&& renderer) noexcept
+ 
+     if (!good)
+     {
+-        Rend = std::make_unique<SoftRenderer>(NDS);
++        Rend = MakeDefaultSoftRenderer(NDS);   // SW-1200: SoftRenderer, or the threaded 2D variant
+         Rend->Init();
+         Rend->Reset();
+     }
+diff --git a/src/GPU2D_Soft.cpp b/src/GPU2D_Soft.cpp
+index 5adc545..10660b4 100644
+--- a/src/GPU2D_Soft.cpp
++++ b/src/GPU2D_Soft.cpp
+@@ -26,6 +26,14 @@ SoftRenderer2D::SoftRenderer2D(melonDS::GPU2D& gpu2D, SoftRenderer& parent)
+     : Renderer2D(gpu2D), Parent(parent)
+ {
+     // mosaic table is initialized at compile-time
++
++    // SW-1200: by default read the live GPU arrays, exactly as the stock renderer did
++    Mem.Palette = GPU.Palette;
++    Mem.OAM = GPU.OAM;
++    GPU2D.GetBGVRAM(Mem.BGVRAM, Mem.BGVRAMMask);
++    GPU2D.GetOBJVRAM(Mem.OBJVRAM, Mem.OBJVRAMMask);
++    Mem.BGExtPal = (GPU2D.Num == 0) ? GPU.VRAMFlat_ABGExtPal : GPU.VRAMFlat_BBGExtPal;
++    Mem.OBJExtPal = (u8*)GPU2D.GetOBJExtPal();
+ }
+ 
+ SoftRenderer2D::~SoftRenderer2D()
+@@ -138,7 +146,11 @@ void SoftRenderer2D::DrawScanline(u32 line)
+         return;
+     }
+ 
+-    if (GPU2D.Num == 0)
++    if (!Flatten)
++    {
++        // SW-1200: the threaded 2D renderer flattened VRAM on the emulation thread
++    }
++    else if (GPU2D.Num == 0)
+     {
+         auto bgDirty = GPU.VRAMDirty_ABG.DeriveState(GPU.VRAMMap_ABG, GPU);
+         GPU.MakeVRAMFlat_ABGCoherent(bgDirty);
+@@ -307,9 +319,9 @@ void SoftRenderer2D::DrawScanline_BGOBJ(u32 line, u32* dst)
+ {
+     u64 backdrop;
+     if (GPU2D.Num)
+-        backdrop = *(u16*)&GPU.Palette[0x400];
++        backdrop = *(u16*)&Mem.Palette[0x400];
+     else
+-        backdrop = *(u16*)&GPU.Palette[0];
++        backdrop = *(u16*)&Mem.Palette[0];
+ 
+     {
+         u8 r = (backdrop & 0x001F) << 1;
+@@ -416,20 +428,20 @@ void SoftRenderer2D::DrawBG_Text(u32 line, u32 bgnum)
+ 
+     u8* bgvram;
+     u32 bgvrammask;
+-    GPU2D.GetBGVRAM(bgvram, bgvrammask);
++    bgvram = Mem.BGVRAM; bgvrammask = Mem.BGVRAMMask;
+     if (GPU2D.Num)
+     {
+         tilesetaddr = ((bgcnt & 0x003C) << 12);
+         tilemapaddr = ((bgcnt & 0x1F00) << 3);
+ 
+-        pal = (u16*)&GPU.Palette[0x400];
++        pal = (u16*)&Mem.Palette[0x400];
+     }
+     else
+     {
+         tilesetaddr = ((GPU2D.DispCnt & 0x07000000) >> 8) + ((bgcnt & 0x003C) << 12);
+         tilemapaddr = ((GPU2D.DispCnt & 0x38000000) >> 11) + ((bgcnt & 0x1F00) << 3);
+ 
+-        pal = (u16*)&GPU.Palette[0];
++        pal = (u16*)&Mem.Palette[0];
+     }
+ 
+     // adjust Y position in tilemap
+@@ -457,7 +469,7 @@ void SoftRenderer2D::DrawBG_Text(u32 line, u32 bgnum)
+         {
+             curtile = *(u16*)&bgvram[(tilemapaddr + ((xoff & 0xF8) >> 2) + ((xoff & widexmask) << 3)) & bgvrammask];
+ 
+-            if (extpal) curpal = GPU2D.GetBGExtPal(extpalslot, curtile>>12);
++            if (extpal) curpal = BGExtPalPtr(extpalslot, curtile>>12);
+             else        curpal = pal;
+ 
+             pixelsaddr = tilesetaddr + ((curtile & 0x03FF) << 6)
+@@ -478,7 +490,7 @@ void SoftRenderer2D::DrawBG_Text(u32 line, u32 bgnum)
+                 // load a new tile
+                 curtile = *(u16*)&bgvram[(tilemapaddr + ((xpos & 0xF8) >> 2) + ((xpos & widexmask) << 3)) & bgvrammask];
+ 
+-                if (extpal) curpal = GPU2D.GetBGExtPal(extpalslot, curtile>>12);
++                if (extpal) curpal = BGExtPalPtr(extpalslot, curtile>>12);
+                 else        curpal = pal;
+ 
+                 pixelsaddr = tilesetaddr + ((curtile & 0x03FF) << 6)
+@@ -585,21 +597,21 @@ void SoftRenderer2D::DrawBG_Affine(u32 line, u32 bgnum)
+ 
+     u8* bgvram;
+     u32 bgvrammask;
+-    GPU2D.GetBGVRAM(bgvram, bgvrammask);
++    bgvram = Mem.BGVRAM; bgvrammask = Mem.BGVRAMMask;
+ 
+     if (GPU2D.Num)
+     {
+         tilesetaddr = ((bgcnt & 0x003C) << 12);
+         tilemapaddr = ((bgcnt & 0x1F00) << 3);
+ 
+-        pal = (u16*)&GPU.Palette[0x400];
++        pal = (u16*)&Mem.Palette[0x400];
+     }
+     else
+     {
+         tilesetaddr = ((GPU2D.DispCnt & 0x07000000) >> 8) + ((bgcnt & 0x003C) << 12);
+         tilemapaddr = ((GPU2D.DispCnt & 0x38000000) >> 11) + ((bgcnt & 0x1F00) << 3);
+ 
+-        pal = (u16*)&GPU.Palette[0];
++        pal = (u16*)&Mem.Palette[0];
+     }
+ 
+     u16 curtile;
+@@ -655,7 +667,7 @@ void SoftRenderer2D::DrawBG_Extended(u32 line, u32 bgnum)
+ 
+     u8* bgvram;
+     u32 bgvrammask;
+-    GPU2D.GetBGVRAM(bgvram, bgvrammask);
++    bgvram = Mem.BGVRAM; bgvrammask = Mem.BGVRAMMask;
+ 
+     extpal = (GPU2D.DispCnt & (1<<30));
+ 
+@@ -733,8 +745,8 @@ void SoftRenderer2D::DrawBG_Extended(u32 line, u32 bgnum)
+         {
+             // 256-color bitmap
+ 
+-            if (GPU2D.Num) pal = (u16*)&GPU.Palette[0x400];
+-            else           pal = (u16*)&GPU.Palette[0];
++            if (GPU2D.Num) pal = (u16*)&Mem.Palette[0x400];
++            else           pal = (u16*)&Mem.Palette[0];
+ 
+             u8 color;
+ 
+@@ -792,14 +804,14 @@ void SoftRenderer2D::DrawBG_Extended(u32 line, u32 bgnum)
+             tilesetaddr = ((bgcnt & 0x003C) << 12);
+             tilemapaddr = ((bgcnt & 0x1F00) << 3);
+ 
+-            pal = (u16*)&GPU.Palette[0x400];
++            pal = (u16*)&Mem.Palette[0x400];
+         }
+         else
+         {
+             tilesetaddr = ((GPU2D.DispCnt & 0x07000000) >> 8) + ((bgcnt & 0x003C) << 12);
+             tilemapaddr = ((GPU2D.DispCnt & 0x38000000) >> 11) + ((bgcnt & 0x1F00) << 3);
+ 
+-            pal = (u16*)&GPU.Palette[0];
++            pal = (u16*)&Mem.Palette[0];
+         }
+ 
+         u16 curtile;
+@@ -829,7 +841,7 @@ void SoftRenderer2D::DrawBG_Extended(u32 line, u32 bgnum)
+                 {
+                     curtile = *(u16*)&bgvram[(tilemapaddr + (((((finalY & coordmask) >> 11) << yshift) + ((finalX & coordmask) >> 11)) << 1)) & bgvrammask];
+ 
+-                    if (extpal) curpal = GPU2D.GetBGExtPal(bgnum, curtile>>12);
++                    if (extpal) curpal = BGExtPalPtr(bgnum, curtile>>12);
+                     else        curpal = pal;
+ 
+                     // draw pixel
+@@ -894,12 +906,12 @@ void SoftRenderer2D::DrawBG_Large(u32 line) // BG is always BG2
+ 
+     u8* bgvram;
+     u32 bgvrammask;
+-    GPU2D.GetBGVRAM(bgvram, bgvrammask);
++    bgvram = Mem.BGVRAM; bgvrammask = Mem.BGVRAMMask;
+ 
+     // 256-color bitmap
+ 
+-    if (GPU2D.Num) pal = (u16*)&GPU.Palette[0x400];
+-    else           pal = (u16*)&GPU.Palette[0];
++    if (GPU2D.Num) pal = (u16*)&Mem.Palette[0x400];
++    else           pal = (u16*)&Mem.Palette[0];
+ 
+     u8 color;
+ 
+@@ -984,8 +996,8 @@ void SoftRenderer2D::ApplySpriteMosaicX()
+ void SoftRenderer2D::InterleaveSprites(u32 prio)
+ {
+     u32 attrmask = (prio << 16) | OBJ_IsOpaque;
+-    u16* pal = (u16*)&GPU.Palette[GPU2D.Num ? 0x600 : 0x200];
+-    u16* extpal = GPU2D.GetOBJExtPal();
++    u16* pal = (u16*)&Mem.Palette[GPU2D.Num ? 0x600 : 0x200];
++    u16* extpal = (u16*)Mem.OBJExtPal;
+ 
+     for (u32 i = 0; i < 256; i++)
+     {
+@@ -1027,7 +1039,11 @@ void SoftRenderer2D::DrawSprites(u32 line)
+     if (!GPU2D.Enabled)
+         return;
+ 
+-    if (GPU2D.Num == 0)
++    if (!Flatten)
++    {
++        // SW-1200: the threaded 2D renderer flattened VRAM on the emulation thread
++    }
++    else if (GPU2D.Num == 0)
+     {
+         auto objDirty = GPU.VRAMDirty_AOBJ.DeriveState(GPU.VRAMMap_AOBJ, GPU);
+         GPU.MakeVRAMFlat_AOBJCoherent(objDirty);
+@@ -1045,7 +1061,7 @@ void SoftRenderer2D::DrawSprites(u32 line)
+     if (!GPU2D.OBJEnable)
+         return;
+ 
+-    u16* oam = (u16*)&GPU.OAM[GPU2D.Num ? 0x400 : 0];
++    u16* oam = (u16*)&Mem.OAM[GPU2D.Num ? 0x400 : 0];
+ 
+     const s32 spritewidth[16] =
+     {
+@@ -1144,7 +1160,7 @@ void SoftRenderer2D::DrawSpritePixel(int color, u32 pixelattr, s32 xpos)
+ template<bool window>
+ void SoftRenderer2D::DrawSprite_Rotscale(u32 num, u32 boundwidth, u32 boundheight, u32 width, u32 height, s32 xpos, s32 ypos)
+ {
+-    u16* oam = (u16*)&GPU.OAM[GPU2D.Num ? 0x400 : 0];
++    u16* oam = (u16*)&Mem.OAM[GPU2D.Num ? 0x400 : 0];
+     u16* attrib = &oam[num * 4];
+     u16* rotparams = &oam[(((attrib[1] >> 9) & 0x1F) * 16) + 3];
+ 
+@@ -1156,7 +1172,7 @@ void SoftRenderer2D::DrawSprite_Rotscale(u32 num, u32 boundwidth, u32 boundheigh
+ 
+     u8* objvram;
+     u32 objvrammask;
+-    GPU2D.GetOBJVRAM(objvram, objvrammask);
++    objvram = Mem.OBJVRAM; objvrammask = Mem.OBJVRAMMask;
+ 
+     s32 centerX = boundwidth >> 1;
+     s32 centerY = boundheight >> 1;
+@@ -1326,7 +1342,7 @@ void SoftRenderer2D::DrawSprite_Rotscale(u32 num, u32 boundwidth, u32 boundheigh
+ template<bool window>
+ void SoftRenderer2D::DrawSprite_Normal(u32 num, u32 width, u32 height, s32 xpos, s32 ypos)
+ {
+-    u16* oam = (u16*)&GPU.OAM[GPU2D.Num ? 0x400 : 0];
++    u16* oam = (u16*)&Mem.OAM[GPU2D.Num ? 0x400 : 0];
+     u16* attrib = &oam[num * 4];
+ 
+     u32 pixelattr = ((attrib[2] & 0x0C00) << 6) | OBJ_IsSprite | OBJ_IsOpaque;
+@@ -1343,7 +1359,7 @@ void SoftRenderer2D::DrawSprite_Normal(u32 num, u32 width, u32 height, s32 xpos,
+ 
+     u8* objvram;
+     u32 objvrammask;
+-    GPU2D.GetOBJVRAM(objvram, objvrammask);
++    objvram = Mem.OBJVRAM; objvrammask = Mem.OBJVRAMMask;
+ 
+     // yflip
+     if (attrib[1] & (1<<13))
+diff --git a/src/GPU2D_Soft.h b/src/GPU2D_Soft.h
+index 548efe1..9cad4a1 100644
+--- a/src/GPU2D_Soft.h
++++ b/src/GPU2D_Soft.h
+@@ -24,6 +24,21 @@ namespace melonDS
+ {
+ class SoftRenderer;
+ 
++// SW-1200 (blt2 patch 0005, threaded soft 2D): where a SoftRenderer2D reads the palette, OAM and the
++// flattened VRAM. The default is the live GPU arrays (the stock renderer, unchanged); the threaded 2D path
++// points it at a private copy that its worker owns, and reads the 2D registers from a shadow GPU2D.
++struct SoftRenderer2DMem
++{
++    u8* Palette = nullptr;      // GPU::Palette layout, 2 KB
++    u8* OAM = nullptr;          // GPU::OAM layout, 2 KB
++    u8* BGVRAM = nullptr;
++    u32 BGVRAMMask = 0;
++    u8* OBJVRAM = nullptr;
++    u32 OBJVRAMMask = 0;
++    u8* BGExtPal = nullptr;     // this engine's flat BG extended palettes, 32 KB
++    u8* OBJExtPal = nullptr;    // this engine's flat OBJ extended palette, 8 KB
++};
++
+ class SoftRenderer2D : public Renderer2D
+ {
+ public:
+@@ -32,6 +47,10 @@ public:
+     bool Init() override { return true; }
+     void Reset() override;
+ 
++    // SW-1200: read from 'mem' instead of the live GPU arrays; flatten = false leaves the VRAM flattening
++    // (and its dirty-bit bookkeeping) to the caller, which does it on the emulation thread
++    void Redirect(const SoftRenderer2DMem& mem, bool flatten) { Mem = mem; Flatten = flatten; }
++
+     void DrawScanline(u32 line) override;
+     void DrawSprites(u32 line) override;
+     void VBlank() override {}
+@@ -40,6 +59,15 @@ public:
+ private:
+     SoftRenderer& Parent;
+ 
++    SoftRenderer2DMem Mem;
++    bool Flatten = true;
++    u16* BGExtPalPtr(u32 slot, u32 pal) const
++    {
++        const u32 PaletteSize = 256 * 2;
++        const u32 SlotSize = PaletteSize * 16;
++        return (u16*)&Mem.BGExtPal[slot * SlotSize + pal * PaletteSize];
++    }
++
+     enum
+     {
+         OBJ_StandardPal = (1<<12),
+diff --git a/src/GPU_Soft.cpp b/src/GPU_Soft.cpp
+index 861c1a6..7efd1f2 100644
+--- a/src/GPU_Soft.cpp
++++ b/src/GPU_Soft.cpp
+@@ -453,3 +453,1038 @@ bool SoftRenderer::GetFramebuffers(void** top, void** bottom)
+ }
+ 
+ }
++
++// ---------------------------------------------------------------------------------------------------------------
++// SW-1200 (blt2 patch 0005, v3.1): SoftRendererT2D, the soft 2D renderer on worker threads (see GPU_Soft.h).
++// ---------------------------------------------------------------------------------------------------------------
++#include <algorithm>
++#include <atomic>
++#include <chrono>
++#include <climits>
++#include <condition_variable>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <mutex>
++#include <thread>
++#include <system_error>
++#include <type_traits>
++#include <vector>
++#if defined(__APPLE__)
++#include <pthread.h>
++#include <pthread/qos.h>
++#endif
++#if defined(__SWITCH__)
++#include <switch.h>
++#endif
++#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
++#include <immintrin.h>
++#endif
++
++namespace melonDS
++{
++
++namespace
++{
++
++using T2DClock = std::chrono::steady_clock;
++
++inline u64 T2DNs(T2DClock::duration d)
++{
++    return (u64)std::chrono::duration_cast<std::chrono::nanoseconds>(d).count();
++}
++
++inline void T2DRelax()
++{
++#if defined(__aarch64__) || defined(_M_ARM64)
++    asm volatile("yield" ::: "memory");
++#elif defined(__x86_64__) || defined(_M_X64) || defined(__i386__)
++    _mm_pause();
++#endif
++}
++
++// Every data member of GPU2D (all public). A shadow GPU2D loaded from this reads like the live one did.
++#define T2D_SCALARS(X) X(Enabled) X(DispCnt) X(LayerEnable) X(OBJEnable) X(ForcedBlank) X(Win0Active) X(Win1Active) \
++    X(BGMosaicY) X(BGMosaicYMax) X(OBJMosaicY) X(BGMosaicLatch) X(OBJMosaicLatch) X(BGMosaicLine) X(OBJMosaicLine) \
++    X(BlendCnt) X(BlendAlpha) X(EVA) X(EVB) X(EVY)
++#define T2D_ARRAYS(X) X(DispCntLatch) X(BGCnt) X(BGXPos) X(BGYPos) X(BGXRef) X(BGYRef) X(BGXRefInternal) \
++    X(BGYRefInternal) X(BGXRefReload) X(BGYRefReload) X(BGRotA) X(BGRotB) X(BGRotC) X(BGRotD) X(Win0Coords) \
++    X(Win1Coords) X(WinCnt) X(BGMosaicSize) X(OBJMosaicSize)
++
++struct T2DRegs
++{
++#define T2D_DECL_S(n) decltype(GPU2D::n) n;
++#define T2D_DECL_A(n) std::remove_all_extents_t<decltype(GPU2D::n)> n[std::extent_v<decltype(GPU2D::n)>];
++    T2D_SCALARS(T2D_DECL_S)
++    T2D_ARRAYS(T2D_DECL_A)
++#undef T2D_DECL_S
++#undef T2D_DECL_A
++};
++
++void T2DSave(T2DRegs& r, const GPU2D& g)
++{
++#define T2D_CPY_S(n) r.n = g.n;
++#define T2D_CPY_A(n) memcpy(r.n, g.n, sizeof(r.n));
++    T2D_SCALARS(T2D_CPY_S)
++    T2D_ARRAYS(T2D_CPY_A)
++#undef T2D_CPY_S
++#undef T2D_CPY_A
++}
++
++void T2DLoad(GPU2D& g, const T2DRegs& r)
++{
++#define T2D_CPY_S(n) g.n = r.n;
++#define T2D_CPY_A(n) memcpy(g.n, r.n, sizeof(r.n));
++    T2D_SCALARS(T2D_CPY_S)
++    T2D_ARRAYS(T2D_CPY_A)
++#undef T2D_CPY_S
++#undef T2D_CPY_A
++}
++
++enum : u32
++{
++    T2D_Pal = 0, T2D_OAM, T2D_ABG, T2D_BBG, T2D_AOBJ, T2D_BOBJ, T2D_ABGExt, T2D_BBGExt, T2D_AOBJExt, T2D_BOBJExt,
++    T2D_TargetCount
++};
++
++// the worker's private copies, laid out as the GPU's arrays
++struct T2DMem
++{
++    alignas(64) u8 Palette[2*1024];
++    alignas(64) u8 OAM[2*1024];
++    alignas(64) u8 ABG[512*1024];
++    alignas(64) u8 BBG[128*1024];
++    alignas(64) u8 AOBJ[256*1024];
++    alignas(64) u8 BOBJ[128*1024];
++    alignas(64) u8 ABGExtPal[32*1024];
++    alignas(64) u8 BBGExtPal[32*1024];
++    alignas(64) u8 AOBJExtPal[8*1024];
++    alignas(64) u8 BOBJExtPal[8*1024];
++
++    u8* Base(u32 t)
++    {
++        switch (t)
++        {
++        case T2D_Pal: return Palette;
++        case T2D_OAM: return OAM;
++        case T2D_ABG: return ABG;
++        case T2D_BBG: return BBG;
++        case T2D_AOBJ: return AOBJ;
++        case T2D_BOBJ: return BOBJ;
++        case T2D_ABGExt: return ABGExtPal;
++        case T2D_BBGExt: return BBGExtPal;
++        case T2D_AOBJExt: return AOBJExtPal;
++        default: return BOBJExtPal;
++        }
++    }
++    static int Engine(u32 t)   // -1 = both halves (palette, OAM)
++    {
++        switch (t)
++        {
++        case T2D_ABG: case T2D_AOBJ: case T2D_ABGExt: case T2D_AOBJExt: return 0;
++        case T2D_BBG: case T2D_BOBJ: case T2D_BBGExt: case T2D_BOBJExt: return 1;
++        default: return -1;
++        }
++    }
++};
++
++struct T2DDelta { u32 Target, Off, Len, Pad; };   // 16 bytes, then Len bytes, the record padded to 16
++
++struct T2DCmd
++{
++    u8 Kind;              // 0 = DrawSprites, 1 = DrawScanline
++    u8 Back;              // the back buffer the line goes to
++    u8 DispLine;          // engine A display line: 0 none, 1 VRAM display, 2 display FIFO, 3 VRAM display unmapped
++    bool ScreenSwap;
++    bool ScreensEnabled;
++    bool Has3D;           // Line3DOff holds the 3D layer line
++    u16 Line;             // the frame buffer row (DrawScanline) / sprite line (DrawSprites)
++    u16 VCount;           // the line the content comes from (GPU::VCount)
++    u16 MasterBrightA, MasterBrightB;
++    u32 DeltaOff, DeltaEnd;
++    u32 Line3DOff, DispLineOff;
++    bool Skip;            // [CORE-35 SWBOOT-1] DrawScanline: apply the deltas, draw no picture (SetSoft2DSkipPictures)
++    T2DRegs Regs[2];
++};
++
++inline u32 T2DAlign16(u32 n) { return (n + 15) & ~15u; }
++
++struct T2DSeries
++{
++    std::vector<float> V;
++    // [CORE-35 SW12-C1] running numbers for the periodic line: every frame and the window since the last Brief()
++    double Sum = 0, Max = 0, WSum = 0, WMax = 0;
++    u64 N = 0, WN = 0;
++    void Add(double x)
++    {
++        if (V.size() < 400000) V.push_back((float)x);
++        Sum += x; N++; if (x > Max) Max = x;
++        WSum += x; WN++; if (x > WMax) WMax = x;
++    }
++    std::string Pct() const
++    {
++        if (V.empty()) return "n=0";
++        std::vector<float> s = V;
++        std::sort(s.begin(), s.end());
++        auto at = [&](double q) { return s[std::min(s.size() - 1, (size_t)(q * (s.size() - 1) + 0.5))]; };
++        double sum = 0; for (float x : s) sum += x;
++        char b[160];
++        snprintf(b, sizeof(b), "mean %.3f p50 %.3f p90 %.3f p99 %.3f max %.3f", sum / s.size(), at(0.5), at(0.9),
++                 at(0.99), s.back());
++        return b;
++    }
++    // [CORE-35 SW12-C1] O(1), no copy and no sort: the periodic line runs on the emulation thread. Pct() there cost
++    // 3.6 ms at minute 1 and grew to ~17 ms by minute 9 on the console (perf CSVs of 9/10 Nov: the frame every 3600
++    // frames); Pct() stays for the end line only. Starts a new window.
++    std::string Brief()
++    {
++        char b[160];
++        snprintf(b, sizeof(b), "mean %.3f max %.3f, last %llu mean %.3f max %.3f", N ? Sum / N : 0.0, Max,
++                 (unsigned long long)WN, WN ? WSum / WN : 0.0, WMax);
++        WSum = WMax = 0;
++        WN = 0;
++        return b;
++    }
++};
++
++int g_T2DDefault = INT_MIN;
++std::atomic<bool> g_T2DSkipPictures {false};   // [CORE-35 SWBOOT-1] SetSoft2DSkipPictures
++std::atomic<int> g_T2DActiveWorkers {0};   // worker threads of the live SoftRendererT2D (ActiveSoft2DWorkers)
++
++// one log line on stderr (the frontend decides where stderr goes; on the Switch it is the app's log file). v3.1: no
++// file of its own any more (the spike appended to a fixed SD path of the 2.x app).
++void T2DLogLine(const std::string& line)
++{
++    fprintf(stderr, "%s\n", line.c_str());
++    fflush(stderr);
++}
++
++// test only: MELONDS_SOFT2D_FAILTEST=<n> makes the creation of worker n fail as if the system had no thread left,
++// so the inline fallback below runs on purpose (desktop gate; never set by a product build)
++int T2DFailTestWorker()
++{
++    const char* e = getenv("MELONDS_SOFT2D_FAILTEST");
++    return (e && *e) ? atoi(e) : -1;
++}
++
++// test only: MELONDS_SOFT2D_SKIPTEST=<n> skips the pictures of the first n frames as SetSoft2DSkipPictures(true)
++// does (the desktop A/B gate of SWBOOT-1: the emulation state must not change; never set by a product build)
++u64 T2DSkipTestFrames()
++{
++    const char* e = getenv("MELONDS_SOFT2D_SKIPTEST");
++    return (e && *e) ? (u64)strtoull(e, nullptr, 10) : 0;
++}
++
++bool T2DLogOn()
++{
++#if defined(__SWITCH__)
++    return true;   // the app's stderr is app20.log
++#else
++    const char* e = getenv("MELONDS_SOFT2D_LOG");
++    return e && *e && strcmp(e, "0") != 0;
++#endif
++}
++
++}   // namespace
++
++struct SoftRendererT2D::Impl
++{
++    SoftRendererT2D& R;
++    int Threads;              // 1, 2, or -1 (inline)
++    int NumWorkers;           // 0, 1, 2
++
++    std::unique_ptr<T2DMem> Mem;
++    std::unique_ptr<GPU2D> Shadow[2];
++    std::unique_ptr<SoftRenderer2D> R2D[2];
++    alignas(64) u32 ZeroLine[256] {};
++
++    static constexpr u32 kRing = 1024;
++    static constexpr u32 kArena = 8u << 20;
++    static constexpr u32 kMaxCmdBytes = sizeof(T2DMem) + 64 * 1024;   // every target once + headers + lines
++    std::unique_ptr<T2DCmd[]> Ring;
++    std::unique_ptr<u8[]> Arena;
++    u32 ArenaPos = 0;
++
++    alignas(64) std::atomic<u32> Head {0};
++    struct alignas(64) Worker
++    {
++        std::atomic<u32> Tail {0};
++        std::atomic<bool> Sleeping {false};
++        std::atomic<u64> BusyNs {0};
++        std::atomic<u64> SpritesNs {0};   // of which DrawSprites records
++        std::thread T;
++    };
++    Worker W[2];
++    std::atomic<bool> StopFlag {false};
++    std::atomic<bool> EmuWaiting {false};
++    std::mutex Mtx;
++    std::condition_variable WorkCv, DoneCv;
++
++    // emulation thread
++    bool InlineFrame = false;   // display capture seen in this frame: draw inline until the frame ends
++    bool FullPalOAM = true;
++    u64 FrameWaitNs = 0;
++    u32 FrameCmds = 0, FrameInline = 0;
++    u64 FrameDelta = 0;
++    u64 Frames = 0, InlineTotal = 0;
++    u64 SkipTestFrames = T2DSkipTestFrames();
++    u64 SkippedTotal = 0;   // DrawScanline records drawn without a picture (SWBOOT-1)
++    SoftRendererT2D::FrameStats Last {};
++    T2DSeries StatWorker[2], StatWait, StatDeltaKB, StatSprites;
++    bool Log = false;
++
++    Impl(SoftRendererT2D& r, int threads) : R(r), Threads(threads)
++    {
++        NumWorkers = threads > 0 ? std::min(threads, 2) : 0;
++        Mem = std::make_unique<T2DMem>();
++        memset(Mem.get(), 0, sizeof(T2DMem));
++        Ring = std::make_unique<T2DCmd[]>(kRing);
++        Arena = std::make_unique<u8[]>(kArena);
++        for (int e = 0; e < 2; e++)
++        {
++            Shadow[e] = std::make_unique<GPU2D>((u32)e, R.GPU);
++            R2D[e] = std::make_unique<SoftRenderer2D>(*Shadow[e], R);
++            SoftRenderer2DMem m;
++            m.Palette = Mem->Palette;
++            m.OAM = Mem->OAM;
++            m.BGVRAM = e ? Mem->BBG : Mem->ABG;
++            m.BGVRAMMask = e ? 0x1FFFF : 0x7FFFF;     // as GPU2D::GetBGVRAM
++            m.OBJVRAM = e ? Mem->BOBJ : Mem->AOBJ;
++            m.OBJVRAMMask = e ? 0x1FFFF : 0x3FFFF;    // as GPU2D::GetOBJVRAM
++            m.BGExtPal = e ? Mem->BBGExtPal : Mem->ABGExtPal;
++            m.OBJExtPal = e ? Mem->BOBJExtPal : Mem->AOBJExtPal;
++            R2D[e]->Redirect(m, false);
++        }
++        Log = T2DLogOn();
++        const int want = NumWorkers;
++        const int failAt = T2DFailTestWorker();
++        try
++        {
++            for (int w = 0; w < want; w++)
++            {
++                if (w == failAt)
++                    throw std::system_error(std::make_error_code(std::errc::resource_unavailable_try_again),
++                                            "MELONDS_SOFT2D_FAILTEST");
++                W[w].T = std::thread([this, w] { WorkerMain(w); });
++            }
++        }
++        catch (...)
++        {
++            // a thread could not be created (resource limit): stop the ones that run and draw inline instead
++            StopWorkers();
++            StopFlag.store(false, std::memory_order_seq_cst);
++            NumWorkers = 0;
++            T2DLogLine("[soft2d-mt] could not create " + std::to_string(want) + " worker thread(s): drawing inline");
++        }
++        g_T2DActiveWorkers.store(NumWorkers, std::memory_order_release);
++        if (Log)
++            T2DLogLine("[soft2d-mt] start: threads=" + std::to_string(Threads) + " workers=" +
++                       std::to_string(NumWorkers) + " (SW-1200 threaded soft 2D)");
++    }
++
++    void StopWorkers()
++    {
++        StopFlag.store(true, std::memory_order_seq_cst);
++        {
++            std::lock_guard<std::mutex> lk(Mtx);
++            WorkCv.notify_all();
++        }
++        for (int w = 0; w < 2; w++)
++            if (W[w].T.joinable()) W[w].T.join();
++    }
++
++    ~Impl()
++    {
++        StopWorkers();
++        g_T2DActiveWorkers.store(0, std::memory_order_release);
++        if (Log)
++            T2DLogLine(Summary() + " (end)");
++    }
++
++    std::string Summary() const
++    {
++        std::string s = "[soft2d-mt] threads=" + std::to_string(Threads) + " frames=" + std::to_string(Frames) +
++                        " inline_cmds=" + std::to_string(InlineTotal);
++        for (int w = 0; w < NumWorkers; w++)
++            s += " | worker" + std::to_string(w) + " ms/frame " + StatWorker[w].Pct();
++        if (NumWorkers > 0) s += " | sprites ms/frame (all workers) " + StatSprites.Pct();
++        s += " | emu wait ms/frame " + StatWait.Pct();
++        s += " | recorded KB/frame " + StatDeltaKB.Pct();
++        if (SkippedTotal) s += " | skipped picture lines " + std::to_string(SkippedTotal);
++        return s;
++    }
++
++    // [CORE-35 SW12-C1] the line every 3600 frames: running mean/max (O(1)), percentiles only in the end line
++    std::string PeriodicSummary()
++    {
++        std::string s = "[soft2d-mt] threads=" + std::to_string(Threads) + " frames=" + std::to_string(Frames) +
++                        " inline_cmds=" + std::to_string(InlineTotal);
++        for (int w = 0; w < NumWorkers; w++)
++            s += " | worker" + std::to_string(w) + " ms/frame " + StatWorker[w].Brief();
++        if (NumWorkers > 0) s += " | sprites ms/frame (all workers) " + StatSprites.Brief();
++        s += " | emu wait ms/frame " + StatWait.Brief();
++        s += " | recorded KB/frame " + StatDeltaKB.Brief();
++        if (SkippedTotal) s += " | skipped picture lines " + std::to_string(SkippedTotal);
++        return s;
++    }
++
++    // [CORE-35 SWBOOT-1] skip this DrawScanline's picture: the frontend asked (boot fast-forward) or the test window
++    bool SkipNow() const
++    {
++        return g_T2DSkipPictures.load(std::memory_order_relaxed) || Frames < SkipTestFrames;
++    }
++
++    // ---------------------------------------------------------------- worker side
++
++    void SetupWorkerThread(int w)
++    {
++#if defined(__APPLE__)
++        // the emulation thread runs USER_INTERACTIVE (app20, ruling 55): keep the workers on the performance cores too
++        pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
++#elif defined(__SWITCH__)
++        // the emulation thread is the main thread on core 0; core 3 belongs to the system
++        const int core = 1 + w;
++        const Result rcMask = svcSetThreadCoreMask(CUR_THREAD_HANDLE, core, 1u << core);
++        const Result rcPrio = svcSetThreadPriority(CUR_THREAD_HANDLE, 0x2C);
++        svcSleepThread(0);   // let the scheduler move the thread before it reports where it runs
++        if (Log)
++            T2DLogLine("[soft2d-mt] worker" + std::to_string(w) + ": core mask rc=" + std::to_string(rcMask) +
++                       " priority rc=" + std::to_string(rcPrio) + " running on core " +
++                       std::to_string(svcGetCurrentProcessorNumber()) + " (wanted " + std::to_string(core) + ")");
++#else
++        (void)w;
++#endif
++    }
++
++    u32 WaitWork(Worker& me, u32 t)
++    {
++        T2DClock::time_point t0 = T2DClock::now();
++        for (u32 i = 1;; i++)
++        {
++            const u32 h = Head.load(std::memory_order_acquire);
++            if (h != t || StopFlag.load(std::memory_order_relaxed))
++                return h;
++            if ((i & 63) == 0)
++            {
++                if (T2DClock::now() - t0 > std::chrono::microseconds(300))
++                {
++                    std::unique_lock<std::mutex> lk(Mtx);
++                    me.Sleeping.store(true, std::memory_order_seq_cst);
++                    WorkCv.wait(lk, [&] {
++                        return Head.load(std::memory_order_seq_cst) != t || StopFlag.load(std::memory_order_seq_cst);
++                    });
++                    me.Sleeping.store(false, std::memory_order_relaxed);
++                    t0 = T2DClock::now();
++                    continue;
++                }
++                std::this_thread::yield();
++            }
++            else
++                T2DRelax();
++        }
++    }
++
++    void WorkerMain(int w)
++    {
++        SetupWorkerThread(w);
++        Worker& me = W[w];
++        const int eng = (NumWorkers == 2) ? w : -1;
++        u32 t = me.Tail.load(std::memory_order_relaxed);
++        for (;;)
++        {
++            const u32 h = WaitWork(me, t);
++            if (h == t)
++            {
++                if (StopFlag.load(std::memory_order_seq_cst)) break;
++                continue;
++            }
++            while (t != h)
++            {
++                const T2DClock::time_point c0 = T2DClock::now();
++                const T2DCmd& c = Ring[t % kRing];
++                Exec(c, eng);
++                const u64 ns = T2DNs(T2DClock::now() - c0);
++                me.BusyNs.fetch_add(ns, std::memory_order_relaxed);
++                if (c.Kind == 0) me.SpritesNs.fetch_add(ns, std::memory_order_relaxed);
++                ++t;
++                me.Tail.store(t, std::memory_order_seq_cst);
++                if (EmuWaiting.load(std::memory_order_seq_cst))
++                {
++                    std::lock_guard<std::mutex> lk(Mtx);
++                    DoneCv.notify_all();
++                }
++            }
++        }
++    }
++
++    void ApplyDeltas(const T2DCmd& c, int eng)
++    {
++        const u8* p = Arena.get() + c.DeltaOff;
++        const u8* end = Arena.get() + c.DeltaEnd;
++        while (p < end)
++        {
++            T2DDelta d;
++            memcpy(&d, p, sizeof(d));
++            const u8* data = p + sizeof(d);
++            const int te = T2DMem::Engine(d.Target);
++            if (te < 0 && eng >= 0)
++            {
++                // palette / OAM: engine A owns 0x000-0x3FF, engine B 0x400-0x7FF
++                const u32 lo = eng ? 0x400 : 0, hi = lo + 0x400;
++                const u32 a = std::max(d.Off, lo), b = std::min(d.Off + d.Len, hi);
++                if (a < b) memcpy(Mem->Base(d.Target) + a, data + (a - d.Off), b - a);
++            }
++            else if (eng < 0 || te == eng)
++                memcpy(Mem->Base(d.Target) + d.Off, data, d.Len);
++            p += sizeof(d) + T2DAlign16(d.Len);
++        }
++    }
++
++    // SoftRenderer::DrawScanlineA from the recorded state
++    void ScanlineA(const T2DCmd& c, u32* dst)
++    {
++        const u32 dispcnt = c.Regs[0].DispCnt;
++        switch ((dispcnt >> 16) & 0x3)
++        {
++        case 0:
++            for (int i = 0; i < 256; i++) dst[i] = 0x3F3F3F;
++            return;
++        case 1:
++            for (int i = 0; i < 256; i += 2) *(u64*)&dst[i] = *(u64*)&R.Output2D[0][i];
++            break;
++        case 2:
++            if (c.DispLine == 1)
++            {
++                const u16* vram = (const u16*)(Arena.get() + c.DispLineOff);
++                for (int i = 0; i < 256; i++)
++                {
++                    u16 color = vram[i];
++                    u8 r = (color & 0x001F) << 1;
++                    u8 g = (color & 0x03E0) >> 4;
++                    u8 b = (color & 0x7C00) >> 9;
++                    dst[i] = r | (g << 8) | (b << 16);
++                }
++            }
++            else
++            {
++                for (int i = 0; i < 256; i++) dst[i] = 0;
++            }
++            break;
++        case 3:
++            {
++                const u16* fifo = (const u16*)(Arena.get() + c.DispLineOff);
++                for (int i = 0; i < 256; i++)
++                {
++                    u16 color = fifo[i];
++                    u8 r = (color & 0x001F) << 1;
++                    u8 g = (color & 0x03E0) >> 4;
++                    u8 b = (color & 0x7C00) >> 9;
++                    dst[i] = r | (g << 8) | (b << 16);
++                }
++            }
++            break;
++        }
++        R.ApplyMasterBrightness(c.MasterBrightA, dst);
++    }
++
++    // SoftRenderer::DrawScanlineB from the recorded state
++    void ScanlineB(const T2DCmd& c, u32* dst)
++    {
++        const u32 dispcnt = c.Regs[1].DispCnt;
++        switch ((dispcnt >> 16) & 0x1)
++        {
++        case 0:
++            for (int i = 0; i < 256; i++) dst[i] = 0xFF3F3F3F;
++            return;
++        case 1:
++            for (int i = 0; i < 256; i += 2) *(u64*)&dst[i] = *(u64*)&R.Output2D[1][i];
++            break;
++        }
++        R.ApplyMasterBrightness(c.MasterBrightB, dst);
++    }
++
++    // SoftRenderer::DrawScanline for one engine's screen
++    void ExecScanline(const T2DCmd& c, int e)
++    {
++        const u32 off = 256 * c.Line;
++        const int screen = ((e == 0) == c.ScreenSwap) ? 0 : 1;
++        u32* dst = &R.Framebuffer[c.Back][screen][off];
++        if (c.VCount < 192)
++        {
++            T2DLoad(*Shadow[e], c.Regs[e]);
++            if (e == 0) R.Output3D = c.Has3D ? (u32*)(Arena.get() + c.Line3DOff) : ZeroLine;
++            R2D[e]->DrawScanline(c.VCount);
++            if (e == 0) ScanlineA(c, dst); else ScanlineB(c, dst);
++        }
++        else
++        {
++            for (int i = 0; i < 256; i++) dst[i] = 0x3F3F3F;
++        }
++        if (c.ScreensEnabled)
++            R.ExpandColor(dst);
++        else
++            for (int i = 0; i < 256; i++) dst[i] = 0xFF000000;
++    }
++
++    void Exec(const T2DCmd& c, int eng)   // eng: 0, 1, or -1 = both (in the stock order: A, then B)
++    {
++        ApplyDeltas(c, eng);
++        const int e0 = eng < 0 ? 0 : eng, e1 = eng < 0 ? 1 : eng;
++        for (int e = e0; e <= e1; e++)
++        {
++            if (c.Kind == 0)
++            {
++                T2DLoad(*Shadow[e], c.Regs[e]);
++                R2D[e]->DrawSprites(c.Line);
++            }
++            else if (!c.Skip)
++                ExecScanline(c, e);
++        }
++    }
++
++    // ---------------------------------------------------------------- emulation thread side
++
++    bool AllDone(u32 h) const
++    {
++        for (int w = 0; w < NumWorkers; w++)
++            if (W[w].Tail.load(std::memory_order_seq_cst) != h) return false;
++        return true;
++    }
++
++    u32 MinTailDistance() const
++    {
++        const u32 h = Head.load(std::memory_order_relaxed);
++        u32 d = 0;
++        for (int w = 0; w < NumWorkers; w++)
++            d = std::max(d, h - W[w].Tail.load(std::memory_order_acquire));
++        return d;
++    }
++
++    void Drain()
++    {
++        if (NumWorkers == 0) return;
++        const u32 h = Head.load(std::memory_order_relaxed);
++        if (AllDone(h)) return;
++        const T2DClock::time_point t0 = T2DClock::now();
++        for (u32 i = 1;; i++)
++        {
++            if (AllDone(h)) break;
++            if ((i & 63) == 0)
++            {
++                if (T2DClock::now() - t0 > std::chrono::milliseconds(5))
++                {
++                    std::unique_lock<std::mutex> lk(Mtx);
++                    EmuWaiting.store(true, std::memory_order_seq_cst);
++                    DoneCv.wait(lk, [&] { return AllDone(h); });
++                    EmuWaiting.store(false, std::memory_order_relaxed);
++                    break;
++                }
++                std::this_thread::yield();
++            }
++            else
++                T2DRelax();
++        }
++        FrameWaitNs += T2DNs(T2DClock::now() - t0);
++    }
++
++    void Publish()
++    {
++        Head.store(Head.load(std::memory_order_relaxed) + 1, std::memory_order_seq_cst);
++        bool sleeping = false;
++        for (int w = 0; w < NumWorkers; w++)
++            sleeping |= W[w].Sleeping.load(std::memory_order_seq_cst);
++        if (sleeping)
++        {
++            std::lock_guard<std::mutex> lk(Mtx);
++            WorkCv.notify_all();
++        }
++    }
++
++    T2DCmd& Begin(u8 kind, u32 line)
++    {
++        if (NumWorkers > 0 && MinTailDistance() >= kRing - 1)
++            Drain();
++        if (ArenaPos + kMaxCmdBytes > kArena)
++        {
++            Drain();
++            ArenaPos = 0;
++        }
++        T2DCmd& c = Ring[Head.load(std::memory_order_relaxed) % kRing];
++        c.Kind = kind;
++        c.Back = 0;
++        c.DispLine = 0;
++        c.ScreenSwap = false;
++        c.ScreensEnabled = false;
++        c.Has3D = false;
++        c.Line = (u16)line;
++        c.VCount = 0;
++        c.MasterBrightA = c.MasterBrightB = 0;
++        c.DeltaOff = c.DeltaEnd = ArenaPos;
++        c.Line3DOff = c.DispLineOff = 0;
++        c.Skip = false;
++        return c;
++    }
++
++    u8* Alloc(u32 n)
++    {
++        u8* p = Arena.get() + ArenaPos;
++        ArenaPos += T2DAlign16(n);
++        return p;
++    }
++
++    void AddDelta(T2DCmd& c, u32 target, u32 off, u32 len, const void* src)
++    {
++        T2DDelta d {target, off, len, 0};
++        u8* p = Alloc(sizeof(d) + len);
++        memcpy(p, &d, sizeof(d));
++        memcpy(p + sizeof(d), src, len);
++        c.DeltaEnd = ArenaPos;
++        FrameDelta += len;
++    }
++
++    // the blocks the flattening just refreshed (exactly CopyLinearVRAM's set), coalesced into runs
++    template <u32 Size>
++    void LogFlat(T2DCmd& c, u32 target, const u8* flat, NonStupidBitField<Size>& dirty)
++    {
++        auto it = dirty.Begin();
++        while (it != dirty.End())
++        {
++            const u32 start = *it;
++            u32 end = start + 1;
++            it++;
++            while (it != dirty.End() && *it == end)
++            {
++                end++;
++                it++;
++            }
++            AddDelta(c, target, start * VRAMDirtyGranularity, (end - start) * VRAMDirtyGranularity,
++                     flat + start * VRAMDirtyGranularity);
++        }
++    }
++
++    // SoftRenderer2D::DrawScanline's flattening (same condition, same calls), logged
++    void FlattenScanline(T2DCmd& c, GPU2D& g2)
++    {
++        if (!g2.Enabled || g2.ForcedBlank) return;
++        melonDS::GPU& g = R.GPU;
++        if (g2.Num == 0)
++        {
++            auto bgDirty = g.VRAMDirty_ABG.DeriveState(g.VRAMMap_ABG, g);
++            g.MakeVRAMFlat_ABGCoherent(bgDirty);
++            LogFlat(c, T2D_ABG, g.VRAMFlat_ABG, bgDirty);
++            auto bgExtPalDirty = g.VRAMDirty_ABGExtPal.DeriveState(g.VRAMMap_ABGExtPal, g);
++            g.MakeVRAMFlat_ABGExtPalCoherent(bgExtPalDirty);
++            LogFlat(c, T2D_ABGExt, g.VRAMFlat_ABGExtPal, bgExtPalDirty);
++            auto objExtPalDirty = g.VRAMDirty_AOBJExtPal.DeriveState(&g.VRAMMap_AOBJExtPal, g);
++            g.MakeVRAMFlat_AOBJExtPalCoherent(objExtPalDirty);
++            LogFlat(c, T2D_AOBJExt, g.VRAMFlat_AOBJExtPal, objExtPalDirty);
++        }
++        else
++        {
++            auto bgDirty = g.VRAMDirty_BBG.DeriveState(g.VRAMMap_BBG, g);
++            g.MakeVRAMFlat_BBGCoherent(bgDirty);
++            LogFlat(c, T2D_BBG, g.VRAMFlat_BBG, bgDirty);
++            auto bgExtPalDirty = g.VRAMDirty_BBGExtPal.DeriveState(g.VRAMMap_BBGExtPal, g);
++            g.MakeVRAMFlat_BBGExtPalCoherent(bgExtPalDirty);
++            LogFlat(c, T2D_BBGExt, g.VRAMFlat_BBGExtPal, bgExtPalDirty);
++            auto objExtPalDirty = g.VRAMDirty_BOBJExtPal.DeriveState(&g.VRAMMap_BOBJExtPal, g);
++            g.MakeVRAMFlat_BOBJExtPalCoherent(objExtPalDirty);
++            LogFlat(c, T2D_BOBJExt, g.VRAMFlat_BOBJExtPal, objExtPalDirty);
++        }
++    }
++
++    // SoftRenderer2D::DrawSprites's flattening, logged
++    void FlattenSprites(T2DCmd& c, GPU2D& g2)
++    {
++        if (!g2.Enabled) return;
++        melonDS::GPU& g = R.GPU;
++        if (g2.Num == 0)
++        {
++            auto objDirty = g.VRAMDirty_AOBJ.DeriveState(g.VRAMMap_AOBJ, g);
++            g.MakeVRAMFlat_AOBJCoherent(objDirty);
++            LogFlat(c, T2D_AOBJ, g.VRAMFlat_AOBJ, objDirty);
++        }
++        else
++        {
++            auto objDirty = g.VRAMDirty_BOBJ.DeriveState(g.VRAMMap_BOBJ, g);
++            g.MakeVRAMFlat_BOBJCoherent(objDirty);
++            LogFlat(c, T2D_BOBJ, g.VRAMFlat_BOBJ, objDirty);
++        }
++    }
++
++    void LogPalOAM(T2DCmd& c)
++    {
++        melonDS::GPU& g = R.GPU;
++        if (FullPalOAM || g.PaletteDirty)
++        {
++            AddDelta(c, T2D_Pal, 0, sizeof(g.Palette), g.Palette);
++            g.PaletteDirty = 0;   // renderer-side bookkeeping only (GLRenderer's; not in savestates)
++        }
++        if (FullPalOAM || g.OAMDirty)
++        {
++            AddDelta(c, T2D_OAM, 0, sizeof(g.OAM), g.OAM);
++            g.OAMDirty = 0;
++        }
++        FullPalOAM = false;
++    }
++
++    // the window X state GPU2D::CalculateWindowMask leaves behind for a drawn line: it runs x = 0..255 and every
++    // x1/x2 (u8) is hit, so bit 1 ends set exactly when x1 > x2 (at x1 == x2 the clear wins)
++    static void WindowCarry(GPU2D& g2)
++    {
++        if (!g2.Enabled || g2.ForcedBlank || !(g2.DispCnt & 0xE000)) return;
++        if (g2.DispCnt & (1<<14))
++        {
++            if (g2.Win1Coords[0] > g2.Win1Coords[1]) g2.Win1Active |= 0x2;
++            else                                     g2.Win1Active &= ~0x2;
++        }
++        if (g2.DispCnt & (1<<13))
++        {
++            if (g2.Win0Coords[0] > g2.Win0Coords[1]) g2.Win0Active |= 0x2;
++            else                                     g2.Win0Active &= ~0x2;
++        }
++    }
++
++    void End(T2DCmd& c, bool forceInline)
++    {
++        FrameCmds++;
++        if (NumWorkers == 0 || forceInline || InlineFrame)
++        {
++            Drain();
++            Exec(c, -1);
++            if (NumWorkers > 0) FrameInline++;
++            return;
++        }
++        Publish();
++    }
++
++    void EndFrame()
++    {
++        // the workers are idle (Drain): their busy counters hold this frame
++        Last.WorkerMs[0] = Last.WorkerMs[1] = 0;
++        Last.SpritesMs = 0;
++        for (int w = 0; w < NumWorkers; w++)
++        {
++            Last.WorkerMs[w] = W[w].BusyNs.exchange(0, std::memory_order_relaxed) / 1e6;
++            Last.SpritesMs += W[w].SpritesNs.exchange(0, std::memory_order_relaxed) / 1e6;
++            StatWorker[w].Add(Last.WorkerMs[w]);
++        }
++        if (NumWorkers > 0) StatSprites.Add(Last.SpritesMs);
++        Last.WaitMs = FrameWaitNs / 1e6;
++        Last.Commands = FrameCmds;
++        Last.InlineCommands = FrameInline;
++        Last.DeltaBytes = (u32)FrameDelta;
++        StatWait.Add(Last.WaitMs);
++        StatDeltaKB.Add(FrameDelta / 1024.0);
++        InlineTotal += FrameInline;
++        FrameWaitNs = 0;
++        FrameCmds = FrameInline = 0;
++        FrameDelta = 0;
++        ArenaPos = 0;
++        InlineFrame = false;
++        Frames++;
++        if (Log && (Frames % 3600) == 0)
++            T2DLogLine(PeriodicSummary());
++    }
++};
++
++SoftRendererT2D::SoftRendererT2D(melonDS::NDS& nds, int threads)
++    : SoftRenderer(nds), I(std::make_unique<Impl>(*this, threads))
++{
++}
++
++SoftRendererT2D::~SoftRendererT2D()
++{
++    I.reset();   // joins the workers before the base class frees the frame buffers
++}
++
++int SoftRendererT2D::Threads() const { return I->Threads; }
++
++SoftRendererT2D::FrameStats SoftRendererT2D::LastFrameStats() const { return I->Last; }
++
++std::string SoftRendererT2D::Summary() const { return I->Summary(); }
++
++void SoftRendererT2D::Reset()
++{
++    I->Drain();
++    SoftRenderer::Reset();
++    I->R2D[0]->Reset();
++    I->R2D[1]->Reset();
++    I->ArenaPos = 0;
++    I->InlineFrame = false;
++    I->FullPalOAM = true;
++}
++
++void SoftRendererT2D::Stop()
++{
++    I->Drain();
++    SoftRenderer::Stop();
++}
++
++void SoftRendererT2D::PreSavestate()
++{
++    I->Drain();
++    SoftRenderer::PreSavestate();
++}
++
++void SoftRendererT2D::PostSavestate()
++{
++    SoftRenderer::PostSavestate();
++    I->FullPalOAM = true;
++}
++
++void SoftRendererT2D::DrawSprites(u32 line)
++{
++    Impl& M = *I;
++    T2DCmd& c = M.Begin(0, line);
++    M.FlattenSprites(c, GPU.GPU2D_A);
++    M.FlattenSprites(c, GPU.GPU2D_B);
++    M.LogPalOAM(c);
++    T2DSave(c.Regs[0], GPU.GPU2D_A);
++    T2DSave(c.Regs[1], GPU.GPU2D_B);
++    M.End(c, false);
++}
++
++void SoftRendererT2D::DrawScanline(u32 line)
++{
++    Impl& M = *I;
++    T2DCmd& c = M.Begin(1, line);
++    c.Back = (u8)BackBuffer;
++    c.ScreenSwap = GPU.ScreenSwap;
++    c.ScreensEnabled = GPU.ScreensEnabled;
++    c.VCount = GPU.VCount;
++    c.MasterBrightA = GPU.MasterBrightnessA;
++    c.MasterBrightB = GPU.MasterBrightnessB;
++
++    bool capture = false;
++    u32* line3d = nullptr;
++    if (c.VCount < 192)
++    {
++        // as the stock renderer: the 3D line first (waits for a threaded 3D renderer), then each engine's flattening
++        line3d = Rend3D->GetLine(c.VCount);
++        M.FlattenScanline(c, GPU.GPU2D_A);
++        M.FlattenScanline(c, GPU.GPU2D_B);
++        capture = GPU.CaptureEnable;
++    }
++    M.LogPalOAM(c);   // the last delta: the lines below follow the delta range
++    T2DSave(c.Regs[0], GPU.GPU2D_A);
++    T2DSave(c.Regs[1], GPU.GPU2D_B);
++
++    if (c.VCount < 192)
++    {
++        const GPU2D& a = GPU.GPU2D_A;
++        if ((a.Enabled && !a.ForcedBlank && (a.DispCnt & 0x8) && (a.LayerEnable & 0x1)) ||
++            (capture && (GPU.CaptureCnt & (1<<24))))
++        {
++            u8* p = M.Alloc(256 * 4);
++            memcpy(p, line3d, 256 * 4);
++            c.Has3D = true;
++            c.Line3DOff = (u32)(p - M.Arena.get());
++        }
++        switch ((a.DispCnt >> 16) & 0x3)
++        {
++        case 2:
++            {
++                const u32 vrambank = (a.DispCnt >> 18) & 0x3;
++                if (GPU.VRAMMap_LCDC & (1<<vrambank))
++                {
++                    u8* p = M.Alloc(256 * 2);
++                    memcpy(p, &((u16*)GPU.VRAM[vrambank])[c.VCount * 256], 256 * 2);
++                    c.DispLineOff = (u32)(p - M.Arena.get());
++                    c.DispLine = 1;
++                }
++                else
++                    c.DispLine = 3;
++            }
++            break;
++        case 3:
++            {
++                u8* p = M.Alloc(256 * 2);
++                memcpy(p, GPU.DispFIFOBuffer, 256 * 2);
++                c.DispLineOff = (u32)(p - M.Arena.get());
++                c.DispLine = 2;
++            }
++            break;
++        }
++        // the live registers get the window state the stock renderer's draw leaves (the record keeps the old one)
++        Impl::WindowCarry(GPU.GPU2D_A);
++        Impl::WindowCarry(GPU.GPU2D_B);
++    }
++
++    if (capture) M.InlineFrame = true;
++    // [CORE-35 SWBOOT-1] only the picture is skipped: the deltas, the window carry above and display capture (drawn
++    // inline from its own line, its sprite line drawn as always) are untouched, so the emulation state is the same
++    if (!capture && !M.InlineFrame && M.SkipNow())
++    {
++        c.Skip = true;
++        M.SkippedTotal++;
++    }
++    M.End(c, capture);
++    // display capture writes emulated VRAM: inline, at the stock renderer's moment, from this line's output
++    if (capture && c.VCount < 192)
++        DoCapture(c.VCount);
++}
++
++void SoftRendererT2D::SwapBuffers()
++{
++    I->Drain();
++    I->EndFrame();
++    Renderer::SwapBuffers();
++}
++
++std::unique_ptr<Renderer> MakeDefaultSoftRenderer(melonDS::NDS& nds)
++{
++    const int t = DefaultSoft2DThreads();
++    if (t == 0)
++    {
++        if (T2DLogOn())
++            T2DLogLine("[soft2d-mt] start: threads=0 (stock SoftRenderer)");
++        return std::make_unique<SoftRenderer>(nds);
++    }
++    return std::make_unique<SoftRendererT2D>(nds, t);
++}
++
++// the default thread count: a frontend's SetDefaultSoft2DThreads() wins; else MELONDS_SOFT2D_THREADS (0, 1, 2 or
++// "inline", read once); else the platform default: 2 on the Switch (owner's choice after the console run of 5 Nov
++// 2026: one worker per engine), 0 elsewhere (the stock path; macOS pacing made the threaded p90 worse, KI-1). The
++// Switch app decides per session (host/switch) and passes it in; NRO name tokens are the app's, not the core's.
++int DefaultSoft2DThreads()
++{
++    if (g_T2DDefault != INT_MIN) return g_T2DDefault;
++    int v = 0;
++#if defined(MELONDS_SOFT2D_THREADS_DEFAULT)
++    v = MELONDS_SOFT2D_THREADS_DEFAULT;
++#elif defined(__SWITCH__)
++    v = 2;
++#endif
++    if (const char* e = getenv("MELONDS_SOFT2D_THREADS"))
++    {
++        if (!strcmp(e, "inline")) v = -1;
++        else if (*e) v = atoi(e);
++    }
++    if (v < -1 || v > 2) v = (v > 2) ? 2 : 0;
++    g_T2DDefault = v;
++    return v;
++}
++
++void SetDefaultSoft2DThreads(int threads)
++{
++    g_T2DDefault = (threads < -1 || threads > 2) ? 0 : threads;
++}
++
++int ActiveSoft2DWorkers()
++{
++    return g_T2DActiveWorkers.load(std::memory_order_acquire);
++}
++
++void SetSoft2DSkipPictures(bool skip)
++{
++    g_T2DSkipPictures.store(skip, std::memory_order_relaxed);
++}
++
++bool Soft2DSkipPictures()
++{
++    return g_T2DSkipPictures.load(std::memory_order_relaxed);
++}
++
++}
+diff --git a/src/GPU_Soft.h b/src/GPU_Soft.h
+index d6396af..5a1d77d 100644
+--- a/src/GPU_Soft.h
++++ b/src/GPU_Soft.h
+@@ -23,6 +23,9 @@
+ #include "GPU2D_Soft.h"
+ #include "GPU3D_Soft.h"
+ 
++#include <memory>
++#include <string>
++
+ namespace melonDS
+ {
+ 
+@@ -51,7 +54,7 @@ public:
+ 
+     bool GetFramebuffers(void** top, void** bottom) override;
+ 
+-private:
++protected:   // SW-1200: was private; SoftRendererT2D reuses the buffers and the colour helpers
+     friend class SoftRenderer2D;
+     friend class SoftRenderer3D;
+ 
+@@ -69,6 +72,71 @@ private:
+     void ExpandColor(u32* dst);
+ };
+ 
++// SW-1200 (blt2 patch 0005): the software renderer with its 2D work (sprites, BG layers, composition,
++// VRAM/FIFO display, master brightness, colour expansion) moved to worker threads. 3D is unchanged.
++//
++// The emulation thread keeps every side effect the stock renderer has on emulator state, at the same moment:
++// VRAM flattening with its dirty-bit bookkeeping, the window X state GPU2D::CalculateWindowMask leaves in
++// Win0Active/Win1Active, the 3D line fetch (and its wait on a threaded 3D renderer), display capture. At each
++// DrawScanline/DrawSprites call it records what that call reads -- the 2D registers of both engines, the
++// palette/OAM when written since the last record, the VRAM blocks the flattening just refreshed, the 3D line
++// and the VRAM/FIFO display line -- and a worker draws from those records into its private copies. The frame
++// is joined in SwapBuffers (GPU::FinishFrame): when RunFrame returns, the frame is complete, as with the stock
++// renderer, so frontends and frame hashes see the same frame at the same time. A line with display capture
++// enabled (it writes emulated VRAM) is drawn inline on the emulation thread after the workers drained.
++class SoftRendererT2D : public SoftRenderer
++{
++public:
++    // threads: 1 = one worker draws both engines, 2 = one worker per engine,
++    //          -1 = the record/replay path run inline on the emulation thread (test mode, no thread)
++    SoftRendererT2D(melonDS::NDS& nds, int threads);
++    ~SoftRendererT2D() override;
++
++    void Reset() override;
++    void Stop() override;
++    void PreSavestate() override;
++    void PostSavestate() override;
++
++    void DrawScanline(u32 line) override;
++    void DrawSprites(u32 line) override;
++    void SwapBuffers() override;
++
++    int Threads() const;
++    struct FrameStats
++    {
++        double WorkerMs[2];   // busy time of each worker for the last frame
++        double SpritesMs;     // of which DrawSprites records (all workers)
++        double WaitMs;        // time the emulation thread waited for the workers (frame join, full buffers)
++        u32 Commands;         // records of the last frame
++        u32 InlineCommands;   // of which drawn inline (display capture)
++        u32 DeltaBytes;       // palette/OAM/VRAM bytes recorded
++    };
++    FrameStats LastFrameStats() const;
++    // one-line summary over the frames so far (percentiles), for logs
++    std::string Summary() const;
++
++    struct Impl;
++private:
++    std::unique_ptr<Impl> I;
++};
++
++// SW-1200: the renderer GPU::SetRenderer makes when the frontend passes none: SoftRenderer, or SoftRendererT2D
++// when DefaultSoft2DThreads() != 0. A frontend's SetDefaultSoft2DThreads() wins (the Switch app sets it before
++// every console it builds); else MELONDS_SOFT2D_THREADS (environment: 0, 1, 2 or "inline"); else 2 on the
++// Switch and 0 elsewhere. The count only moves work between threads: the image and the emulation state are the
++// same frame by frame (docs/V31_SW1200.md gates).
++std::unique_ptr<Renderer> MakeDefaultSoftRenderer(melonDS::NDS& nds);
++int DefaultSoft2DThreads();
++void SetDefaultSoft2DThreads(int threads);
++// worker threads the live SoftRendererT2D runs (0 when none, inline, or a worker could not be created)
++int ActiveSoft2DWorkers();
++// [CORE-35 SWBOOT-1] while set, SoftRendererT2D draws no DrawScanline picture (the frame buffers keep what they
++// held) except for display capture lines; the recorded deltas, the sprite lines and every emulation side effect are
++// kept, so the emulation state is the same frame by frame. For frames nobody sees (the Switch boot fast-forward).
++// The stock SoftRenderer (0 threads) ignores it.
++void SetSoft2DSkipPictures(bool skip);
++bool Soft2DSkipPictures();
++
+ }
+ 
+ #endif // GPU_SOFT_H

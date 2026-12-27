@@ -1,0 +1,10 @@
+{
+ // [3.5 SONAN-35] the round-end screen with Son An switched off in Ayarlar: the players list and the room panel as before,
+ // nothing recorded (check_sonan.sh runs it with --sonan-sim: no "[sonan]" line at all)
+ "base": "match",
+ "settings": { "son_an": false },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 3.0, "countdown_s": 13.4,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ }
+}

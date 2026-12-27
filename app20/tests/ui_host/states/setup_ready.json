@@ -1,0 +1,10 @@
+{
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "ok", "path_display": "~/Oyunlar/DS/blt2_eu.nds"}
+  ],
+  "ready": true,
+  "note": ["Oyun dosyası hazır: blt2_eu.nds", "The game file ready: blt2_eu.nds"]
+ }
+}

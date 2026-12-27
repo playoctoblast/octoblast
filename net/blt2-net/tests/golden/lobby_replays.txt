@@ -1,0 +1,12 @@
+# B5-1 lobby lines (docs/v35/B5_PROTOCOL.md §B.4); REQ = app to server, RESP = server to app. Synthetic.
+REQ  {"ListReplays":{"page":0}}
+REQ  {"ListReplays":{"page":3}}
+REQ  {"GetReplay":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","offset":0}}
+REQ  {"GetReplay":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","offset":12288}}
+RESP {"ReplayList":{"items":[{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","created_unix":1795000000,"duration_ms":412345,"sets":24669,"players":[{"aid":0,"name":"Ali"},{"aid":1,"name":"Bea"}],"bytes":54321,"watch":"b12ecbfed8451c64","engine":"jit-a64"}],"page":0,"more":false,"total":1}}
+RESP {"ReplayList":{"items":[],"page":3,"more":false,"total":1}}
+RESP {"ReplayPart":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","offset":0,"total":54321,"sha256":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0","data":"424c543253525031207b"}}
+RESP {"Error":{"message":"Bu sunucuda tekrar kaydi yok.","code":"REPLAY_OFF"}}
+RESP {"Error":{"message":"Tekrar bulunamadi (silinmis olabilir).","code":"REPLAY_NOT_FOUND"}}
+RESP {"Error":{"message":"Sunucu mesgul; biraz sonra tekrar dene.","code":"REPLAY_BUSY"}}
+RESP {"Error":{"message":"Gecersiz tekrar istegi.","code":"REPLAY_BAD"}}

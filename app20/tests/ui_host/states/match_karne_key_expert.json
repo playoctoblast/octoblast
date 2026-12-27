@@ -1,0 +1,96 @@
+{
+ // [ANAHTAR-KARNE, ruling 206] the key card with the "Uzman hırsız" row: Mert (seat 1) led it with 2 thefts carried to the goal, Şule (seat 2) has 1; English
+
+ "base": "match",
+ "settings": {
+  "language": "en"
+ },
+ "match": {
+  "karne": {
+   "show": true,
+   "live": true,
+   "game": 1,
+   "rounds": 6,
+   "n_players": 4,
+   "key_mode": true,
+   "seat": [
+    {
+     "present": true,
+     "alive_frames": 5200,
+     "bombs_set": 31,
+     "throws": 0,
+     "deaths": 3,
+     "self_kills": 2,
+     "grave_kills": 0,
+     "items": 41,
+     "kills": 1,
+     "streak": 1,
+     "steps": 558,
+     "key_frames": 5420,
+     "goals": 1,
+     "key_steals": 0,
+     "dead_frames": 1500,
+     "kills_on": "0,0,0,1",
+     "key_expert": 0
+    },
+    {
+     "present": true,
+     "alive_frames": 7000,
+     "bombs_set": 55,
+     "throws": 4,
+     "deaths": 3,
+     "self_kills": 0,
+     "grave_kills": 1,
+     "items": 38,
+     "kills": 5,
+     "streak": 3,
+     "kick_kills": 2,
+     "combo_kills": 2,
+     "steps": 640,
+     "key_frames": 910,
+     "goals": 2,
+     "key_steals": 2,
+     "dead_frames": 2210,
+     "kills_on": "0,0,4,1",
+     "key_expert": 2
+    },
+    {
+     "present": true,
+     "alive_frames": 3000,
+     "bombs_set": 41,
+     "throws": 1,
+     "deaths": 6,
+     "self_kills": 1,
+     "grave_kills": 0,
+     "items": 22,
+     "kills": 4,
+     "streak": 2,
+     "steps": 904,
+     "key_frames": 2500,
+     "goals": 3,
+     "key_steals": 1,
+     "dead_frames": 4400,
+     "kills_on": "0,2,0,0",
+     "key_expert": 1
+    },
+    {
+     "present": true,
+     "alive_frames": 9000,
+     "bombs_set": 22,
+     "throws": 0,
+     "deaths": 0,
+     "self_kills": 0,
+     "grave_kills": 0,
+     "items": 27,
+     "kills": 0,
+     "steps": 120,
+     "key_frames": 0,
+     "goals": 0,
+     "key_steals": 0,
+     "dead_frames": 0,
+     "key_expert": 0
+    }
+   ]
+  }
+ }
+}

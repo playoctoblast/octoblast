@@ -1,0 +1,8 @@
+{
+ // [GEC-1] the refusal of an empty-seat join: no seat is left (the lobby's TAKE_NONE or the relay's NO_SEAT)
+ "base": "internet",
+ "platform": { "can_spectate": true, "can_take": true },
+ "problem": {
+  "title": ["Bu oyunda boş yer kalmadı.", "No free seat is left in this game."]
+ }
+}

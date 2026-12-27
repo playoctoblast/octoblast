@@ -1,0 +1,9 @@
+{
+ // [v3.1 B13] a server before 3.1 (or --bets off): no `bets` in the room state, so no note, no row, no counts
+ "base": "match",
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, null, null, null, { "alive": true, "dying": false }, { "alive": false, "dying": true }, null, null ] }
+ },
+ "toasts": []
+}

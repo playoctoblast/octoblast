@@ -1,0 +1,6 @@
+{
+ // task E: a room client: "Oyun diğerleri için sürer, karakterin yerinde durur."
+ "base": "match_menu",
+ "room": { "present": true, "i_am_host": false },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

@@ -1,0 +1,9 @@
+{
+ // [SEY-9] the lobby refused (SPECT_FULL): the room's 8 watch seats are taken (a red card: it is a refusal)
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "problem": {
+  "title": ["İzleyici yeri kalmadı.", "No watch seats left."],
+  "action": ["Bu odanın 8 izleyici yeri dolu.", "All 8 watch seats of this room are taken."]
+ }
+}

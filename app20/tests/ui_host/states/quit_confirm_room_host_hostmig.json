@@ -1,0 +1,6 @@
+{
+ // [v3 T2] ruling 69 F2: the host of a host-migration room of 3: "Oyun diğerleri için sürer, karakterin yerinde durur."
+ "base": "match_menu",
+ "room": { "present": true, "i_am_host": true, "hostmig": true, "host_leave_keeps_match": true },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

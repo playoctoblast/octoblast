@@ -1,0 +1,9 @@
+{
+ // [E-FREEBIOS-YAZI] Hakkında, the FreeBIOS text (voice chat built in)
+ "base": "advanced",
+ "voice": {"available": true},
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "freebios", "serial": 2 }
+ ]
+}

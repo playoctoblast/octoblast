@@ -1,0 +1,16 @@
+{
+ // [3.7 P-VIDEO1] the card of a video of marked moments: the clip card's buttons, the video's words (failed)
+ "base": "home",
+ "state": "replays",
+ "replay": {
+  "list": {
+   "keep_auto": 5,
+   "can_export": true,
+   "export": { "state": "failed", "title": "25 Eki 21:40 · Ayşe'nin odası · 5 an", "file_name": "20261025-214000_oda-secmeler.mp4", "error": "the encoder failed", "clip": true, "moments": true, "clip_share": 0, "clip_resume": true },
+   "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Ayşe'nin odası", "room_kind": "lan",
+      "players": [ "Ayşe", "Mert", "Zeynep", "Can" ], "duration_ms": 512000, "rounds": 5, "pinned": true }
+   ]
+  }
+ }
+}

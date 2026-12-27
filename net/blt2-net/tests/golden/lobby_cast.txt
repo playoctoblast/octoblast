@@ -1,0 +1,17 @@
+REQ {"CastHost":{"room_id":"ODA-001","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9","watch":"8c1e5502a0376bd40011223344556677889900aabbccddeeff00112233445566","on":true}}
+REQ {"CastHost":{"room_id":"ODA-001","slot":0,"player_token":"0a1b2c3d4e5f60718293a4b5c6d7e8f9","watch":"8c1e5502a0376bd40011223344556677889900aabbccddeeff00112233445566","on":false}}
+REQ {"CastOpen":{"room_name":"Cuma \"aksami\"","host_name":"Ali","players":["Ali","Veli","Ayşe"],"watch":"8c1e5502a0376bd40011223344556677889900aabbccddeeff00112233445566","engine":"jit-a64"}}
+REQ {"CastPoll":{"room_id":"ODA-012","cast_token":"ffeeddccbbaa99887766554433221100","players":["Ali","Veli"],"in_game":true,"match_n":3,"watch":"8c1e5502a0376bd40011223344556677889900aabbccddeeff00112233445566","engine":"interp"}}
+REQ {"CastPoll":{"room_id":"ODA-012","cast_token":"ffeeddccbbaa99887766554433221100","players":[],"in_game":false,"match_n":3}}
+REQ {"CastClose":{"room_id":"ODA-012","cast_token":"ffeeddccbbaa99887766554433221100"}}
+REQ "ListCasts"
+RESP {"CastState":{"room_id":"ODA-012","cast_token":"ffeeddccbbaa99887766554433221100","in_game":false,"watchers":0,"launch":null}}
+RESP {"CastState":{"room_id":"ODA-012","cast_token":"ffeeddccbbaa99887766554433221100","in_game":true,"watchers":3,"launch":{"ticket":"b2t1.00112233445566778899aabbccddeeff.0011223344556677889900aabbccddeeff00112233445566778899aabbccddeeff","relay_room":41}}}
+RESP {"CastList":{"rooms":[{"room_id":"ODA-012","room_name":"Cuma \"aksami\"","host_name":"Ali","players":["Ali","Veli","Ayşe"],"in_game":true,"watch":"8c1e5502a0376bd4","spectators":3,"spectators_max":8,"match_age_s":75}]}}
+RESP {"CastList":{"rooms":[]}}
+RESP {"RoomList":{"rooms":[],"cast_rooms":2}}
+RESP {"Error":{"message":"Bu sunucu yerel oda yayini almiyor.","code":"CAST_OFF"}}
+RESP {"Error":{"message":"Sunucuda yayin yeri yok.","code":"CAST_FULL"}}
+RESP {"Error":{"message":"Gecersiz yayin istegi.","code":"CAST_BAD"}}
+RESP {"Error":{"message":"Yayin bulunamadi.","code":"CAST_NOT_FOUND"}}
+RESP {"Error":{"message":"Yayini yalniz oda sahibi acar.","code":"CAST_NOT_HOST"}}

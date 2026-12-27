@@ -1,0 +1,12 @@
+{
+ // [v3 T2] ruling 69 F2 S6: the server stopped for a while (ROOM_MOVED); this device takes the room (attempt 2)
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [ { "is_me": false }, { "is_me": true, "ready": false } ],
+  "hostmig": true,
+  "start_enabled": false,
+  "rehome": { "active": true, "room_moved": true, "me": true, "successor": "Veli", "attempt": 2, "seconds": 24 }
+ }
+}

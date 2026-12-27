@@ -1,0 +1,9 @@
+{
+ "base": "setup",
+ "settings": {"language": "en"},
+ "setup": {
+  "files": [
+   {"state": "ok", "path_display": "~/Games/DS/blt2_eu.nds"}
+  ]
+ }
+}

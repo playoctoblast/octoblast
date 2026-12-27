@@ -1,0 +1,16 @@
+{
+ // [3.5 UI-KUCUK] the serving device's Tab menu in a running LAN room game: "Odadan çık" asks "Oda kapansın mı?" (the game line) first
+ "base": "match_menu",
+ "room": {
+  "mode": "lan",
+  "i_am_host": true,
+  "my_slot": 0,
+  "can_kick": true,
+  "leave_closes": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": true },
+   { "present": true, "slot": 1, "name": "Çağlar" },
+   { "present": true, "slot": 2, "name": "Mert" }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ // [3.7 Z-ANAHTAR] "Spiker": the player's own Claude key (invented)
+ "base": "settings",
+ "state": "own_key",
+ "own_key": {
+  "available": true,
+  "kept": true,
+  "tail": "Zq7W",
+  "busy": true,
+  "checking": true
+ }
+}

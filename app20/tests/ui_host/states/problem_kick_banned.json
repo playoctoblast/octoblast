@@ -1,0 +1,10 @@
+{
+ // [3.5 ODA-AT] ruling 254: the third kick from one room (KICK_BANNED), and every later join to that room
+ "base": "lan",
+ "problem": {
+  "code": "kick_banned",
+  "title": ["Bu odaya geri dönemezsin", "You cannot return to this room"],
+  "action": ["Bu odadan çıkarıldın ve geri dönemezsin. Başka bir oda seçebilir ya da kendi odanı kurabilirsin.", "You were removed from this room and cannot come back. You can pick another room or make your own."],
+  "detail": "Bu odadan cikarildin ve geri donemezsin."
+ }
+}

@@ -1,0 +1,4 @@
+RESP {"RoomList":{"rooms":[{"room_id":"ODA-001","room_name":"Cuma Aksami","host_name":"Ali","player_count":2,"max_players":8,"in_game":false,"net_proto":2,"mode":"dedicated"}],"latest":{"version":"3.6","build":2001,"download":"octoblast.example/indir"}}}
+RESP {"RoomList":{"rooms":[],"latest":{"version":"3.6","build":2001,"download":"İndir: örnek.org/sürüm"}}}
+RESP {"RoomList":{"rooms":[{"room_id":"ODA-002","room_name":"Cuma Aksami","host_name":"Ali","player_count":2,"max_players":8,"in_game":false,"net_proto":2,"mode":"dedicated"}],"latest":{"version":"3.5.1","build":1950}}}
+RESP {"RoomList":{"rooms":[{"room_id":"ODA-003","room_name":"Cuma Aksami","host_name":"Ali","player_count":2,"max_players":8,"in_game":false,"net_proto":2,"mode":"dedicated"}]}}

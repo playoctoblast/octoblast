@@ -1,0 +1,5 @@
+{
+ // [3.6 TURBO-AYAR] P1's pad page (the turbo row of TURBO-BOMBA is gone: no separate turbo key since ruling 292)
+ "base": "controls",
+ "controls": { "player": 0, "show_p1_pad": true }
+}

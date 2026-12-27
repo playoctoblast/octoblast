@@ -1,0 +1,15 @@
+{
+ // [3.5 UI-KUCUK] a member's Tab menu in a LAN room game served by another device: "Odadan çık" leaves at once
+ "base": "match_menu",
+ "room": {
+  "mode": "lan",
+  "i_am_host": false,
+  "my_slot": 1,
+  "leave_closes": false,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true },
+   { "present": true, "slot": 1, "name": "Çağlar", "is_me": true },
+   { "present": true, "slot": 2, "name": "Mert" }
+  ]
+ }
+}

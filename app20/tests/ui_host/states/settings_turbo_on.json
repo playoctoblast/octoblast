@@ -1,0 +1,5 @@
+{
+ // [3.6 TURBO-AYAR] Ayarlar with the player's "Turbo bomba" on (Kontroller panel; holding the bomb key repeats it where the room allows it)
+ "base": "settings",
+ "settings": { "bomb_turbo": true }
+}

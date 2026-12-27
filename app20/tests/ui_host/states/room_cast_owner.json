@@ -1,0 +1,7 @@
+{
+ // [3.7 P-LANCAST] the LAN room owner: the switch "İnternetten izlenebilsin" (off)
+ "base": "room",
+ "room": {
+  "cast_can": true
+ }
+}

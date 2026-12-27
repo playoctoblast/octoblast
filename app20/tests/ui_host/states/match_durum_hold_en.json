@@ -1,0 +1,10 @@
+{
+ // [3.6 DURUM-UYGULAMA] the held OK in English
+ "base": "match",
+ "settings": { "language": "en" },
+ "match": {
+  "ok_wait": { "active": true, "seconds": 9.0, "countdown_s": -1,
+               "mark": [ "waiting", "waiting", "pressed", "waiting", "waiting", "waiting", "none", "none" ] }
+ },
+ "durum": { "on": true, "host": true, "hold": true, "hold_left_s": 12.0, "hold_name": "Bomber5" }
+}

@@ -1,0 +1,74 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: measure code emission and software 3D in the opt-in rec8 profile
+
+diff --git a/src/ARMJIT.cpp b/src/ARMJIT.cpp
+--- a/src/ARMJIT.cpp
++++ b/src/ARMJIT.cpp
+@@ -46,8 +46,17 @@
+ #include "Platform.h"
+ #include "ARMJIT_x64/ARMJIT_Offsets.h"
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++#include <orbis/libkernel.h>
++#endif
++
+ namespace melonDS
+ {
++
++#ifdef BLT2_PS4_REC8_PROFILE
++u64 Ps4ProfileJitTicks = 0;
++u32 Ps4ProfileJitBlocks = 0;
++#endif
+ using Platform::Log;
+ using Platform::LogLevel;
+ 
+@@ -896,7 +905,14 @@
+         FloodFillSetFlags(instrs, i - 1, 0xF);
+ 
+         JitEnableWrite();
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 profileStart = sceKernelReadTsc();
++#endif
+         block->EntryPoint = JITCompiler.CompileBlock(cpu, thumb, instrs, i, hasMemoryInstr);
++#ifdef BLT2_PS4_REC8_PROFILE
++        Ps4ProfileJitTicks += sceKernelReadTsc() - profileStart;
++        ++Ps4ProfileJitBlocks;
++#endif
+         JitEnableExecute();
+ 
+         JIT_DEBUGPRINT("block start %p\n", block->EntryPoint);
+diff --git a/src/GPU3D_Soft.cpp b/src/GPU3D_Soft.cpp
+--- a/src/GPU3D_Soft.cpp
++++ b/src/GPU3D_Soft.cpp
+@@ -24,8 +24,16 @@
+ #include "NDS.h"
+ #include "GPU.h"
+ 
++#ifdef BLT2_PS4_REC8_PROFILE
++#include <orbis/libkernel.h>
++#endif
++
+ namespace melonDS
+ {
++
++#ifdef BLT2_PS4_REC8_PROFILE
++u64 Ps4ProfileRasterTicks = 0;
++#endif
+ 
+ void RenderThreadFunc();
+ 
+@@ -1760,8 +1768,14 @@
+     }
+     else if (!FrameIdentical)
+     {
++#ifdef BLT2_PS4_REC8_PROFILE
++        const u64 profileStart = sceKernelReadTsc();
++#endif
+         ClearBuffers();
+         RenderPolygons(false, &GPU3D.RenderPolygonRAM[0], GPU3D.RenderNumPolygons);
++#ifdef BLT2_PS4_REC8_PROFILE
++        Ps4ProfileRasterTicks += sceKernelReadTsc() - profileStart;
++#endif
+     }
+ }
+ 

@@ -1,0 +1,10 @@
+{
+ // [3.5 PS4-12] the PS4 copy of party_online_switch_on (PlayStation hints)
+ // [v3.1 SWPARTY] ruling 73 (V3_SWPARTY_PLAN C2): the Switch with the knob on ("swparty" NRO) and its 3.0 hosting (LAN and
+ // İnternet): "Odaya katıl / Oda kur", as the desktop
+ "base": "party",
+ "platform": { "preset": "ps4", "online_party": true },
+ "input": { "last_device": "pad" },
+ "party": { "count": 3, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 },
+                                    { "joined": true, "name": "Oyuncu 3", "device": "pad", "pad_number": 3 } ] }
+}

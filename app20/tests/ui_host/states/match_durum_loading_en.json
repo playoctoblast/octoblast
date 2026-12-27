@@ -1,0 +1,6 @@
+{
+ // [3.6 DURUM-UYGULAMA] the newcomer's progress line in English: loading the state
+ "base": "match",
+ "settings": { "language": "en" },
+ "durum": { "on": true, "stage": 2, "xfer": 3, "pct": 100 }
+}

@@ -1,0 +1,9 @@
+{
+ // [v22-s1] V22-BGUARD: a client pressed B on the game's "Join ... Please wait." screen: the card asks first
+ "base": "match",
+ "match": {
+  "ram": { "valid": false },
+  "leave_guard": { "screen": true, "asking": true, "host": false }
+ },
+ "toasts": []
+}

@@ -1,0 +1,15 @@
+# H-GUNLUK-YUKLE lobby lines (docs/v36/H-GUNLUK-YUKLE.md); REQ = app to server, RESP = server to app. Synthetic.
+REQ  {"LogBegin":{"total":123456,"sha256":"abababababababababababababababababababababababababababababababab","raw":1234567,"player":"Ali","room":"ODA-005","dev":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","os":"macos","build":"3.6.0 (2250)","net":"0123456789abcdef","t0":1796000000,"t1":1796003600,"strip":{"home":3,"lan_ip":12,"mac":0},"files":["app20.log","app20.prev.log"]}}
+REQ  {"LogBegin":{"total":100,"sha256":"0000000000000000000000000000000000000000000000000000000000000000","raw":0,"player":"Ş\"ç ğ","room":"","dev":"a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0","os":"android","build":"","net":"","t0":0,"t1":0,"strip":{},"files":[]}}
+REQ  {"LogPart":{"up":"00112233445566770011223344556677","offset":0,"data":"28b52ffd0123"}}
+REQ  {"LogPart":{"up":"00112233445566770011223344556677","offset":16384,"data":"ff"}}
+RESP {"LogReady":{"up":"00112233445566770011223344556677","part_max":16384,"max_bytes":4194304}}
+RESP {"LogAck":{"up":"00112233445566770011223344556677","next":16384}}
+RESP {"LogDone":{"up":"00112233445566770011223344556677","id":"00112233","bytes":123456}}
+RESP {"Error":{"message":"Gecersiz gunluk istegi.","code":"LOG_BAD"}}
+RESP {"Error":{"message":"Gunluk cok buyuk.","code":"LOG_TOO_BIG"}}
+RESP {"Error":{"message":"Bu baglantidan cok fazla gunluk gonderildi; biraz sonra tekrar dene.","code":"LOG_LIMIT"}}
+RESP {"Error":{"message":"Sunucunun gunluk alani dolu.","code":"LOG_FULL"}}
+RESP {"Error":{"message":"Sunucu mesgul; biraz sonra tekrar dene.","code":"LOG_BUSY"}}
+RESP {"Error":{"message":"Bu sunucu gunluk kabul etmiyor.","code":"LOG_OFF"}}
+RESP {"Error":{"message":"Gecersiz istek."}}

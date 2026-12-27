@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-MOBIL] TELEFON-YATAY-ODA-AYAR (H-404): a member's view of the same room (the ceiling, Yetişme payı and Turbo bomba as text)
+ "base": "room",
+ "room": {
+  "name": "Oda 1",
+  "lcap": { "present": true, "l_max": 5, "bound": 9, "can_edit": false, "live_l": 4, "live_text": ["Ping'e göre: 67 ms", "By ping: 67 ms"] }
+ }
+}

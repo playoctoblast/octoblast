@@ -1,0 +1,18 @@
+{
+ "descriptors": "none",
+ "inputs": [
+  {
+   "name": "v_color",
+   "type": "float4"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "gl_FragColor",
+   "type": "float4"
+  }
+ ],
+ "stage": "fragment",
+ "tail": "pacbrew",
+ "textures": []
+}

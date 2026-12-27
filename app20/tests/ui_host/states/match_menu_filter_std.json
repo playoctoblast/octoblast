@@ -1,0 +1,5 @@
+{
+ // [3.7 Y-OYUNFILTRE] the page with Standart shown and the hint of Ayarlar
+ "base": "match_menu",
+ "debug_cmds": [{"verb": "ui_filter_menu", "arg": "on", "serial": 1}]
+}

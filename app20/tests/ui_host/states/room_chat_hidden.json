@@ -1,0 +1,10 @@
+{
+ "base": "room",
+ "debug_cmds": [
+  {
+   "verb": "ui_chat",
+   "arg": "off",
+   "serial": 1
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ // [owner ruling 121] The Result of an 8-human game with the Ölüler Bahsi: the Kâhin row names every seat next to its colour dot
+ // (long names are shortened, 8 players = three lines). Round 0 won by seat 2, round 1 by seat 7
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 1, "pick": 2, "pts": 7, "rnd": 256 }, { "slot": 3, "pick": 7, "pts": 4, "rnd": 257 },
+   { "slot": 5, "pick": 2, "pts": 5, "rnd": 256 }, { "slot": 4, "pick": 7, "pts": 3, "rnd": 257 } ] } },
+ "match": {
+  "roster": [ { "present": true, "slot": 0, "name": "Ayşe" }, { "present": true, "slot": 1, "name": "Bartholomew" }, { "present": true, "slot": 2, "name": "Şule" }, { "present": true, "slot": 3, "name": "Gökçe-Nur Yıldırım" },
+              { "present": true, "slot": 4, "name": "İlker" }, { "present": true, "slot": 5, "name": "Çağrı" }, { "present": true, "slot": 6, "name": "Deniz Ali" }, { "present": true, "slot": 7, "name": "Zeynep" } ],
+  "ram": { "n_players": 8, "slot": [ null, null, null, null, null, null, { "kind": "human" }, { "kind": "human" } ] },
+  "karne": { "show": true, "live": true, "tracker": 1, "game": 1, "rounds": 2, "n_players": 8, "results_total": 2,
+             "results": [ { "key": 256, "winner_mask": 4, "valid": true }, { "key": 257, "winner_mask": 128, "valid": true } ],
+             "seat": [ { "present": true, "alive_frames": 5200, "bombs_set": 31, "throws": 0, "deaths": 2, "self_kills": 1, "grave_kills": 0, "items": 12, "kills": 1, "steps": 400, "dead_frames": 1500, "kills_on": "0,0,0,0,0,0,0,1" }, { "present": true, "alive_frames": 7000, "bombs_set": 55, "throws": 4, "deaths": 1, "self_kills": 0, "grave_kills": 1, "items": 30, "kills": 4, "streak": 2, "steps": 420, "dead_frames": 2210, "kills_on": "0,0,0,4,0,0,0,0" },
+                       { "present": true, "alive_frames": 3000, "bombs_set": 41, "throws": 1, "deaths": 2, "self_kills": 0, "grave_kills": 0, "items": 22, "kills": 2, "steps": 500, "dead_frames": 4400, "kills_on": "1,1,0,0,0,0,0,0" }, { "present": true, "alive_frames": 6500, "bombs_set": 22, "throws": 0, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 27, "kills": 0, "steps": 300, "dead_frames": 1800 },
+                       { "present": true, "alive_frames": 5800, "bombs_set": 38, "throws": 2, "deaths": 1, "self_kills": 0, "grave_kills": 0, "items": 5, "kills": 0, "steps": 100, "dead_frames": 2400 }, { "present": true, "alive_frames": 8200, "bombs_set": 47, "throws": 3, "deaths": 0, "self_kills": 0, "grave_kills": 0, "items": 9, "kills": 1, "steps": 250, "dead_frames": 1000, "kills_on": "0,0,0,0,0,0,0,1" },
+                       { "present": true, "alive_frames": 3600, "bombs_set": 19, "throws": 0, "deaths": 2, "self_kills": 1, "grave_kills": 0, "items": 7, "kills": 0, "steps": 90, "dead_frames": 600 }, { "present": true, "alive_frames": 6100, "bombs_set": 60, "throws": 0, "deaths": 0, "self_kills": 0, "grave_kills": 0, "items": 8, "kills": 1, "steps": 120, "dead_frames": 300, "kills_on": "0,1,0,0,0,0,0,0" } ] }
+ },
+ "toasts": []
+}

@@ -1,0 +1,8 @@
+{
+ // [3.7 Y-PS4FILTRE2] the PS4: CRT (the multiply overlay) passed its check and is saved
+ "base": "settings",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" },
+ "display": { "offered": 7, "available": true, "chosen": "crt", "active": "crt",
+              "note": ["CRT açık (ölçülen 60,0 FPS).", "CRT is on (measured 60.0 FPS)."] }
+}

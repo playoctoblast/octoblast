@@ -1,0 +1,21 @@
+{
+ // [v3-voice2] V3R-2 (ruling 75: a clear mark while the microphone is open): "Hep açık" on a Switch whose headset
+ // microphone sent only exact zeros for 2 s (a mute switch on the cable). can_talk is false (the seat's struck
+ // microphone), but the capture is open and the next sound is sent: the "Mikrofon açık" mark stays
+ "base": "room",
+ "platform": { "preset": "switch" },
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": false, "ready": true },
+   { "present": true, "slot": 1, "name": "Gökçe", "is_me": true, "is_host": false },
+   { "present": true, "slot": 2, "name": "Mert", "ready": true },
+   { "present": true, "slot": 3, "name": "Şule", "ready": true }
+  ]
+ },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "always_on_override": true,
+           "talking": false, "mic_kind": 2, "can_talk": false, "mic_open": true, "mic_silent": true, "mic_live": true,
+           "seats": [{"has_voice": true, "speaking": true}, {"has_voice": true}, {"has_voice": false}, {"has_voice": true}]}
+}

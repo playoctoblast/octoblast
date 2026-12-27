@@ -1,0 +1,18 @@
+{
+ "base": "advanced",
+ "settings": {
+  "language": "en"
+ },
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": false,
+  "public_brand": true
+ },
+ "debug_cmds": [
+  {
+   "verb": "ui_about",
+   "arg": "on",
+   "serial": 1
+  }
+ ]
+}

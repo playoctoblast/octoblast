@@ -1,0 +1,10 @@
+{
+ // [3.7 X-MASTER] Sunucular: no internet server and no list address
+ "base": "internet",
+ "state": "servers",
+ "servers": {
+  "available": true,
+  "state": "failed",
+  "note": "nomaster"
+ }
+}

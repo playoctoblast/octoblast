@@ -1,0 +1,7 @@
+{
+ // [B5-2] a download that failed: the connection dropped (Tekrar dene resumes it)
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "ready", "dl_error": "net",
+   "dl_title": "23 Kas 20:12  ·  Ayşe, Mert, Zeynep, Can", "dl_got": 1008000, "dl_total": 2400000,
+   "entries": [ { "id": "5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f", "when": "23 Kas 20:12", "players": [ "Ayşe" ], "duration_ms": 512000, "size_bytes": 2400000 } ] } } }
+}

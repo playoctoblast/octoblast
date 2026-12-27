@@ -1,0 +1,9 @@
+{
+ // [v22-s1] V21-OK marks inside the team groups (Results between rounds: no RAM bombers, seats from the roster)
+ "base": "match",
+ "match": {
+  "ram": { "valid": false, "teams": { "on": true, "team": [ 1, 0, 1, 0, 1, 0, -1, -1 ] } },
+  "ok_wait": { "active": true, "seconds": 2.0,
+               "mark": [ "pressed", "waiting", "pressed", "waiting", "pressed", "waiting", "none", "none" ] }
+ }
+}

@@ -1,0 +1,25 @@
+# EVT-SRV text cleaning vectors (event_store::clean_text / clean_name); KIND, MAX, IN, OUT (JSON strings), tab-separated
+text	40	"Cuma gecesi"	"Cuma gecesi"
+text	40	"   　Cuma  gecesi   "	"Cuma  gecesi"
+text	40	"\u001b[31mkırmızı\u001b[0m"	"[31mkırmızı[0m"
+text	40	"satır\nsatır\r\nsekme\tbitti"	"satırsatırsekmebitti"
+text	40	"‮exe.txt‬ ⁦x⁩"	"exe.txt x"
+text	40	"sıfır​genişlik‍﻿­"	"sıfırgenişlik"
+text	40	"C131m ayırıcı  "	"C131m ayırıcı"
+text	40	"etiket󠁁󠁿 ؜᠎⁠￹"	"etiket"
+text	40	"\"tırnak\" \\ ters / bölü"	"\"tırnak\" \\ ters / bölü"
+text	40	"ŞşĞğİıÖöÜüÇç"	"ŞşĞğİıÖöÜüÇç"
+text	40	"é birleşen"	"é birleşen"
+text	5	"😀😀😀😀😀😀"	"😀😀😀😀😀"
+text	5	"ab   cd"	"ab"
+text	3	"   abcdef"	"abc"
+text	40	"\u001b\u0007\u0000"	""
+text	40	""	""
+text	200	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+name	10	"Ali"	"Ali"
+name	10	"[Sistem] Ali"	"Sistem] Al"
+name	10	" [ [[Ali"	"Ali"
+name	10	"Ali[1]"	"Ali[1]"
+name	10	"ŞÇĞüöı12345678"	"ŞÇĞüöı1234"
+name	10	"\u001b[31m[Ali"	"31m[Ali"
+name	10	"[[[ "	""

@@ -1,0 +1,17 @@
+{
+ "base": "internet",
+ "platform": {
+  "preset": "switch"
+ },
+ "input": {
+  "last_device": "pad"
+ },
+ "settings": {
+  "server_address": "",
+  "server_saved": false
+ },
+ "internet": {
+  "has_address": false,
+  "rooms": []
+ }
+}

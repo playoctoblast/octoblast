@@ -1,0 +1,50 @@
+{
+ // [ANAHTAR-HUD] the key carrier (Şule, seat 2) also carries the slows-the-room mark and speaks (voice): the key, the Wi-Fi mark and the microphone sit side by side, none over the ping text
+
+ "base": "match",
+ "settings": { "fps_counter_on": false },
+ "match": {
+  "karne": {
+   "tracker": 1,
+   "game": 1,
+   "live": true,
+   "n_players": 8,
+   "round_open": true,
+   "key_mode": true,
+   "key_holders": 4
+  },
+  "roster": [
+   null,
+   null,
+   {
+    "slow": 2
+   }
+  ]
+ },
+ "voice": {
+  "available": true,
+  "enabled": true,
+  "volume": 80,
+  "ptt_key": "V",
+  "ptt_pad": "lefttrigger",
+  "ptt_key_label": "V",
+  "toggle_key": "M",
+  "toggle_key_label": "M",
+  "ptt_pad_label": "LT / ZL",
+  "link": "live",
+  "in_room": true,
+  "talking": false,
+  "seats": [
+   {
+    "has_voice": true
+   },
+   {
+    "has_voice": true
+   },
+   {
+    "has_voice": true,
+    "speaking": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ // task E: the own seat pressed A: no reminder, however long the others take
+ "base": "match",
+ "match": {
+  "ok_wait": { "active": true, "seconds": 9.0,
+               "mark": [ "pressed", "waiting", "waiting", "pressed", "waiting", "none", "none", "none" ] }
+ }
+}

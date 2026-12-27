@@ -1,0 +1,8 @@
+{
+ // [E-FREEBIOS-YAZI] Hakkında, the FreeBIOS text (BSD 2-Clause notice of the built-in BIOS)
+ "base": "advanced",
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "freebios", "serial": 2 }
+ ]
+}

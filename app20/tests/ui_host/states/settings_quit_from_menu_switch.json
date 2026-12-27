@@ -1,0 +1,9 @@
+{
+ // G06 fix F2: Ayarlar opened from the Switch's Tab menu (room client): "Uygulamayı kapat" asks with the menu's line
+ "base": "settings",
+ "back_to": "match_menu",
+ "platform": { "preset": "switch" },
+ "match": { "kind": "room" },
+ "room": { "present": true, "i_am_host": false },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

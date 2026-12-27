@@ -1,0 +1,9 @@
+{
+ // [3.7 V-LISANS] Hakkında, the longest text: the server program's Rust crates
+ "base": "advanced",
+ "voice": {"available": true},
+ "debug_cmds": [
+  { "verb": "ui_about", "arg": "on", "serial": 1 },
+  { "verb": "ui_about_page", "arg": "rust-crates", "serial": 2 }
+ ]
+}

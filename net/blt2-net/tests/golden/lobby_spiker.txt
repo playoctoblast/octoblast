@@ -1,0 +1,15 @@
+# 3.7 Z-SUNUCU lobby lines (docs/v37/SPIKER_PROTOCOL.md); REQ = app to server, RESP = server to app. Synthetic.
+REQ  {"SpikerGet":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f"}}
+REQ  {"SpikerWrite":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","v":1,"m":[{"g":1,"r":2,"n":10412,"s":27,"k":[4],"h":[[0,3]],"f":[[1,12]]},{"g":1,"r":2,"n":12930,"s":69,"k":[16,15],"h":[[8,0]],"x":5,"c":32,"f":[[2,3],[14,0]]},{"g":1,"r":4,"n":20511,"s":41,"k":[4],"h":[[3,0]]},{"g":1,"r":9,"n":44120,"s":9,"k":[8],"o":1,"c":64,"f":[[6,6],[3,6]]},{"g":1,"r":12,"n":60702,"s":88,"k":[5],"x":3,"f":[[12,31]]}]}}
+REQ  {"SpikerWrite":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","v":1,"m":[{"g":1,"r":1,"n":700,"s":5,"k":[0,11],"h":[[2,6],[2,2]]}]}}
+RESP {"ReplayList":{"items":[],"page":0,"more":false,"total":0,"upload":true,"upload_points":true}}
+RESP {"ReplayList":{"items":[],"page":0,"more":false,"total":0,"upload":true,"upload_points":true,"spiker":1}}
+RESP {"SpikerState":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","state":"none"}}
+RESP {"SpikerState":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","state":"writing","wait_ms":2000}}
+RESP {"SpikerState":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","state":"failed"}}
+RESP {"SpikerLines":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","v":1,"style":"kuru","lines":[{"k":"g1r2d3","tr":"Dov'a kargo var. Gönderen: Ali.","en":"Delivery for Dov. Sender: Ali."},{"k":"g1r4d0","tr":"İade kargo. Dov adresi unutmamış.","en":"Return to sender. Dov kept the address."}]}}
+RESP {"Error":{"message":"Bu sunucuda spiker yok.","code":"SPIKER_OFF"}}
+RESP {"Error":{"message":"Gecersiz spiker istegi.","code":"SPIKER_BAD"}}
+RESP {"Error":{"message":"Tekrar bulunamadi (silinmis olabilir).","code":"SPIKER_NOT_FOUND"}}
+RESP {"Error":{"message":"Spiker siniri doldu; daha sonra tekrar dene.","code":"SPIKER_LIMIT"}}
+RESP {"Error":{"message":"Sunucu mesgul; biraz sonra tekrar dene.","code":"SPIKER_BUSY"}}

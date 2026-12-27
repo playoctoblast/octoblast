@@ -1,0 +1,13 @@
+{
+ // [3.5 LDN-KART] the Lokal oyun card "controllers" (host/switch/ldn/ldn_cards.cpp, the same texts as the console; PROPOSED texts)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": {
+  "wireless": true,
+  "rooms": [],
+  "seconds_in_screen": 3
+ },
+ "ldn_card": "controllers",
+ "problem": { "detail": "CreateNetwork: controllers 2203-0144; controllers 3" }
+}

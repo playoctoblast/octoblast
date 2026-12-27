@@ -1,0 +1,13 @@
+{
+ // [3.7 Y-PS4IZLE] the PS4 copy of internet_watch_wait.json: registered, waiting for the next game (a console has no `now`)
+ "platform": { "preset": "ps4", "can_spectate": true },
+ "input": { "last_device": "pad" },
+ "base": "internet",
+ "problem": {
+  "notice": true,
+  "title": ["Sonraki oyun bekleniyor.", "Waiting for the next game."],
+  "action": ["Oda yeni bir oyun başlatınca izlemeye kendiliğinden başlarsın.", "You start watching on your own when the room starts a new game."],
+  "recheck_label": ["Vazgeç", "Cancel"],
+  "recheck_emit": 4
+ }
+}

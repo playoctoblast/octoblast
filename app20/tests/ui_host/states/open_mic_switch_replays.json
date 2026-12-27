@@ -1,0 +1,13 @@
+{
+ // [v3-voice2] RV2-P1 on the Switch: Tekrarlar opened from the room while ZL+ZR has "Hep açık" on (the headset jack
+ // has a microphone): the mark at the top centre
+ "base": "home",
+ "state": "replays",
+ "platform": { "preset": "switch" },
+ "replay": { "list": { "keep_auto": 5, "entries": [
+    { "path": "/r/a.blt2rep", "when": "25 Eki 21:40", "room_name": "Oda", "room_kind": "internet",
+      "players": [ "Ayşe", "Mert" ], "duration_ms": 512000, "rounds": 5 } ] } },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "always_on_override": true,
+           "talking": false, "mic_kind": 2, "can_talk": true, "mic_open": true, "seats": [{"has_voice": true}, {"has_voice": true}]}
+}

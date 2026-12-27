@@ -1,0 +1,8 @@
+{
+ // [v22-s1] V22-TEAMS: teams 3,3,3,3,-,2,2,2 (sp2 with slot 4 unassigned): only the non-empty teams get a heading, the
+ // unassigned player is last under "Takımsız"
+ "base": "match",
+ "match": {
+  "ram": { "teams": { "on": true, "team": [ 2, 2, 2, 2, -1, 1, 1, 1 ] } }
+ }
+}

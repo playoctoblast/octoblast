@@ -1,0 +1,5 @@
+{
+ // [3.5 DONUS-DUGME] the list after the connection dropped (or the 25 s stale time): the same ONE red button, no card
+ "base": "lan",
+ "rejoin": { "offer": true }
+}

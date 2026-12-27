@@ -1,0 +1,10 @@
+{
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "wrong", "path_display": "~/Oyunlar/DS/Bomberman Land Touch 2 (USA) yedek kopyası numara iki.nds",
+    "problem": ["Bu oyunun başka bir bölge sürümü (YB2E). Yalnızca Avrupa sürümü (YB2P) çalışır.",
+                "This is another region of the game (YB2E). Only the European version (YB2P) works."]}
+  ]
+ }
+}

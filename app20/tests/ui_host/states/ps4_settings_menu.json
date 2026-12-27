@@ -1,0 +1,8 @@
+{
+ // [3.5 PS4-12] the PS4 copy of settings_menu_switch (PlayStation hints)
+ // G06 fix F2: Ayarlar opened from the Switch's Tab menu (single player): "Uygulamayı kapat" asks first (no direct quit)
+ "base": "settings",
+ "back_to": "match_menu",
+ "platform": { "preset": "ps4" },
+ "match": { "kind": "single" }
+}

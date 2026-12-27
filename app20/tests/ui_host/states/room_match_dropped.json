@@ -1,0 +1,11 @@
+{
+ // [LDN-KART] PROPOSED text: this device was dropped from the game (K1) and is back in the room; the LDN link may be up
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [ { "is_me": false }, { "is_me": true, "ready": false } ],
+  "hostmig": true,
+  "notice": { "kind": "match_dropped" }
+ }
+}

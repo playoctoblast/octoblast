@@ -1,0 +1,13 @@
+{
+ // [3.6 D-KAHIN, O-035] three alive (seats 2, 4, 6): the dead own seat (Ayşe, seat 0) picked Şule (seat 2) with 6 alive; the pick is now
+ // locked: the note shows it in the green box with the lock at its right end, no "pick someone else" hint, no pick route
+ "base": "match",
+ "room": { "bets": { "supported": true, "list": [
+   { "slot": 0, "pick": 2, "pts": 6, "rnd": 256, "at": 900 }, { "slot": 3, "pick": 4, "pts": 5, "rnd": 256, "at": 1200 } ] } },
+ "match": {
+  "karne": { "tracker": 1, "game": 1, "round_open": true, "round_key": 256, "round_tick": 2400 },
+  "local_keys": { "n": 1 },
+  "ram": { "slot": [ { "alive": false, "dying": true }, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true }, { "alive": true, "dying": false }, { "alive": false, "dying": true } ] }
+ },
+ "toasts": []
+}

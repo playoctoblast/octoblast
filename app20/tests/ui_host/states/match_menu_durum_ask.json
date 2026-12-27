@@ -1,0 +1,5 @@
+{
+ // [3.6 DURUM-UYGULAMA] the host's Tab menu with a newcomer's question: "Evet, Bomber5 katılsın" / "Hayır, bu tur katılmasın"
+ "base": "match_menu",
+ "durum": { "on": true, "host": true, "asks": [ "Bomber5" ] }
+}

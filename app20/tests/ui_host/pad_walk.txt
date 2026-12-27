@@ -1,0 +1,90 @@
+# pad_walk.txt -- the pad-only walk through every board and back (U3-2 B gate; CTest ui_host_pad_walk).
+# D-pad, A and B only (plus the host's Select/- hold for the Tab menu). Starts on Ana ekran at 1280x720.
+expect home
+a                   # card 1 has the focus: Parti Modu
+expect party
+b
+expect home
+right
+a                   # LAN'da Oyna
+expect lan
+a                   # the first Katıl has the focus
+expect_action join_room
+expect room
+b                   # B only moves the focus to "Odadan çık" ...
+expect room
+a                   # ... A leaves
+expect_action leave_room
+expect lan
+b
+expect home
+right x2
+a                   # İnternetten Oyna
+expect internet
+b
+expect home
+up                  # the top buttons: [v22-replay] "Tekrarlar" left of the name pill takes the focus first
+a
+expect replays
+b                   # the board sends its own Back
+expect home
+up
+right               # the name pill
+a
+expect settings
+down                # the back pill has the focus; down: the name field (A would edit it; we walk past)
+right x3            # [W5-CILAUI] the FPS sayacı row (the row beside it), its Açık cell, then Kontroller "Kontrolcüleri ve tuşları ayarla"
+a
+expect_action navigate
+expect controls
+down x2             # the P1..P8 list (P2 had the focus? the app's player 0 here: P1 -> P3)
+a                   # select that player
+expect_action controls_select_player
+b                   # B on Kontroller: back to Ayarlar
+expect settings
+down                # [W5-CILAUI] the name field
+right x3            # FPS sayacı, its Açık cell, then Kontroller
+down x2             # [3.7 T-CILA4] H-394: the "Turbo bomba" switch (3.6 TURBO-AYAR), then Gelişmiş
+a
+expect advanced
+b
+expect settings
+b
+expect home
+left                # the cards: back to the first (Parti Modu)
+a
+expect party
+a                   # BAŞLAT has the focus: 3 players -> party match
+expect_action party_start
+expect match
+select_hold         # the host's menu chord
+wait 2
+expect match_menu
+down x2             # İsim etiketleri, FPS sayacı
+a
+expect_action set_fps_counter
+up x2
+a                   # Devam
+expect match
+select_hold
+wait 2
+expect match_menu
+b                   # B closes the menu
+expect match
+select_hold
+wait 2
+down x8             # Kontroller from the Tab menu (since SES-TAB: + Müzik, Efektler; since Y-OYUNFILTRE: + Görüntü filtresi) ...
+a
+expect controls
+b                   # ... and B goes back to the menu
+expect match_menu
+b
+expect match
+select_hold
+wait 2
+down x9             # Odadan çık (party: "Oyundan çık")
+a
+expect_action leave_room
+expect party
+b
+expect home

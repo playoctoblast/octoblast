@@ -1,0 +1,9 @@
+{
+ // [3.6 C-PAY-ODA] the same in English
+ "base": "advanced",
+ "settings": {
+  "language": "en",
+  "late_cushion_max": 4,
+  "late_cushion_room": 1
+ }
+}

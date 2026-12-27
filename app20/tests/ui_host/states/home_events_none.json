@@ -1,0 +1,22 @@
+{
+ "base": "home",
+ "events": {
+  "available": true,
+  "state": "ready",
+  "can_calendar": true,
+  "rows": [],
+  "home_have": false,
+  "home_title": "Cuma oyun gecesi",
+  "home_when": "Cuma 27 Kas 21:00",
+  "home_until": "2 gün 3 saat sonra",
+  "days": [
+   "Cuma 27 Kas",
+   "Cumartesi 28 Kas",
+   "Pazar 29 Kas",
+   "Pazartesi 30 Kas",
+   "Salı 1 Ara"
+  ],
+  "default_day": 1,
+  "default_minutes": 1260
+ }
+}

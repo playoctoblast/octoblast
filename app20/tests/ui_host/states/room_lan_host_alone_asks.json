@@ -1,0 +1,21 @@
+{
+ // [3.5 UI-KUCUK] the serving device alone in its LAN room (a local guest is not another player): no question, "Odadan çık" leaves at once
+ "base": "room",
+ "room": {
+  "mode": "lan",
+  "i_am_host": true,
+  "my_slot": 0,
+  "can_kick": true,
+  "leave_closes": true,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": true },
+   { "present": true, "slot": 1, "name": "Çağlar", "owner_slot": 0 },
+   { "present": false },
+   { "present": false },
+   { "present": false },
+   { "present": false },
+   { "present": false },
+   { "present": false }
+  ]
+ }
+}

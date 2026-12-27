@@ -1,0 +1,12 @@
+{
+ // [GEC-1] a newcomer for an empty seat watches the running round before the relay named its seat: the title alone (no
+ // "computer player" line: GEC-1 has no approved line for this moment)
+ "base": "internet",
+ "platform": { "can_spectate": true, "can_take": true },
+ "problem": {
+  "notice": true,
+  "title": ["Bu turu izliyorsun.", "You are watching this round."],
+  "recheck_label": ["Vazgeç", "Cancel"],
+  "recheck_emit": 4
+ }
+}

@@ -1,0 +1,15 @@
+{
+ // [3.5 PS4-KURULUMYOL] the PS4's Kurulum with all three files in place: Devam is open
+ "base": "setup",
+ "platform": {"preset": "ps4"},
+ "input": {"last_device": "pad"},
+ "setup": {
+  "fixed_paths": true,
+  "can_pick": false,
+  "can_drop": false,
+  "files": [
+   {"state": "ok", "path_display": "/data/octoblast/blt2.nds"}
+  ],
+  "ready": true
+ }
+}

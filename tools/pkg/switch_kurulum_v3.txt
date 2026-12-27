@@ -1,0 +1,152 @@
+===============================================================================
+@NAME@ – Switch kurulumu (English below)
+===============================================================================
+
+Gerekenler
+----------
+- Atmosphère kurulu bir Switch (özel yazılım) ve hbmenu.
+- "@ZIP@". İçinde klasör yok, TEK DOSYA var: @NRO@
+- Kendi oyun dosyan (ROM; Avrupa sürümü, oyun kodu YB2P). Paket onu içermez.
+  BIOS dosyası gerekmez: uygulama kendi BIOS'uyla gelir.
+
+
+DİKKAT: karttaki "switch" klasörünü asla toptan değiştirme
+----------------------------------------------------------
+Bilgisayardan SD kartın köküne "switch" adlı bir klasör SÜRÜKLEME, hiçbir zip'i
+kartın köküne AÇMA. Mac "Değiştir" diye sorar; "Değiştir"e basarsan karttaki
+bütün /switch klasörü silinir: kayıtların, oyun dosyan, diğer
+homebrew uygulamaların gider ve geri gelmez. Kartta zaten olan bir klasörün
+üzerine (örneğin /switch/@DIR@/) bilgisayardan aynı adlı bir klasör de
+sürükleme: içindeki kayıtlar gider. Aşağıdaki adımlarda yalnız tek tek DOSYA
+kopyalanır; eksik klasörler kartın içinde oluşturulur.
+
+
+Kurulum ve güncelleme (adımlar aynı)
+------------------------------------
+1. Güncelliyorsan ÖNCE YEDEK: karttaki /switch/@DIR@/saves/ klasörünü
+   bilgisayara kopyala.
+2. Zip'i bilgisayarda aç. Tek dosya çıkar: @NRO@
+3. Kartın kendi /switch klasörünün içinde "@DIR@" klasörü yoksa oluştur:
+       /switch/@DIR@/
+4. @NRO@ dosyasını bu klasörün İÇİNE kopyala. Sorarsa yalnız bu dosya
+   için "Değiştir" de. Klasördeki kayıtlar, ayarlar ve günlükler yerinde kalır.
+   Kartta şu dosya olmalı: /switch/@DIR@/@NRO@
+   3.0, 3.1, 3.5 ya da 3.6'dan geçiyorsan: kayıtların ve ayarların olduğu gibi kalır.
+
+
+Oyun dosyası (yalnız ilk kurulumda)
+-----------------------------------
+5. Oyun dosyanı karta şu adla kopyala (klasör yoksa oluştur):
+       /switch/octoblast/blt2.nds
+   2.x'ten geçiyorsan: uygulama eski klasörleri (/switch/blt2_20/,
+   /switch/blt2/) okumaz; oyun dosyanı yukarıdaki gibi kopyala.
+6. BIOS dosyası gerekmez: uygulama kendi BIOS'uyla gelir. Eski sürümden kalan
+   /switch/octoblast/bios/ klasörünü silebilirsin.
+
+
+Açma
+----
+7. Bir oyunu R tuşu basılı açarak hbmenu'yü başlat, @NAMEACC@ seç.
+   (Albüm'den açılan hbmenu yetmez.)
+8. İlk açılışta Kurulum ekranı dosyaları denetler; eksik ya da yanlış olanı
+   yoluyla birlikte gösterir.
+
+
+Notlar
+------
+- Uygulama kayıtlarını, ayarlarını ve günlüklerini yalnız /switch/@DIR@/
+  klasörüne yazar. Oyun dosyasını yalnız /switch/octoblast/ altından okur,
+  hiçbir zaman değiştirmez.
+- Pakette ana menü simgesi (forwarder NSP) yok.
+- Uygulamanın içindeki BIOS, açık kaynaklı FreeBIOS'tur (lisansı en altta).
+
+
+===============================================================================
+@NAME@ – Switch install
+===============================================================================
+
+You need
+--------
+- A Switch with Atmosphère (custom firmware) and hbmenu.
+- "@ZIP@". It holds no folder, only ONE FILE: @NRO@
+- Your own game file (ROM; European version, game code YB2P). The package does
+  not hold it. No BIOS file is needed: the app comes with its own BIOS.
+
+
+WARNING: never replace the card's "switch" folder as a whole
+------------------------------------------------------------
+Never drag a folder named "switch" from the computer onto the root of the SD
+card, and never unzip a zip onto the card's root. A Mac asks "Replace"; if you
+press it, the card's whole /switch folder is deleted: your saves, your game
+file and your other homebrew apps are gone for good. Do not drag a folder
+onto a folder of the same name that is already on the card either (for example
+/switch/@DIR@/): the saves in it are lost. The steps below copy single
+FILES only; missing folders are created inside the card.
+
+
+Install and update (the same steps)
+-----------------------------------
+1. When you update, BACK UP FIRST: copy the card's /switch/@DIR@/saves/
+   folder to the computer.
+2. Unzip on the computer. One file comes out: @NRO@
+3. If the card's own /switch folder has no "@DIR@" folder, create it:
+       /switch/@DIR@/
+4. Copy @NRO@ INTO that folder. If asked, choose "Replace" for this one
+   file only. The saves, settings and logs in the folder stay.
+   The card must then have: /switch/@DIR@/@NRO@
+   Coming from 3.0, 3.1, 3.5 or 3.6: your saves and settings stay as they are.
+
+
+Game file (first install only)
+------------------------------
+5. Copy your game file to the card under this name (create missing folders):
+       /switch/octoblast/blt2.nds
+   Coming from 2.x: the app does not read the old folders (/switch/blt2_20/,
+   /switch/blt2/); copy your game file as above.
+6. No BIOS file is needed: the app comes with its own BIOS. You may delete the
+   /switch/octoblast/bios/ folder an older version used.
+
+
+Start
+-----
+7. Start hbmenu by launching a game while holding R, and pick "@NAME@".
+   (hbmenu opened from the Album is not enough.)
+8. On the first start the setup screen (Kurulum) checks the files and shows a
+   missing or wrong one with its path.
+
+
+Notes
+-----
+- The app writes its saves, settings and logs only to /switch/@DIR@/. It
+  reads the game file only from /switch/octoblast/ and never changes it.
+- The package has no HOME menu icon (forwarder NSP).
+- The BIOS inside the app is the open-source FreeBIOS (license at the end).
+
+
+-------------------------------------------------------------------------------
+Yerleşik BIOS'un lisansı / License of the built-in BIOS (FreeBIOS, melonDS)
+-------------------------------------------------------------------------------
+Custom NDS ARM7/ARM9 BIOS replacement
+Copyright (c) 2013, Gilead Kutnick
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1) Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2) Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.

@@ -1,0 +1,13 @@
+REQ {"CreateRoom":{"room_name":"Gizli Cuma","player_name":"Ali","client_ip_override":null,"client_build":"u3-app-3.5","net_proto":2,"private":true}}
+REQ {"CreateRoom":{"room_name":"Gizli Cuma","player_name":"Ali","client_ip_override":null,"client_build":"u3-app-3.5","net_proto":2}}
+REQ {"JoinRoom":{"room_id":"ODA-007","player_name":"Bea","client_ip_override":null,"client_build":"u3-app-3.5","net_proto":2,"code":"K7QM3X"}}
+REQ {"JoinRoom":{"room_id":"ODA-007","player_name":"Bea","client_ip_override":null,"client_build":"u3-app-3.5","net_proto":2}}
+REQ {"SpectateRoom":{"room_id":"ODA-007","player_name":"Izle","watch":"abababababababababababababababababababababababababababababababab","mode":"now","code":"K7QM3X"}}
+REQ {"KickPlayer":{"room_id":"ODA-007","slot":0,"player_token":"0123456789abcdef0123456789abcdef","target":3}}
+RESP {"JoinedRoom":{"assigned_slot":0,"room":{"room_id":"ODA-007","room_name":"Cuma Aksami","max_players":8,"in_game":false,"players":[{"slot":0,"name":"Ali","ip":"","game_udp_port":26710,"ready":true,"is_host":true}],"chat":["[Sistem] Veli oda sahibi tarafindan cikarildi."],"join_code":"K7QM3X"},"player_token":"abcd"}}
+RESP {"JoinedRoom":{"assigned_slot":1,"room":{"room_id":"ODA-007","room_name":"Cuma Aksami","max_players":8,"in_game":false,"players":[{"slot":0,"name":"Ali","ip":"","game_udp_port":26710,"ready":true,"is_host":true},{"slot":1,"name":"Bea","ip":"","game_udp_port":26711,"ready":false,"is_host":false}],"chat":["[Sistem] Veli oda sahibi tarafindan cikarildi."]},"player_token":"ef01"}}
+RESP {"RoomList":{"rooms":[{"room_id":"ODA-007","room_name":"Ozel oda","host_name":"","player_count":2,"max_players":8,"in_game":false,"net_proto":2,"mode":"lan","private":true},{"room_id":"ODA-008","room_name":"Acik Oda","host_name":"Ayse","player_count":2,"max_players":8,"in_game":false,"net_proto":2,"mode":"lan"}]}}
+RESP {"RoomState":{"room":{"room_id":"ODA-007","room_name":"Cuma Aksami","max_players":8,"in_game":false,"players":[{"slot":0,"name":"Ali","ip":"","game_udp_port":26710,"ready":true,"is_host":true},{"slot":2,"name":"Can","ip":"","game_udp_port":26712,"ready":false,"is_host":false}],"chat":["[Sistem] Veli oda sahibi tarafindan cikarildi."],"departed":[{"n":1,"name":"Veli","why":"kicked"}],"join_code":"K7QM3X"},"launch":null}}
+RESP {"Error":{"message":"Oda kodu gerekli ya da yanlis.","code":"ROOM_CODE"}}
+RESP {"Error":{"message":"Cok fazla yanlis kod; biraz bekleyip tekrar dene.","code":"ROOM_CODE_RATE"}}
+RESP {"Error":{"message":"Oda sahibi seni odadan cikardi.","code":"KICKED"}}

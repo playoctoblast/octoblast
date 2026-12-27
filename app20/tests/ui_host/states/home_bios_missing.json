@@ -1,0 +1,29 @@
+{
+ "base": "home",
+ "bios": {
+  "status": "missing",
+  "dir_display": "~/Library/Application Support/Bomberman Land Touch 2 TEST/bios"
+ },
+ "problem": {
+  "code": "bios_missing",
+  "title": [
+   "BIOS dosyaları bulunamadı",
+   "BIOS files not found"
+  ],
+  "action": [
+   "bios7.bin, bios9.bin ve firmware.bin dosyalarını aşağıdaki klasöre koyup \"Tekrar kontrol et\"e bas. LAN ve İnternet odaları bu dosyalar olmadan açılmaz, çünkü odadaki herkes aynı BIOS dosyalarını kullanmalı. Bu cihazda oynamak yerleşik BIOS ile yine çalışır.",
+   "Put bios7.bin, bios9.bin and firmware.bin into the folder below and press \"Check again\". LAN and online rooms do not open without them, because everyone in a room must use the same BIOS files. Playing on this device still works with the built-in BIOS."
+  ],
+  "fix": "open_bios_folder",
+  "fix_label": [
+   "Klasörü aç",
+   "Open folder"
+  ],
+  "recheck_label": [
+   "Tekrar kontrol et",
+   "Check again"
+  ],
+  "detail": "~/Library/Application Support/Bomberman Land Touch 2 TEST/bios\nbios7.bin 16 KiB  ·  bios9.bin 4 KiB  ·  firmware.bin 128/256/512 KiB",
+  "detail_always_visible": true
+ }
+}

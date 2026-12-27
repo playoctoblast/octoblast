@@ -1,0 +1,8 @@
+{
+ // [v3.1 SWPARTY] C2: the join-only Switch after "Odaya katıl": the LAN / İnternet choice and "Bir odaya katılın."
+ "base": "party",
+ "platform": { "preset": "switch", "online_party": true, "can_host_lan": false, "can_host_internet": false },
+ "input": { "last_device": "pad" },
+ "party": { "count": 2, "slots": [ { "joined": true }, { "joined": true, "name": "Oyuncu 2", "device": "pad", "pad_number": 2 } ] },
+ "debug_cmds": [ { "verb": "ui_party_pick", "arg": "on", "serial": 1 } ]
+}

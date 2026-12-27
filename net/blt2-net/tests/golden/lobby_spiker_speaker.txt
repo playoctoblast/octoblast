@@ -1,0 +1,2 @@
+# 3.7 Z-DIL2: SpikerLines of a style in which a player speaks (docs/v37/SPIKER_PROTOCOL.md section 2). Synthetic.
+RESP {"SpikerLines":{"id":"5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f","v":1,"style":"magdur","lines":[{"k":"g1r2d3","s":3,"tr":"Ta oradan attın, sayılmaz Ali!","en":"From over there? Doesn't count, Ali!"},{"k":"g1r2d0","s":0,"tr":"Yere koydum, düşürmedim! Bırak onu!","en":"I put it down, I didn't drop it! Leave it!"},{"k":"g1r12x","tr":"Onu ben tutuyordum!","en":"Hey, I was holding that!"}]}}

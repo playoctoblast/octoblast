@@ -1,0 +1,98 @@
+# Octoblast dedicated server (lobby TCP + relay and voice UDP on one port). Installed by kur.sh / guncelle.sh
+# (kit/lib.sh install_server, which replaces the port placeholder) to /etc/systemd/system/octoblast-server.service.
+# K1 (a dropped client's character stays), party mode and the voice relay are on explicitly; the public-server limits
+# (per-IP rates, strikes with temporary bans, connection caps) run with the program's defaults (docs/V3_PUB_SETUP.md §5).
+# Automatic key delay up to 83 ms (--l-max 5, ruling 92; also the program's default, explicit so the unit shows it).
+# --lobby-key /opt/octoblast/lobby.key: the lobby channel's key (SEC-2), made on this server once by the kit
+# (kit/lib.sh ensure_lobby_key: octoblast-server --gen-lobby-key, owner octoblast, mode 0600) and kept across updates, so
+# the apps, which remember the server's key, keep trusting it after a restart. Never copy or delete this file.
+# Launch rules (PLAN §8.1 M5 close ruling 5): never --strict, never --sim, never --dev-room/--dev-secret. Relay tickets
+# are random per match and live in memory: no stored secret.
+[Unit]
+Description=Octoblast dedicated server (lobby tcp/@PORT@, relay and voice udp/@PORT@)
+Documentation=file:///opt/octoblast/current/BUILDINFO
+After=network-online.target
+Wants=network-online.target
+# SEC-5 / SEC1-10 (3.5): the program is built with panic = "abort", so a panic ends the process and systemd restarts it
+# after RestartSec; with a start limit (20 starts in 120 s) a repeatable panic would leave the unit "failed" after about
+# a minute. 0 turns the limit off: it keeps restarting every 2 s.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=octoblast
+Group=octoblast
+ExecStart=/opt/octoblast/current/octoblast-server --mode dedicated --bind 0.0.0.0 --port @PORT@ --stats-json /run/octoblast/stats.json --stats-interval 2 --party on --voice on --l-max 5 --lobby-key /opt/octoblast/lobby.key
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+KillSignal=SIGTERM
+
+# Logging: stdout/stderr to journald, rate-limited per service.
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=octoblast-server
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=2000
+
+# Operator-only runtime state: counters snapshot (tmpfs, 0700 octoblast).
+RuntimeDirectory=octoblast
+RuntimeDirectoryMode=0700
+UMask=0077
+
+# Resource limits (1 vCPU / 1 GB server).
+MemoryMax=300M
+MemoryHigh=250M
+TasksMax=256
+LimitNOFILE=4096
+LimitCORE=0
+
+# Sandbox.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+
+# SEC-5 (3.5): what the process can reach.
+# WRITE: only the folders systemd creates for it (ProtectSystem=strict makes everything else read-only; this unit has no
+# ReadWritePaths= and no BindPaths=):
+#   /run/octoblast  RuntimeDirectory: stats.json and its .tmp for durum.sh (tmpfs, 0700)
+#   (a replay store or an event calendar, when a later kit turns one on, adds ONE StateDirectory= line and nothing else)
+# READ: /opt/octoblast (its program, and lobby.key for the lobby channel) and the folders above, plus the usual /proc/self and /dev entries.
+# The rest of the host is not in its view: TemporaryFileSystem= puts an empty read-only tmpfs over /etc /home /root /srv /mnt
+# /media /boot /usr /var /opt /run /snap, then only /opt/octoblast is bound back in (read-only), and systemd binds the
+# directories above back in. (A tmpfs over "/" itself does not combine with ProtectSystem=strict: strict binds the host root
+# back over it, rehearsed on the TEST host 26 Nov 2026; deeper tmpfs mounts do.) Network: IPv4 and IPv6 sockets only, the
+# program opens no local (AF_UNIX) socket, so the host's local sockets (D-Bus, systemd) are out of reach.
+# (/sys stays visible, read-only, because of ProtectKernelTunables=; a tmpfs over it is overlaid again, seen on the TEST host.)
+TemporaryFileSystem=/etc:ro /home:ro /root:ro /srv:ro /mnt:ro /media:ro /boot:ro /usr:ro /var:ro /opt:ro /run:ro /snap:ro
+BindReadOnlyPaths=/opt/octoblast
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+KeyringMode=private
+DevicePolicy=closed
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount @swap @reboot @debug @obsolete @cpu-emulation @clock @module @raw-io
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

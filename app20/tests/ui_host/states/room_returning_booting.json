@@ -1,0 +1,32 @@
+{
+ // [3.6 A-ODA-EKRAN] H-001 (the Booting twin of room_returning: begin_session already ran, the card is still the progress card): the moment after "Oyuna dön" was pressed: the room screen is still up while the
+ // spectator view of the running game boots and fast-replays it. The progress card ("Oyuna dönülüyor… %37" with "Vazgeç") used to be drawn
+ // inside the Oyuncular board and pushed the eight seat tiles down; now it stands where the chat was and the seats are drawn as without it.
+ "base": "room",
+ "state": "booting",
+ "problem": {
+  "code": "other",
+  "title": ["Oyuna dönülüyor… %37", "Returning to the game… 37%"],
+  "action": ["Oyun baştan hızla oynatılıyor; yetişince bombacın yine senin.", "The game is replayed fast from the start; once it catches up your bomber is yours again."],
+  "recheck_label": ["Vazgeç", "Give up"],
+  "recheck_emit": 2
+ },
+ "match": { "spect": { "catching_up": true } },
+ "room": {
+  "mode": "lan",
+  "i_am_host": false,
+  "my_slot": 1,
+  "leave_closes": false,
+  "phase": "in_match",
+  "members": [
+   { "present": true, "slot": 0, "name": "PS4 Ev", "is_host": true, "is_me": false, "conn": "connected" },
+   { "present": true, "slot": 1, "name": "Bomber2", "is_me": true, "conn": "gone", "left": true },
+   { "present": true, "slot": 2, "name": "Mert", "conn": "connected" },
+   { "present": true, "slot": 3, "name": "Ayşe", "conn": "connected" },
+   { "present": true, "slot": 4, "name": "Çağlar", "conn": "slow" },
+   { "present": true, "slot": 5, "name": "Şule", "conn": "gone" },
+   { "present": true, "slot": 6, "name": "Deniz", "conn": "connected" },
+   { "present": true, "slot": 7, "name": "Ece", "conn": "connected" }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ // [v3.1 LDN-7] Kablosuz, no room after 10 s: the Kablosuz tips
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" },
+ "lan": { "wireless": true, "rooms": [], "seconds_in_screen": 12 }
+}

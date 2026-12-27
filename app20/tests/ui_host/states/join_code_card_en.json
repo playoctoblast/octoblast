@@ -1,0 +1,7 @@
+{
+ // [3.5 SEC-8] the code card in English, busy
+ "base": "lan",
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "busy": true, "open_serial": 1 },
+ "settings": { "language": "en" }
+}

@@ -1,0 +1,5 @@
+{
+ // [3.5 SEC-8B] ruling 192: the host's running room match (desktop): an "At" chip right of every other real player's row in the players panel
+ "base": "match",
+ "room": { "can_kick": true }
+}

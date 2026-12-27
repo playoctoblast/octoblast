@@ -1,0 +1,7 @@
+{
+ // [3.5 PS4-KLAVYE] the PS4 with its system keyboard: the typed field (no picker)
+ "base": "lan",
+ "platform": { "text_entry": true, "clipboard": false },
+ "lan": { "rooms": [ { "is_private": true, "name": "Özel oda", "host_name": "" } ] },
+ "join_code": { "open": true, "room_id": "ODA-001", "open_serial": 1 }
+}

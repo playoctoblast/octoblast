@@ -1,0 +1,20 @@
+{
+ // [v3-voice2] RV2-P9: ZL+ZR toggled "Hep açık" on a Switch that only listens (nothing in the headset jack): it sends
+ // nothing, so no "Mikrofon açık" mark; its seats keep the grey struck microphone
+ "base": "room",
+ "platform": { "preset": "switch" },
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [
+   { "present": true, "slot": 0, "name": "Ayşe", "is_host": true, "is_me": false, "ready": true },
+   { "present": true, "slot": 1, "name": "Gökçe", "is_me": true, "is_host": false },
+   { "present": true, "slot": 2, "name": "Mert", "ready": true },
+   { "present": true, "slot": 3, "name": "Şule", "ready": true }
+  ]
+ },
+ "voice": {"available": true, "enabled": true, "volume": 100, "ptt_key": "V", "ptt_pad": "lefttrigger", "ptt_key_label": "V", "ptt_pad_label": "ZL",
+           "toggle_key": "M", "toggle_key_label": "M", "link": "live", "in_room": true, "always_on": true, "always_on_override": true,
+           "talking": false, "mic_kind": 4, "can_talk": false,
+           "seats": [{"has_voice": true, "speaking": true}, {"has_voice": true}, {"has_voice": false}, {"has_voice": true}]}
+}

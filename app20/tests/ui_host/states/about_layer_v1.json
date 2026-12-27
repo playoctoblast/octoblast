@@ -1,0 +1,18 @@
+{
+ // [3.7 T-CILA5] rulings 346/347: Hakkında of a live build of the old WM layer: "Sürüm 3.7 (1234) (ağ v1)"
+ "base": "advanced",
+ "identity": {
+  "app_title": "Octoblast",
+  "is_test_build": false,
+  "public_brand": true,
+  "version": "3.7",
+  "net_layer": "old"
+ },
+ "debug_cmds": [
+  {
+   "verb": "ui_about",
+   "arg": "on",
+   "serial": 1
+  }
+ ]
+}

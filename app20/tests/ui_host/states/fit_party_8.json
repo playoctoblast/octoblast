@@ -1,0 +1,136 @@
+{
+ // [3.5 PS4-ARAYUZ] the Tab menu of a Parti Modu game with 8 players, a recording and "Kim kimi patlattı?": every optional row on
+ "base": "match",
+ "match": {
+  "kind": "party",
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": true,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,2,1,0,0,0,1,0",
+     "self_kills": 0,
+     "deaths": 3
+    },
+    {
+     "present": true,
+     "kills": 5,
+     "kills_on": "1,0,0,3,1,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,1,0,0,0",
+     "self_kills": 2,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "1,1,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,0,0,0,1",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "0,0,1,0,0,1,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "1,0,0,0,0,0,0,0",
+     "self_kills": 1,
+     "deaths": 2
+    }
+   ]
+  },
+  "ram": {
+   "slot": [
+    {
+     "alive": false,
+     "dying": true
+    }
+   ]
+  },
+  "local_keys": {
+   "n": 1
+  },
+  "paused": true,
+  "replay_recording": true
+ },
+ "toasts": [],
+ "state": "match_menu",
+ "party": {
+  "count": 8,
+  "slots": [
+   null,
+   {
+    "joined": true,
+    "name": "Oyuncu 2",
+    "device": "pad",
+    "pad_number": 2
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 3",
+    "device": "pad",
+    "pad_number": 3
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 4",
+    "device": "pad",
+    "pad_number": 4
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 5",
+    "device": "pad",
+    "pad_number": 5
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 6",
+    "device": "pad",
+    "pad_number": 6
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 7",
+    "device": "pad",
+    "pad_number": 7
+   },
+   {
+    "joined": true,
+    "name": "Oyuncu 8",
+    "device": "pad",
+    "pad_number": 8
+   }
+  ]
+ }
+}

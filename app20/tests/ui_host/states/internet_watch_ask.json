@@ -1,0 +1,20 @@
+{
+ // [SEY-9] Apple Silicon: the question card with the estimated catch-up time (a match 412 s old: about 2 minutes)
+ "base": "internet",
+ "platform": { "can_spectate": true },
+ "internet": {
+  "rooms": [
+   { "watchable": true, "spectators": 2, "spectators_max": 8 },
+   { "watchable": true, "spectators": 3, "spectators_max": 8, "match_age_s": 412 }
+  ]
+ },
+ "problem": {
+  "notice": true,
+  "title": ["Oyun sürüyor.", "A game is running."],
+  "action": ["Şimdi izlersen oyuna yetişmen yaklaşık 2 dk sürer; ya da sonraki oyunu izleyebilirsin.", "If you watch now, catching up with the game takes about 2 min; or you can watch the next game."],
+  "main_label": ["Şimdi izle", "Watch now"],
+  "main_emit": 1,
+  "recheck_label": ["Sonraki oyunu izle", "Watch the next game"],
+  "recheck_emit": 3
+ }
+}

@@ -1,0 +1,14 @@
+{
+ // [B9] the relay's slows-the-room marks, seen by a player who is not marked: a yellow Wi-Fi mark (level 1) and an
+ // orange one (level 2) in the side panel next to the two players; no notice card
+ "base": "match",
+ "match": {
+  "roster": [
+   null,
+   null,
+   { "slow": 1 },
+   { "slow": 2 }
+  ]
+ },
+ "toasts": []
+}

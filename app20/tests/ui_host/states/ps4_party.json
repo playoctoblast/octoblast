@@ -1,0 +1,7 @@
+{
+ // [3.5 PS4-12] the PS4 copy of party_switch (PlayStation hints)
+ // [W5-CILAUI] SWP-4: Parti Modu on the Switch (no keyboard): the hint and P1's card name the 1st pad only
+ "base": "party",
+ "platform": { "preset": "ps4" },
+ "input": { "last_device": "pad" }
+}

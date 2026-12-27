@@ -1,0 +1,10 @@
+{
+ "base": "lan",
+ "platform": {
+  "preset": "windows"
+ },
+ "lan": {
+  "rooms": [],
+  "seconds_in_screen": 12
+ }
+}

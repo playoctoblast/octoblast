@@ -1,0 +1,13 @@
+{
+ // [3.7 X-MASTER] İnternetten Oyna: the password was wrong
+ "base": "internet",
+ "state": "internet",
+ "servers": {
+  "available": true
+ },
+ "internet": {
+  "reach": "unreachable",
+  "password": 2,
+  "detail": "Sunucu şifresi yanlış."
+ }
+}

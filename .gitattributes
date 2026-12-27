@@ -1,0 +1,6 @@
+# Binary assets: never diffed as text, never converted
+*.png   binary
+*.jpg   binary
+*.ttf   binary
+*.ico   binary
+*.icns  binary

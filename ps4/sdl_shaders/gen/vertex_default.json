@@ -1,0 +1,42 @@
+{
+ "descriptors": "cb",
+ "inputs": [
+  {
+   "name": "a_position",
+   "type": "float2"
+  },
+  {
+   "name": "a_color",
+   "type": "float4"
+  },
+  {
+   "name": "a_texCoord",
+   "type": "float2"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "v_texCoord",
+   "type": "float2"
+  },
+  {
+   "name": "v_color",
+   "type": "float4"
+  },
+  {
+   "name": "gl_Position",
+   "type": "float4"
+  },
+  {
+   "name": "gl_PointSize",
+   "type": "float1"
+  }
+ ],
+ "stage": "vertex",
+ "uniforms": [
+  {
+   "name": "u_projection",
+   "type": "float4x4"
+  }
+ ]
+}

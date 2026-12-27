@@ -1,0 +1,5 @@
+{
+ // Gelişmiş with the speed-test entry and a pass
+ "base": "advanced",
+ "speed": { "available": true, "has_last": true, "last_pass": true, "last_fps": 213 }
+}

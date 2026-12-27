@@ -1,0 +1,9 @@
+{
+ // [B5-FMT2] a stored server replay played to its end: paused on the last frame, "Tekrar bitti", Çık back to the Sunucu tab
+ "base": "match",
+ "match": { "kind": "replay" },
+ "replay": {
+  "player": { "room_name": "Sunucu", "when": "23 Kas 20:12", "paused": true, "speed": 1, "round": 3, "rounds": 0, "ended": true,
+              "t_ms": 512000, "total_ms": 512000, "can_next_round": false }
+ }
+}

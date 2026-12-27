@@ -1,0 +1,12 @@
+{
+ // [v3 T2] ruling 69 F2: another player (Ayşe) owns the room now; this joiner waits for her
+ "base": "room",
+ "room": {
+  "i_am_host": false,
+  "my_slot": 1,
+  "members": [ { "is_me": false }, { "is_me": true, "ready": false } ],
+  "hostmig": true,
+  "host_name": "Ayşe",
+  "notice": { "kind": "owner_changed", "name": "Ayşe", "me": false }
+ }
+}

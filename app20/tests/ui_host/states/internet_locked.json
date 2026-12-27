@@ -1,0 +1,13 @@
+{
+ // [3.7 X-MASTER] İnternetten Oyna: the server has a password
+ "base": "internet",
+ "state": "internet",
+ "servers": {
+  "available": true
+ },
+ "internet": {
+  "reach": "unreachable",
+  "password": 1,
+  "detail": "Bu sunucu şifreli."
+ }
+}

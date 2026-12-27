@@ -1,0 +1,7 @@
+{
+ // [v3.1 LDN-7] LAN'da Oyna on the Switch with the "Wi-Fi | Kablosuz (yalnız Switch)" selector (platform.can_wireless),
+ // on Wi-Fi: the Wi-Fi LAN's rooms as before (host/switch/ldn/ldn_ui.h)
+ "base": "lan",
+ "platform": { "preset": "switch", "can_wireless": true },
+ "input": { "last_device": "pad" }
+}

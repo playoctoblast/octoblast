@@ -1,0 +1,6 @@
+{
+ // task E: "Uygulamayı kapat" in the Tab menu of the room's host: "Oyun herkes için biter."
+ "base": "match_menu",
+ "room": { "present": true, "i_am_host": true },
+ "debug_cmds": [ { "verb": "ui_quit_confirm", "arg": "match", "serial": 1 } ]
+}

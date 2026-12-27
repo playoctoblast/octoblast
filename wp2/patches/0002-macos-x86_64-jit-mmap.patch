@@ -1,0 +1,112 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c74f6b9..d61c459 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -62,8 +62,12 @@ detect_architecture("__i386__" x86)
+ detect_architecture("__arm__" ARM)
+ detect_architecture("__aarch64__" ARM64)
+ 
++# blt2 x64jit patch: upstream 99d2900 turned the x86_64 macOS JIT off ("temporarily",
++# issue #2292). src/ARMJIT_Global.cpp now allocates JIT code memory with mmap on
++# x86_64 macOS (the melonDS <= 0.9.5 path), so the JIT may be built there again.
++option(MELONDS_MACOS_X64_JIT "Allow the JIT on x86_64 macOS (blt2 x64jit patch)" ON)
+ cmake_dependent_option(ENABLE_JIT "Enable JIT recompiler" ON
+-    "ARCHITECTURE STREQUAL x86_64 OR ARCHITECTURE STREQUAL ARM64;NOT ARCHITECTURE STREQUAL x86_64 OR NOT APPLE" OFF)
++    "ARCHITECTURE STREQUAL x86_64 OR ARCHITECTURE STREQUAL ARM64;NOT ARCHITECTURE STREQUAL x86_64 OR NOT APPLE OR MELONDS_MACOS_X64_JIT" OFF)
+ cmake_dependent_option(ENABLE_JIT_PROFILING "Enable JIT profiling with VTune" OFF "ENABLE_JIT" OFF)
+ option(ENABLE_OGLRENDERER "Enable OpenGL renderer" ON)
+ 
+diff --git a/src/ARMJIT_Global.cpp b/src/ARMJIT_Global.cpp
+index e4aa42f..dc51195 100644
+--- a/src/ARMJIT_Global.cpp
++++ b/src/ARMJIT_Global.cpp
+@@ -10,6 +10,9 @@
+ 
+ #include <stdio.h>
+ #include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <errno.h>
+ 
+ #include <mutex>
+ 
+@@ -25,7 +28,22 @@ std::mutex globalMutex;
+ #define APPLE_AARCH64
+ #endif
+ 
+-#if !defined(APPLE_AARCH64) && !defined(__NetBSD__) && !defined(__OpenBSD__)
++// blt2 x64jit patch (melonDS issue #2292, JIT off on x86_64 macOS since 99d2900):
++// the static CodeMemory[] below lands in __DATA, whose max protection is rw- in
++// binaries linked by current Apple linkers, so Init()'s mprotect(PROT_EXEC) fails
++// (its result was never checked) and the first jump into JIT code faults. x86_64
++// macOS therefore allocates code memory dynamically, as melonDS <= 0.9.5 did
++// (mmap RWX in the old x64 Compiler constructor, removed by 99ce959).
++// -DMELONDS_X64JIT_FORCE_STATIC rebuilds the old static path (diagnostic control).
++#if defined(__APPLE__) && defined(__x86_64__) && !defined(MELONDS_X64JIT_FORCE_STATIC)
++#define APPLE_X86_64_DYNAMIC
++#endif
++
++#if defined(APPLE_AARCH64) || defined(APPLE_X86_64_DYNAMIC) || defined(__NetBSD__) || defined(__OpenBSD__)
++#define DYNAMIC_CODE_MEM
++#endif
++
++#if !defined(DYNAMIC_CODE_MEM)
+ static constexpr size_t NumCodeMemSlices = 4;
+ static constexpr size_t CodeMemoryAlignedSize = NumCodeMemSlices * CodeMemorySliceSize;
+ 
+@@ -46,7 +64,7 @@ void* AllocateCodeMem()
+ {
+     std::lock_guard guard(globalMutex);
+ 
+-#if !defined(APPLE_AARCH64) && !defined(__NetBSD__) && !defined(__OpenBSD__)
++#if !defined(DYNAMIC_CODE_MEM)
+     if (AvailableCodeMemSlices)
+     {
+         int slice = __builtin_ctz(AvailableCodeMemSlices);
+@@ -61,6 +79,21 @@ void* AllocateCodeMem()
+     return VirtualAlloc(nullptr, CodeMemorySliceSize, MEM_RESERVE|MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+ #elif defined(APPLE_AARCH64)
+     return mmap(NULL, CodeMemorySliceSize, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS | MAP_JIT,-1, 0);
++#elif defined(APPLE_X86_64_DYNAMIC)
++    {
++        // melonDS <= 0.9.5 path: plain anonymous RWX mapping (works without the
++        // hardened runtime). MAP_JIT is the fallback for a hardened-runtime build
++        // signed with com.apple.security.cs.allow-jit.
++        void* mem = mmap(nullptr, CodeMemorySliceSize, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++        if (mem == MAP_FAILED)
++            mem = mmap(nullptr, CodeMemorySliceSize, PROT_READ | PROT_WRITE | PROT_EXEC, MAP_PRIVATE | MAP_ANONYMOUS | MAP_JIT, -1, 0);
++        if (mem == MAP_FAILED)
++        {
++            fprintf(stderr, "ARMJIT: cannot map %zu bytes of executable code memory: %s\n", CodeMemorySliceSize, strerror(errno));
++            abort();
++        }
++        return mem;
++    }
+ #elif defined(__NetBSD__)
+     return mmap(nullptr, CodeMemorySliceSize, PROT_MPROTECT(PROT_READ | PROT_WRITE | PROT_EXEC), MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+ #else
+@@ -73,7 +106,7 @@ void FreeCodeMem(void* codeMem)
+ {
+     std::lock_guard guard(globalMutex);
+ 
+-#if !defined(APPLE_AARCH64) && !defined(__NetBSD__) && !defined(__OpenBSD__)
++#if !defined(DYNAMIC_CODE_MEM)
+     for (int i = 0; i < NumCodeMemSlices; i++)
+     {
+         if (codeMem == &GetAlignedCodeMemoryStart()[CodeMemorySliceSize * i])
+@@ -102,10 +135,12 @@ void Init()
+         #ifdef _WIN32
+             DWORD dummy;
+             VirtualProtect(GetAlignedCodeMemoryStart(), CodeMemoryAlignedSize, PAGE_EXECUTE_READWRITE, &dummy);
+-        #elif defined(APPLE_AARCH64) || defined(__NetBSD__) || defined(__OpenBSD__)
+-            // Apple aarch64 always uses dynamic allocation
++        #elif defined(DYNAMIC_CODE_MEM)
++            // Apple (aarch64 and, with the blt2 x64jit patch, x86_64) always uses dynamic allocation
+         #else
+-            mprotect(GetAlignedCodeMemoryStart(), CodeMemoryAlignedSize, PROT_EXEC | PROT_READ | PROT_WRITE);
++            if (mprotect(GetAlignedCodeMemoryStart(), CodeMemoryAlignedSize, PROT_EXEC | PROT_READ | PROT_WRITE) != 0)
++                fprintf(stderr, "ARMJIT: mprotect(PROT_EXEC) on the static code memory failed: %s"
++                                " (JIT code will fault; melonDS issue #2292 on x86_64 macOS)\n", strerror(errno));
+         #endif
+ 
+         ARMJIT_Memory::RegisterFaultHandler();

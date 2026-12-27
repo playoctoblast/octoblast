@@ -1,0 +1,11 @@
+{
+ // [3.7 X-GIRIS H-353] a returned player's Tab menu (a Party session on a seat of the room's match): no Kontroller, Oyundan çık
+ "base": "match_menu",
+ "match": {
+  "kind": "party",
+  "menu_runs": true
+ },
+ "room": {
+  "present": false
+ }
+}

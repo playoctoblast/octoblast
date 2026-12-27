@@ -1,0 +1,43 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: inline the hot JIT block lookup in the opt-in rec8 timing build
+
+diff --git a/src/ARMJIT.cpp b/src/ARMJIT.cpp
+--- a/src/ARMJIT.cpp
++++ b/src/ARMJIT.cpp
+@@ -1078,6 +1078,7 @@
+     }
+ }
+ 
++#ifndef BLT2_PS4_REC8_INLINE_LOOKUP
+ JitBlockEntry ARMJIT::LookUpBlock(u32 num, u64* entries, u32 offset, u32 addr) noexcept
+ {
+     u64* entry = &entries[offset / 2];
+@@ -1085,6 +1086,7 @@
+         return JITCompiler.AddEntryOffset((u32)*entry);
+     return NULL;
+ }
++#endif
+ 
+ void ARMJIT::blockSanityCheck(u32 num, u32 blockAddr, JitBlockEntry entry) noexcept
+ {
+diff --git a/src/ARMJIT.h b/src/ARMJIT.h
+--- a/src/ARMJIT.h
++++ b/src/ARMJIT.h
+@@ -62,7 +62,17 @@
+         if (CodeMemRegions[region][(localAddr & 0x7FFFFFF) / 512].Code & (1 << ((localAddr & 0x1FF) / 16)))
+             InvalidateByAddr(localAddr);
+     }
++#ifdef BLT2_PS4_REC8_INLINE_LOOKUP
++    JitBlockEntry LookUpBlock(u32 num, u64* entries, u32 offset, u32 addr) noexcept
++    {
++        const u64 entry = entries[offset / 2];
++        if (entry >> 32 == (addr | num))
++            return JITCompiler.AddEntryOffset((u32)entry);
++        return nullptr;
++    }
++#else
+     JitBlockEntry LookUpBlock(u32 num, u64* entries, u32 offset, u32 addr) noexcept;
++#endif
+     bool SetupExecutableRegion(u32 num, u32 blockAddr, u64*& entry, u32& start, u32& size) noexcept;
+     u32 LocaliseCodeAddress(u32 num, u32 addr) const noexcept;
+ 

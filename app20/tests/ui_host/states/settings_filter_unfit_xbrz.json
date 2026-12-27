@@ -1,0 +1,6 @@
+{
+ // [AND-15] a device on which xBRZ was measured never to fit (present/filter_offer.cpp): that one choice is greyed; the saved
+ // xBRZ is not applied, so the row shows Standart; CRT and HQx stay selectable
+ "base": "settings",
+ "display": { "chosen": "xbrz", "unfit": 2 }
+}

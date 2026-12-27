@@ -1,0 +1,161 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+PS4: use console-verified anonymous RWX code slices and disable fastmem
+
+diff --git a/src/ARMJIT_Global.cpp b/src/ARMJIT_Global.cpp
+--- a/src/ARMJIT_Global.cpp
++++ b/src/ARMJIT_Global.cpp
+@@ -6,7 +6,10 @@
+ #else
+ #include <sys/mman.h>
+ #include <unistd.h>
++#ifdef __ORBIS__
++#include <orbis/libkernel.h>
+ #endif
++#endif
+ 
+ #include <stdio.h>
+ #include <stdint.h>
+@@ -39,7 +42,7 @@
+ #define APPLE_X86_64_DYNAMIC
+ #endif
+ 
+-#if defined(APPLE_AARCH64) || defined(APPLE_X86_64_DYNAMIC) || defined(__NetBSD__) || defined(__OpenBSD__)
++#if defined(APPLE_AARCH64) || defined(APPLE_X86_64_DYNAMIC) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__ORBIS__)
+ #define DYNAMIC_CODE_MEM
+ #endif
+ 
+@@ -94,6 +97,19 @@
+         }
+         return mem;
+     }
++#elif defined(__ORBIS__)
++    // OCTT00012 verified anonymous RWX mappings in the PS4 gde profile.
++    static_assert(MAP_ANON == 0x1000, "Expected the PS4 kernel mmap flag");
++    void* mem = nullptr;
++    const int rc = sceKernelMmap(nullptr, CodeMemorySliceSize, PROT_READ | PROT_WRITE | PROT_EXEC,
++                                 MAP_PRIVATE | MAP_ANON, -1, 0, &mem);
++    if (rc != 0 || !mem)
++    {
++        fprintf(stderr, "ARMJIT: sceKernelMmap failed for %zu bytes of code memory (0x%08x)\n",
++                CodeMemorySliceSize, static_cast<unsigned>(rc));
++        abort();
++    }
++    return mem;
+ #elif defined(__NetBSD__)
+     return mmap(nullptr, CodeMemorySliceSize, PROT_MPROTECT(PROT_READ | PROT_WRITE | PROT_EXEC), MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+ #else
+@@ -120,6 +136,10 @@
+ 
+ #ifdef _WIN32
+     VirtualFree(codeMem, CodeMemorySliceSize, MEM_RELEASE|MEM_DECOMMIT);
++#elif defined(__ORBIS__)
++    const int rc = sceKernelMunmap(codeMem, CodeMemorySliceSize);
++    if (rc != 0)
++        fprintf(stderr, "ARMJIT: sceKernelMunmap failed for code memory (0x%08x)\n", static_cast<unsigned>(rc));
+ #else
+     munmap(codeMem, CodeMemorySliceSize);
+ #endif
+@@ -136,7 +156,7 @@
+             DWORD dummy;
+             VirtualProtect(GetAlignedCodeMemoryStart(), CodeMemoryAlignedSize, PAGE_EXECUTE_READWRITE, &dummy);
+         #elif defined(DYNAMIC_CODE_MEM)
+-            // Apple (aarch64 and, with the blt2 x64jit patch, x86_64) always uses dynamic allocation
++            // Each slice is mapped by AllocateCodeMem().
+         #else
+             if (mprotect(GetAlignedCodeMemoryStart(), CodeMemoryAlignedSize, PROT_EXEC | PROT_READ | PROT_WRITE) != 0)
+                 fprintf(stderr, "ARMJIT: mprotect(PROT_EXEC) on the static code memory failed: %s"
+diff --git a/src/ARMJIT_Memory.cpp b/src/ARMJIT_Memory.cpp
+--- a/src/ARMJIT_Memory.cpp
++++ b/src/ARMJIT_Memory.cpp
+@@ -25,7 +25,11 @@
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ #include <unistd.h>
++#ifdef __ORBIS__
++#include <orbis/libkernel.h>
++#else
+ #include <signal.h>
++#endif
+ #endif
+ 
+ #if defined(__ANDROID__)
+@@ -191,7 +195,7 @@
+     return EXCEPTION_CONTINUE_SEARCH;
+ }
+ 
+-#else
++#elif !defined(__ORBIS__)
+ 
+ static struct sigaction OldSaSegv;
+ static struct sigaction OldSaBus;
+@@ -747,7 +751,7 @@
+ 
+ bool ARMJIT_Memory::IsFastMemSupported()
+ {
+-#if defined(__APPLE__) || defined(__OpenBSD__)
++#if defined(__APPLE__) || defined(__OpenBSD__) || defined(__ORBIS__)
+     return false;
+ #else
+     static bool initialised = false;
+@@ -787,7 +791,7 @@
+     {
+         Log(LogLevel::Error, "Could not load new Windows virtual memory functions, fast memory is disabled.\n");
+     }
+-#else
++#elif !defined(__ORBIS__)
+     struct sigaction sa;
+     sa.sa_handler = nullptr;
+     sa.sa_sigaction = &SigsegvHandler;
+@@ -814,7 +818,7 @@
+         FreeLibrary(KernelBaseDll);
+         KernelBaseDll = nullptr;
+     }
+-#else
++#elif !defined(__ORBIS__)
+     sigaction(SIGSEGV, &OldSaSegv, nullptr);
+ #ifdef __APPLE__
+     sigaction(SIGBUS, &OldSaBus, nullptr);
+@@ -890,7 +894,18 @@
+     {
+         // old Windows version
+         MemoryBase = new u8[MemoryTotalSize];
++    }
++#elif defined(__ORBIS__)
++    // Fastmem is disabled. Allocate just the ordinary DS memory backing store.
++    void* mem = nullptr;
++    const int rc = sceKernelMmap(nullptr, MemoryTotalSize, PROT_READ | PROT_WRITE,
++                                 MAP_PRIVATE | MAP_ANON, -1, 0, &mem);
++    if (rc != 0 || !mem)
++    {
++        Log(LogLevel::Error, "ARMJIT: cannot map DS memory (0x%08x)\n", static_cast<unsigned>(rc));
++        abort();
+     }
++    MemoryBase = static_cast<u8*>(mem);
+ #else
+     MemoryBase = (u8*)mmap(nullptr, VirtmemAreaSize, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
+ 
+@@ -927,8 +942,13 @@
+ 
+     mmap(MemoryBase, MemoryTotalSize, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED, MemoryFile, 0);
+ #endif
++#ifdef __ORBIS__
++    FastMem9Start = nullptr;
++    FastMem7Start = nullptr;
++#else
+     FastMem9Start = MemoryBase+MemoryTotalSize;
+     FastMem7Start = static_cast<u8*>(FastMem9Start)+AddrSpaceSize;
++#endif
+ }
+ 
+ ARMJIT_Memory::~ARMJIT_Memory() noexcept
+@@ -975,6 +995,10 @@
+     {
+         delete[] MemoryBase;
+     }
++#elif defined(__ORBIS__)
++    const int rc = sceKernelMunmap(MemoryBase, MemoryTotalSize);
++    if (rc != 0)
++        Log(LogLevel::Error, "ARMJIT: sceKernelMunmap failed for DS memory (0x%08x)\n", static_cast<unsigned>(rc));
+ #else
+     if (MemoryBase)
+     {

@@ -1,0 +1,7 @@
+{
+ // [B5-2] a download waiting for the server (REPLAY_BUSY)
+ "base": "home", "state": "replays",
+ "replay": { "list": { "server": { "available": true, "tab": true, "state": "ready", "dl_active": true, "dl_waiting": true,
+   "dl_title": "21 Kas 19:30  ·  Deniz, Elif, Kaan, Ece", "dl_got": 0, "dl_total": 2400000,
+   "entries": [ { "id": "7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f", "when": "21 Kas 19:30", "players": [ "Deniz" ], "duration_ms": 1830000, "size_bytes": 2400000 } ] } } }
+}

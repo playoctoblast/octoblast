@@ -1,0 +1,80 @@
+{
+ // [3.5 OLUM-MATRIS] a spectator: offered while the game runs, even with every bomber alive
+
+ "base": "match",
+ "match": {
+  "kind": "room",
+  "spect": {
+   "active": true,
+   "spectators": 2,
+   "room_name": "Ayşe'nin odası"
+  },
+  "karne": {
+   "live": true,
+   "tracker": 3,
+   "game": 1,
+   "rounds": 2,
+   "round_open": true,
+   "n_players": 8,
+   "seat": [
+    {
+     "present": true,
+     "kills": 4,
+     "kills_on": "0,2,1,0,0,0,1,0",
+     "self_kills": 0,
+     "deaths": 3
+    },
+    {
+     "present": true,
+     "kills": 5,
+     "kills_on": "1,0,0,3,1,0,0,0",
+     "self_kills": 1,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,1,0,0,0",
+     "self_kills": 2,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "1,1,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 4
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "0,0,0,0,0,0,0,1",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 0,
+     "kills_on": "0,0,0,0,0,0,0,0",
+     "self_kills": 0,
+     "deaths": 2
+    },
+    {
+     "present": true,
+     "kills": 2,
+     "kills_on": "0,0,1,0,0,1,0,0",
+     "self_kills": 0,
+     "deaths": 1
+    },
+    {
+     "present": true,
+     "kills": 1,
+     "kills_on": "1,0,0,0,0,0,0,0",
+     "self_kills": 1,
+     "deaths": 2
+    }
+   ]
+  }
+ },
+ "toasts": []
+}

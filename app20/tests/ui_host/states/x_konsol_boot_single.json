@@ -1,0 +1,5 @@
+{
+ // [3.7 X-KONSOL H-128] a game without a room while its session is built (one player, Parti Modu, a replay)
+ "base": "booting",
+ "room.present": false
+}

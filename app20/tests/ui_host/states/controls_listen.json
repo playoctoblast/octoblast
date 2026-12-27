@@ -1,0 +1,10 @@
+{
+ "base": "controls",
+ "controls": {
+  "listening": {
+   "active": true,
+   "is_pad": true,
+   "target": "A"
+  }
+ }
+}

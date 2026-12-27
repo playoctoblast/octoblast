@@ -1,0 +1,5 @@
+{
+ // [3.5 HIZ-KAPI] the first-run offer on Home
+ "base": "home",
+ "speed": { "available": true, "stage": 1, "why": 0, "open_serial": 1 }
+}

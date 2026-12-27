@@ -1,0 +1,11 @@
+{
+ // [v3.1 LCAP + B10] the stepper at its top (150 ms) and a "hiccup" suggestion; shot also at 960x600 (narrow)
+ "base": "lan",
+ "settings": {
+  "room_lcap_l": 9,
+  "lcap_last": {
+   "present": true, "rec_l": 5, "slow_pct": 12, "cause": "hiccup",
+   "text": ["Son oyun: %12 yavaş. Kısa kesintiler; tavan çözmez. Öneri: 83 ms", "Last game: 12% slow. Short dropouts; the ceiling does not help. Suggested: 83 ms"]
+  }
+ }
+}

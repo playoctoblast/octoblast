@@ -1,0 +1,13 @@
+{
+ "base": "setup",
+ "setup": {
+  "files": [
+   {"state": "wrong", "path_display": "~/Oyunlar/DS/Bomberman Land Touch 2 (Europe) yedek kopyası (değiştirilmiş).nds",
+    "problem": ["Avrupa sürümü, ama dosya değiştirilmiş ya da bozuk (içeriği farklı). Değiştirilmemiş bir kopya gerekiyor; kırpılmış kopya da olur.",
+                "The European version, but the file was changed or is damaged (different content). An unchanged copy is needed; a trimmed copy is fine."]}
+  ],
+  "note": ["tatil.jpg: Bu dosya tanınmadı. Beklenen: oyun dosyası (.nds).",
+           "tatil.jpg: This file is not recognised. Expected: the game file (.nds)."],
+  "note_bad": true
+ }
+}

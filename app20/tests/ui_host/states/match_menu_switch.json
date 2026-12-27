@@ -1,0 +1,5 @@
+{
+ // task E: no Tam ekran on the Switch. G06 fix F2: "Uygulamayı kapat" is there (the host maps it to the platform exit)
+ "base": "match_menu",
+ "platform": { "preset": "switch" }
+}

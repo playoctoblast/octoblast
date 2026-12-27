@@ -1,0 +1,10 @@
+{
+ "base": "advanced",
+ "debug_cmds": [
+  {
+   "verb": "ui_logs",
+   "arg": "on",
+   "serial": 1
+  }
+ ]
+}

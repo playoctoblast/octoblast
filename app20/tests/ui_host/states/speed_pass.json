@@ -1,0 +1,4 @@
+{
+ "base": "home",
+ "speed": { "available": true, "stage": 3, "fps": 213, "p99_ms": 6.1, "has_last": true, "last_pass": true, "last_fps": 213, "open_serial": 1 }
+}

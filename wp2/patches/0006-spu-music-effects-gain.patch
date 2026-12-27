@@ -1,0 +1,495 @@
+diff --git a/src/SPU.cpp b/src/SPU.cpp
+index e1d49f9..677076e 100644
+--- a/src/SPU.cpp
++++ b/src/SPU.cpp
+@@ -222,6 +222,8 @@ SPU::SPU(melonDS::NDS& nds, AudioBitDepth bitdepth, AudioInterpolation interpola
+     OutputBufferWritePos = 0;
+ 
+     SetSampleRate(AudioSampleRate::_32KHz);
++
++    MixSplitReset();   // [BLT2 0006]
+ }
+ 
+ SPU::~SPU()
+@@ -255,6 +257,8 @@ void SPU::Reset()
+     Capture[0].Reset();
+     Capture[1].Reset();
+ 
++    MixSplitReset();   // [BLT2 0006] the work area is found again (the gains and the music list stay)
++
+     NDS.ScheduleEvent(Event_SPU, false, 1024, 0, 0);
+ }
+ 
+@@ -312,6 +316,7 @@ void SPU::SetSampleRate(AudioSampleRate rate)
+     }
+ 
+     memset(OutputLastSamples, 0, sizeof(OutputLastSamples));
++    memset(MixLastHeard, 0, sizeof(MixLastHeard));   // [BLT2 0006]
+ }
+ 
+ 
+@@ -467,6 +472,7 @@ T SPUChannel::FIFO_ReadData()
+ 
+ void SPUChannel::Start()
+ {
++    ++StartSeq;   // [BLT2 0006] host-side only (the split re-decides a restarted channel)
+     Timer = TimerReload;
+ 
+     if (((Cnt >> 29) & 0x3) == 3)
+@@ -861,6 +867,42 @@ void SPU::Mix(u32 spucycles)
+     s32 left = 0, right = 0;
+     s32 leftoutput = 0, rightoutput = 0;
+ 
++    // [BLT2 0006] the split (MixSplitOn): the same per-channel integers go into left / right as in the stock path, and
++    // the MUSIC and PASS parts are also summed on their own (EFFECTS = the rest). Off: the stock lines, unchanged.
++    // OutputLastSamples (in savestates) keeps the stock output; what is heard goes to the blips from MixLastHeard. A DSi
++    // (its I2S mixes the DSP into the output) always takes the stock path.
++    const bool split = MixSplitOn && NDS.ConsoleType == 0;
++    s32 mleft = 0, mright = 0, pleft = 0, pright = 0;
++    s32 heardleft = 0, heardright = 0;
++    bool refresh = false, rebuilt = false;
++    if (split)
++    {
++        if ((MixSamples & 1023) == 0) MixValidate();
++        if (MixRegion >= 0 && (MixSamples & 31) == 0) { MixRebuildTracks(); rebuilt = true; refresh = true; }
++        ++MixSamples;
++    }
++    auto pan = [&](u32 n, s32 in)
++    {
++        SPUChannel& ch = Channels[n];
++        if (!split) { ch.PanOutput(in, left, right); return; }
++        s32 l = 0, r = 0;
++        ch.PanOutput(in, l, r);
++        left += l;
++        right += r;
++        if (!(ch.Cnt & (1u << 31))) MixOwn[n] = -1;
++        if (l == 0 && r == 0) return;
++        if (refresh || !MixFresh[n] || ch.StartSeq != MixSeq[n])
++        {
++            if (!rebuilt && MixRegion >= 0 && ch.StartSeq != MixSeq[n]) { MixRebuildTracks(); rebuilt = true; }
++            MixDecide(n);
++        }
++        const u8 k = MixKind[n];
++        ++MixStats.ChanSamples[k];
++        if (k <= MixDirectEffect) ++MixStats.PrioSamples[MixChPrio[n]];
++        if (MixCls[n] == MixClsMusic) { mleft += l; mright += r; }
++        else if (MixCls[n] == MixClsPass) { pleft += l; pright += r; }
++    };
++
+     if (Cnt & (1<<15))
+     {
+         s32 ch0 = Channels[0].DoRun(spucycles);
+@@ -869,18 +911,18 @@ void SPU::Mix(u32 spucycles)
+         s32 ch3 = Channels[3].DoRun(spucycles);
+ 
+         // TODO: addition from capture registers
+-        Channels[0].PanOutput(ch0, left, right);
+-        Channels[2].PanOutput(ch2, left, right);
++        pan(0, ch0);
++        pan(2, ch2);
+ 
+-        if (!(Cnt & (1<<12))) Channels[1].PanOutput(ch1, left, right);
+-        if (!(Cnt & (1<<13))) Channels[3].PanOutput(ch3, left, right);
++        if (!(Cnt & (1<<12))) pan(1, ch1);
++        if (!(Cnt & (1<<13))) pan(3, ch3);
+ 
+         for (int i = 4; i < 16; i++)
+         {
+             SPUChannel* chan = &Channels[i];
+ 
+             s32 channel = chan->DoRun(spucycles);
+-            chan->PanOutput(channel, left, right);
++            pan(i, channel);
+         }
+ 
+         // sound capture
+@@ -961,6 +1003,14 @@ void SPU::Mix(u32 spucycles)
+             }
+             break;
+         }
++
++        // [BLT2 0006] the gains, on the mixer output only (a channel 1 / 3 output selection passes unscaled); the heard
++        // output then takes the same final stage as the stock one (MixFinal); at unity it is left / right exactly
++        if (split)
++        {
++            heardleft = (Cnt & 0x0300) == 0 ? MixSplitCombine(mleft, left - mleft - pleft, pleft, MixGainMusic, MixGainEffects) : leftoutput;
++            heardright = (Cnt & 0x0C00) == 0 ? MixSplitCombine(mright, right - mright - pright, pright, MixGainMusic, MixGainEffects) : rightoutput;
++        }
+     }
+ 
+     leftoutput = ((s64)leftoutput * MasterVolume) >> 7;
+@@ -1008,10 +1058,24 @@ void SPU::Mix(u32 spucycles)
+ 
+     BlipTimer += spucycles;
+ 
++    if (split)
++    {
++        // [BLT2 0006] the heard output to the blips; OutputLastSamples below still gets the stock output
++        const s16 heard[2] = {MixFinal(heardleft), MixFinal(heardright)};
++        if (heard[0] != MixLastHeard[0])
++            blip_add_delta(BlipLeft, BlipTimer, (int) heard[0] - MixLastHeard[0]);
++        if (heard[1] != MixLastHeard[1])
++            blip_add_delta(BlipRight, BlipTimer, (int) heard[1] - MixLastHeard[1]);
++        MixLastHeard[0] = heard[0];
++        MixLastHeard[1] = heard[1];
++    }
++    else
++    {
+     if (output[0] != OutputLastSamples[0])
+         blip_add_delta(BlipLeft, BlipTimer, (int) output[0] - OutputLastSamples[0]);
+     if (output[1] != OutputLastSamples[1])
+         blip_add_delta(BlipRight, BlipTimer, (int) output[1] - OutputLastSamples[1]);
++    }
+ 
+     OutputLastSamples[0] = output[0];
+     OutputLastSamples[1] = output[1];
+@@ -1022,6 +1086,250 @@ void SPU::Mix(u32 spucycles)
+     NDS.ScheduleEvent(Event_SPU, true, MixInterval, 0, MixInterval >> 1);
+ }
+ 
++// ── [BLT2 0006] the music / effects split: host state only, emulated memory is only READ ──
++namespace
++{
++// SNDWork layout from libntr (MIT), include/nitro/snd/common/{exchannel,seq,work}.h; checked at run time by the scan
++constexpr u32 kMixChStride = 84, kMixPlStride = 36, kMixTrStride = 64;
++constexpr u32 kMixPlBase = 16 * kMixChStride, kMixTrBase = kMixPlBase + 16 * kMixPlStride;
++constexpr u32 kMixWorkSize = kMixTrBase + 32 * kMixTrStride;
++constexpr u32 kMixChType = 1, kMixChFlags = 3, kMixChCbData = 76, kMixPlPrio = 4, kMixPlTracks = 8;
++}
++
++void SPU::MixSplitReset()
++{
++    MixRegion = -1;
++    MixOffset = 0;
++    MixSamples = 0;
++    MixPlayers = 0;
++    memset(MixTrk2Pl, 0xFF, sizeof(MixTrk2Pl));
++    memset(MixFresh, 0, sizeof(MixFresh));
++    memset(MixOwn, -1, sizeof(MixOwn));
++    MixStats.VerifiedFrame = 0xFFFFFFFF;
++    MixStats.Region = -1;
++    MixStats.Offset = 0;
++}
++
++void SPU::MixSplitUpdate()
++{
++    const bool on = MixSplitForced || MixGainMusic != MixGainUnity || MixGainEffects != MixGainUnity;
++    if (on && !MixSplitOn)
++    {
++        // (re)start: every channel is decided again, the work area is validated at the next sample; the heard level
++        // starts where the stock output is
++        memset(MixFresh, 0, sizeof(MixFresh));
++        memset(MixOwn, -1, sizeof(MixOwn));
++        MixSamples = 0;
++        MixLastHeard[0] = OutputLastSamples[0];
++        MixLastHeard[1] = OutputLastSamples[1];
++    }
++    else if (!on && MixSplitOn)
++    {
++        // back to the stock path: one step at the last sample's time brings the blips' level from the heard output back
++        // to the stock one, which the stock deltas continue from
++        if (OutputLastSamples[0] != MixLastHeard[0]) blip_add_delta(BlipLeft, BlipTimer, (int) OutputLastSamples[0] - MixLastHeard[0]);
++        if (OutputLastSamples[1] != MixLastHeard[1]) blip_add_delta(BlipRight, BlipTimer, (int) OutputLastSamples[1] - MixLastHeard[1]);
++    }
++    MixSplitOn = on;
++}
++
++// the stock final stage (master volume, >> 8, bias, mute, clamp, 10-bit) for the heard output of the split
++s16 SPU::MixFinal(s32 v) const
++{
++    v = (s32)(((s64)v * MasterVolume) >> 7);
++    v >>= 8;
++    if (ApplyBias) v += (Bias << 6) - 0x8000;
++    s16 o = Mute ? 0 : (s16)std::clamp(v, -0x8000, 0x7FFF);
++    if (Degrade10Bit) o &= 0xFFC0;
++    return o;
++}
++
++void SPU::SetMixGains(u32 musicQ15, u32 effectsQ15)
++{
++    MixGainMusic = std::min(musicQ15, MixGainUnity);
++    MixGainEffects = std::min(effectsQ15, MixGainUnity);
++    MixSplitUpdate();
++}
++
++void SPU::SetMixMusicPriorities(const u8* prios, u32 count)
++{
++    memset(MixMusicPrio, 0, sizeof(MixMusicPrio));
++    for (u32 i = 0; prios && i < count; i++) MixMusicPrio[prios[i]] = true;
++    memset(MixFresh, 0, sizeof(MixFresh));
++}
++
++void SPU::SetMixSplitForced(bool on)
++{
++    MixSplitForced = on;
++    MixSplitUpdate();
++}
++
++u16 SPU::GetMixSplitPlayers(u8 prio[16]) const
++{
++    if (prio) memcpy(prio, MixPlPrio, 16);
++    return MixPlayers;
++}
++
++const u8* SPU::MixRegionData(s32 r, u32& size) const
++{
++    switch (r)
++    {
++    case 1: size = NDS.ARM7WRAMSize; return NDS.ARM7WRAM;
++    case 2: size = NDS.SharedWRAMSize; return NDS.SharedWRAM;
++    }
++    size = 0;
++    return nullptr;
++}
++
++// an ARM7 pointer -> its offset in region r
++bool SPU::MixPtrOff(s32 r, u32 p, u32& o) const
++{
++    switch (r)
++    {
++    case 1: if (p < 0x03800000u || p >= 0x04000000u) return false; o = p & 0xFFFF; return true;
++    case 2: if (p < 0x03000000u || p >= 0x03800000u) return false; o = p & 0x7FFF; return true;
++    }
++    return false;
++}
++
++// the track index a channel's callback data points to, in the work area at `base` of region r; -1 if none
++int SPU::MixTrackOf(s32 r, u32 base, u32 cbd) const
++{
++    u32 o;
++    if (!MixPtrOff(r, cbd, o) || o < base + kMixTrBase) return -1;
++    const u32 rel = o - (base + kMixTrBase);
++    if (rel >= 32 * kMixTrStride || rel % kMixTrStride) return -1;
++    return int(rel / kMixTrStride);
++}
++
++bool SPU::MixLayoutOk(const u8* d, u32 o) const
++{
++    for (u32 k = 0; k < 16; k++)
++        if (d[o + k * kMixChStride] != k || d[o + k * kMixChStride + kMixChType] > 2) return false;
++    return true;
++}
++
++// The work area: 16 driver channel records numbered 0..15 at the record stride, at least one of them active with its
++// callback data pointing into the area's own track array (that pointer confirms the candidate). ARM7 WRAM, then shared
++// WRAM (the ARM7 driver keeps it there; main RAM is not scanned).
++void SPU::MixScan()
++{
++    ++MixStats.Scans;
++    for (s32 r : {1, 2})
++    {
++        u32 sz;
++        const u8* d = MixRegionData(r, sz);
++        if (!d || sz < kMixWorkSize) continue;
++        for (u32 o = 0; o + kMixWorkSize <= sz; o += 4)
++        {
++            if (d[o] != 0 || d[o + kMixChStride] != 1 || !MixLayoutOk(d, o)) continue;
++            for (u32 k = 0; k < 16; k++)
++            {
++                u32 cbd;
++                memcpy(&cbd, d + o + k * kMixChStride + kMixChCbData, 4);
++                if ((d[o + k * kMixChStride + kMixChFlags] & 1) && MixTrackOf(r, o, cbd) >= 0)
++                {
++                    MixRegion = r;
++                    MixOffset = o;
++                    MixStats.Region = r;
++                    MixStats.Offset = o;
++                    if (MixStats.VerifiedFrame == 0xFFFFFFFF) MixStats.VerifiedFrame = NDS.NumFrames;
++                    memset(MixFresh, 0, sizeof(MixFresh));
++                    MixRebuildTracks();
++                    return;
++                }
++            }
++        }
++    }
++}
++
++void SPU::MixValidate()
++{
++    if (MixRegion >= 0)
++    {
++        u32 sz;
++        const u8* d = MixRegionData(MixRegion, sz);
++        if (d && MixOffset + kMixWorkSize <= sz && MixLayoutOk(d, MixOffset)) return;
++        ++MixStats.Losses;
++        MixRegion = -1;
++        MixStats.Region = -1;
++        MixPlayers = 0;
++        memset(MixFresh, 0, sizeof(MixFresh));
++    }
++    MixScan();
++}
++
++void SPU::MixRebuildTracks()
++{
++    u32 sz;
++    const u8* d = MixRegionData(MixRegion, sz);
++    memset(MixTrk2Pl, 0xFF, sizeof(MixTrk2Pl));
++    u16 mask = 0;
++    if (!d) { MixPlayers = 0; return; }
++    for (u32 p = 0; p < 16; p++)
++    {
++        const u32 pb = MixOffset + kMixPlBase + p * kMixPlStride;
++        if (!(d[pb] & 1)) continue;
++        mask |= u16(1u << p);
++        MixPlPrio[p] = d[pb + kMixPlPrio];
++        for (u32 k = 0; k < 16; k++)
++        {
++            const u8 t = d[pb + kMixPlTracks + k];
++            if (t < 32) MixTrk2Pl[t] = u8(p);
++        }
++    }
++    MixPlayers = mask;
++}
++
++// a channel's decision: its player's priority (music list) when the driver record names an active track of an active
++// player; else the decision of the channel's last player while the same hardware note plays (release tails); else EFFECT
++// (ambiguous). Without a confirmed work area: PASS (full volume).
++void SPU::MixDecide(u32 n)
++{
++    SPUChannel& ch = Channels[n];
++    MixSeq[n] = ch.StartSeq;
++    MixFresh[n] = true;
++    u32 sz;
++    const u8* d = MixRegion >= 0 ? MixRegionData(MixRegion, sz) : nullptr;
++    if (!d)
++    {
++        MixCls[n] = MixClsPass;
++        MixKind[n] = MixUnverified;
++        MixOwn[n] = -1;
++        return;
++    }
++    const u32 rb = MixOffset + n * kMixChStride;
++    const u32 src = ch.SrcAddr;
++    int pl = -1;
++    if (d[rb + kMixChFlags] & 1)
++    {
++        u32 cbd;
++        memcpy(&cbd, d + rb + kMixChCbData, 4);
++        const int t = MixTrackOf(MixRegion, MixOffset, cbd);
++        if (t >= 0 && (d[MixOffset + kMixTrBase + u32(t) * kMixTrStride] & 1) && MixTrk2Pl[t] < 16) pl = MixTrk2Pl[t];
++    }
++    if (pl >= 0)
++    {
++        const bool mus = MixMusicPrio[MixPlPrio[pl]];
++        MixOwn[n] = mus ? 1 : 0;
++        MixOwnSrc[n] = src;
++        MixChPrio[n] = MixPlPrio[pl];
++        MixCls[n] = mus ? MixClsMusic : MixClsEffect;
++        MixKind[n] = mus ? MixDirectMusic : MixDirectEffect;
++    }
++    else if (MixOwn[n] >= 0 && MixOwnSrc[n] == src)
++    {
++        MixCls[n] = MixOwn[n] ? MixClsMusic : MixClsEffect;
++        MixKind[n] = MixOwn[n] ? MixInheritedMusic : MixInheritedEffect;
++    }
++    else
++    {
++        MixOwn[n] = -1;
++        MixCls[n] = MixClsEffect;
++        MixKind[n] = MixAmbiguous;
++    }
++}
++
+ void SPU::BufferAudio()
+ {
+     blip_end_frame(BlipLeft, BlipTimer);
+diff --git a/src/SPU.h b/src/SPU.h
+index 34af364..e6e156d 100644
+--- a/src/SPU.h
++++ b/src/SPU.h
+@@ -22,6 +22,10 @@
+ #include "Savestate.h"
+ #include "Platform.h"
+ 
++// [BLT2 0006] this core has the host-side music / effects split (SPU::SetMixGains); test tools built against either core
++// tree check for it
++#define MELONDS_SPU_MIX_SPLIT 1
++
+ struct blip_t;
+ 
+ namespace melonDS
+@@ -80,6 +84,7 @@ public:
+     u8 Pan = 0;
+ 
+     bool KeyOn = false;
++    u32 StartSeq = 0;   // [BLT2 0006] host-side key-on count for the music / effects split (never in a savestate)
+     u32 Timer = 0;
+     s32 Pos = 0;
+     s16 PrevSample[3] {};
+@@ -263,6 +268,75 @@ public:
+     void Write16(u32 addr, u16 val);
+     void Write32(u32 addr, u32 val);
+ 
++    // ── [BLT2 0006] host-side music / effects gains (wp2/patches/0006-spu-music-effects-gain.patch) ──
++    // HOST STATE ONLY: nothing below is in DoSavestate, read by an emulated path, or written to emulated memory. The
++    // classifier READS the ARM7 sound driver's work area (SNDWork: channel[16], player[16], track[32]) to tell each
++    // channel's player; a player whose priority is in the host's music list is MUSIC, every other classified sound is
++    // EFFECTS; a note's release tail keeps the decision of the player that last owned the channel (same hardware note,
++    // same source address). Until the work area is found and confirmed every channel passes at full volume.
++    // The gains scale the left / right MIXER output before the one final stage (master volume, >> 8, bias, clamp); the
++    // sound capture units keep taking the unscaled mix. Both gains at unity and not forced = the stock path, bit for bit.
++    // Call these from the thread that runs the emulation.
++    static constexpr u32 MixGainUnity = 32768;   // Q15 1.0
++    enum MixSplitKind : u8 { MixDirectMusic, MixDirectEffect, MixInheritedMusic, MixInheritedEffect, MixAmbiguous,
++                             MixUnverified, MixKinds };
++    struct MixSplitStats
++    {
++        u64 ChanSamples[MixKinds] {};   // non-silent channel-samples by decision (only while the split runs)
++        u64 PrioSamples[256] {};        // non-silent channel-samples by the owning player's priority (direct decisions)
++        u32 VerifiedFrame = 0xFFFFFFFF; // NDS::NumFrames when the work area was confirmed (since the last Reset)
++        s32 Region = -1;                // 0 main RAM, 1 ARM7 WRAM, 2 shared WRAM; -1 not found
++        u32 Offset = 0;
++        u32 Scans = 0, Losses = 0;
++    };
++    void SetMixGains(u32 musicQ15, u32 effectsQ15);   // each clamped to [0, MixGainUnity]
++    void SetMixMusicPriorities(const u8* prios, u32 count);
++    void SetMixSplitForced(bool on);   // tests: classify and take the split path even at unity
++    bool MixSplitActive() const { return MixSplitOn; }
++    const MixSplitStats& GetMixSplitStats() const { return MixStats; }
++    // the active players (bit p) and their priorities as of the last table rebuild (valid while the split runs)
++    u16 GetMixSplitPlayers(u8 prio[16]) const;
++    // The combine step (exposed for unit tests): (m * gm + e * ge + p * unity) >> 15, s64 exact. With gm = ge = unity
++    // it is m + e + p exactly.
++    static s32 MixSplitCombine(s32 m, s32 e, s32 p, u32 gm, u32 ge)
++    {
++        return (s32)(((s64)m * gm + (s64)e * ge + (s64)p * MixGainUnity) >> 15);
++    }
++
++private:
++    // [BLT2 0006] the music / effects split (see above)
++    enum : u8 { MixClsPass = 0, MixClsMusic = 1, MixClsEffect = 2 };
++    bool MixSplitOn = false;
++    bool MixSplitForced = false;
++    u32 MixGainMusic = MixGainUnity, MixGainEffects = MixGainUnity;
++    bool MixMusicPrio[256] {};
++    u32 MixSamples = 0;
++    s32 MixRegion = -1;   // the work area: region (see MixSplitStats::Region) and offset; confirmed when >= 0
++    u32 MixOffset = 0;
++    u16 MixPlayers = 0;
++    u8 MixPlPrio[16] {};
++    u8 MixTrk2Pl[32] {};
++    u8 MixCls[16] {};      // the cached decision of each channel (MixCls*)
++    u8 MixKind[16] {};     // its MixSplitKind
++    u32 MixSeq[16] {};     // the channel's StartSeq when it was decided
++    bool MixFresh[16] {};  // decided since the split last started
++    s8 MixOwn[16] {};      // -1 none, 0 effect, 1 music: the decision of the channel's last player
++    u32 MixOwnSrc[16] {};
++    u8 MixChPrio[16] {};   // the owning player's priority of a direct decision
++    s16 MixLastHeard[2] {};   // the last HEARD output sample (the blips' level while the split runs)
++    MixSplitStats MixStats;
++    void MixSplitReset();
++    void MixSplitUpdate();
++    s16 MixFinal(s32 v) const;
++    const u8* MixRegionData(s32 r, u32& size) const;
++    bool MixPtrOff(s32 r, u32 p, u32& o) const;
++    int MixTrackOf(s32 r, u32 base, u32 cbd) const;
++    bool MixLayoutOk(const u8* d, u32 o) const;
++    void MixScan();
++    void MixValidate();
++    void MixRebuildTracks();
++    void MixDecide(u32 n);
++
+ private:
+     u32 OutputBufferSize = 0;
+     double OutputSampleRate;

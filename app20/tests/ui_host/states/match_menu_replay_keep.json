@@ -1,0 +1,5 @@
+{
+ // [v22-replay] the Tab menu of a room match being recorded: "Tekrarı kaydet"
+ "base": "match_menu",
+ "match": { "replay_recording": true }
+}

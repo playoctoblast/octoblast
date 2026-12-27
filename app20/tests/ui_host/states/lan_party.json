@@ -1,0 +1,13 @@
+{
+ // [v22-party] LAN'da Oyna carrying 2 local players: the strip with Vazgeç; a room on a server without the feature
+ // ("Desteklemiyor") and one without enough free seats ("Yer yetmez") cannot be joined
+ "base": "lan",
+ "party_room": { "active": true, "local_players": 1, "names": [ "Ayşe", "Oyuncu 2" ] },
+ "lan": { "rooms": [
+   { "room_id": "r1", "server_addr": "192.168.1.20:26790", "name": "Mert'in odası", "host_name": "Mert", "players": 2, "max_players": 8,
+     "supports_party": true, "rtt_ms": 4 },
+   { "room_id": "r2", "server_addr": "192.168.1.21:26790", "name": "Eski sunucu", "host_name": "Can", "players": 1, "max_players": 8,
+     "supports_party": false, "rtt_ms": 6 },
+   { "room_id": "r3", "server_addr": "192.168.1.22:26790", "name": "Kalabalık oda", "host_name": "Ece", "players": 7, "max_players": 8,
+     "supports_party": true, "rtt_ms": 9 } ] }
+}

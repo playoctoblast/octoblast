@@ -1,0 +1,11 @@
+{
+ // [3.5 PS4-12] the PS4 copy of match_switch (PlayStation hints)
+ "base": "match",
+ "platform": {
+  "preset": "ps4"
+ },
+ "input": {
+  "last_device": "pad"
+ },
+ "toasts": []
+}
