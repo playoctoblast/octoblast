@@ -1,7 +1,7 @@
 # Octoblast
 
-Octoblast, melonDS tabanlı, Nintendo DS yerel kablosuz çok oyunculuyu LAN ve internet sunucusu üzerinden 8 kişiye
-taşıyan istemci ve sunucu; oyun dosyası ve BIOS içermez.
+Octoblast, yalnızca Bomberman Land Touch! 2 için özelleştirilmiş, melonDS tabanlı bir emulatördür. 8 kişiye kadar
+LAN'da ya da internet üzerinden oynanır. İçinde oyun dosyası ve BIOS yoktur.
 
 [English](README.md)
 

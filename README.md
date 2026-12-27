@@ -1,7 +1,7 @@
 # Octoblast
 
-Octoblast is a client and a server, based on melonDS, that carry Nintendo DS local wireless multiplayer to 8 players
-over a LAN and over an internet server. It contains no game file and no BIOS.
+Octoblast is an emulator customized for one game only: Bomberman Land Touch! 2. It is based on melonDS, and up to 8
+players play together over a LAN or over the internet. It contains no game file and no BIOS.
 
 [Türkçe](README.tr.md)
 
